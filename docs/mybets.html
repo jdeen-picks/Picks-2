@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Bets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--good:#14663a;--good-bg:#dff5e6;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--good:#7be3a2;--good-bg:#12301d;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font:600 14px 'Playfair Display',Georgia,serif;color:#ffe3ec;margin:0;max-width:30ch}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.sum b{display:block;font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.sum span{font-size:12px;color:var(--mute)}
+h3{font:600 20px 'Playfair Display',Georgia,serif;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.alt{background:var(--accent-bg);color:var(--accent)}
+.btn.win{background:var(--good-bg);color:var(--good)}.btn.lose{background:var(--bad-bg);color:var(--bad)}
+.warn{font-size:13px;color:var(--bad);background:var(--bad-bg);border-radius:12px;padding:8px 10px;margin:10px 0 0}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.bet{padding:12px 0;border-top:1px dashed var(--line)}
+.bet:first-of-type{border-top:0}
+.bt{display:flex;justify-content:space-between;gap:10px}
+.bt b{font-weight:600}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;height:fit-content}
+.pill.won{background:var(--good-bg);color:var(--good)}.pill.lost{background:var(--bad-bg);color:var(--bad)}.pill.pend,.pill.void{background:var(--accent-bg);color:var(--accent)}
+.bs{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.cmp{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+textarea{width:100%;min-height:70px;font:12px monospace;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav"><a class="chip" href="./">Today</a><a class="chip" href="results.html">Results</a><span class="chip on">My bets</span></div>
+    <h1>My <em>Bets</em></h1>
+    <p class="tag">Your real stakes and real results, next to the model.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="card" id="vs"></div>
+  <div class="card">
+    <h3>Add a bet</h3>
+    <label for="d">What did you bet on?</label>
+    <input id="d" placeholder="e.g. Arsenal v Chelsea, Over 1.5 + Como +1.5">
+    <div class="two">
+      <div><label for="o">Total odds</label><input id="o" type="number" step="0.01" min="1" inputmode="decimal" placeholder="2.00"></div>
+      <div><label for="s">Stake (cedis)</label><input id="s" type="number" step="1" min="1" inputmode="decimal" placeholder="10"></div>
+    </div>
+    <div class="two">
+      <div><label for="b">Bookmaker</label><select id="b"><option>Betway</option><option>Sportybet</option><option>Other</option></select></div>
+      <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    </div>
+    <div class="warn" id="w" style="display:none">This stake is above your 10 to 15 cedi rule.</div>
+    <p style="margin:14px 0 0"><button class="btn" id="add">Save bet</button></p>
+  </div>
+  <div class="card"><h3>Your bets</h3><div id="list"></div></div>
+  <div class="card">
+    <h3>Backup</h3>
+    <p class="hint">Your bets are saved in this browser only. They do not follow you to another phone or computer, and they vanish if you clear your browser data. Copy the backup text now and then and keep it in a note.</p>
+    <p><button class="btn alt sm" id="exp">Show backup text</button></p>
+    <textarea id="box" style="display:none" placeholder="Paste backup text here, then tap Restore"></textarea>
+    <p><button class="btn alt sm" id="imp" style="display:none">Restore from text</button></p>
+  </div>
+  <p class="foot">This is a record for you, not advice. For 18+ only. Never stake money you cannot afford to lose.</p>
+</div>
+<script>
+(function(){
+  var KEY='mybets_v1',bets=[],model=[];
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function $(i){return document.getElementById(i);}
+  function load(){try{var r=localStorage.getItem(KEY);bets=r?JSON.parse(r):[];if(!Array.isArray(bets))bets=[];}catch(e){bets=[];}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(bets));}catch(e){}}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function ago(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10);}
+  function net(b){return b.res==='won'?b.stake*(b.odds-1):(b.res==='lost'?-b.stake:0);}
+  function cedi(x){return (x>=0?'+':'')+x.toFixed(0);}
+  function stat(box,v,t){var d=el('div');d.appendChild(el('b',null,v));d.appendChild(el('span',null,t));box.appendChild(d);}
+  function render(){
+    var s=$('sum');s.textContent='';
+    var done=bets.filter(function(b){return b.res==='won'||b.res==='lost';}),staked=0,prof=0,w=0;
+    done.forEach(function(b){staked+=b.stake;prof+=net(b);if(b.res==='won')w++;});
+    stat(s,cedi(prof),'profit or loss, cedis');
+    stat(s,done.length?Math.round(100*w/done.length)+'%':'-','win rate ('+w+'/'+done.length+')');
+    stat(s,staked?Math.round(100*prof/staked)+'%':'-','return on stakes');
+    var v=$('vs');v.textContent='';v.appendChild(el('h3',null,'You and the model, last 7 days'));
+    var cut=ago(7),mine=0,mn=0,mw=0,ml=0;
+    bets.forEach(function(b){if(b.date>=cut&&(b.res==='won'||b.res==='lost'))mine+=net(b);});
+    model.forEach(function(x){if(x.date<cut||x.skipped||!x.legs||!x.legs.length)return;
+      var lost=false,pend=false;x.legs.forEach(function(l){if(l.res===0)lost=true;else if(l.res!==1)pend=true;});
+      if(lost){mn-=10;ml++;}else if(!pend){mn+=10*(x.odds-1);mw++;}});
+    var r1=el('div','cmp');r1.appendChild(el('span',null,'Your bets'));r1.appendChild(el('b',null,cedi(mine)+' cedis'));v.appendChild(r1);
+    var r2=el('div','cmp');r2.appendChild(el('span',null,'Model slips ('+mw+' won, '+ml+' lost, at 10 each)'));r2.appendChild(el('b',null,cedi(mn)+' cedis'));v.appendChild(r2);
+    v.appendChild(el('p','hint','If you do worse than the model, the gap is usually bigger stakes, extra legs or games the model did not pick.'));
+    var L=$('list');L.textContent='';
+    if(!bets.length){L.appendChild(el('p','hint','No bets saved yet.'));return;}
+    bets.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:b.id-a.id);}).forEach(function(b){
+      var d=el('div','bet'),t=el('div','bt');t.appendChild(el('b',null,b.desc||'Bet'));
+      var lab={won:'Won',lost:'Lost',void:'Void',pend:'Waiting'}[b.res||'pend'];
+      t.appendChild(el('span','pill '+(b.res||'pend'),lab));d.appendChild(t);
+      d.appendChild(el('div','bs',b.date+' · '+b.book+' · odds '+b.odds.toFixed(2)+' · stake '+b.stake+(b.res==='won'?' · won '+cedi(net(b)):(b.res==='lost'?' · lost '+b.stake:''))));
+      var a=el('div','acts');
+      [['Won','won','win'],['Lost','lost','lose'],['Void','void','alt'],['Waiting','pend','alt']].forEach(function(o){
+        if((b.res||'pend')===o[1])return;var x=el('button','btn sm '+o[2],o[0]);x.addEventListener('click',function(){b.res=o[1];save();render();});a.appendChild(x);});
+      var del=el('button','btn sm alt','Delete');del.addEventListener('click',function(){if(confirm('Delete this bet?')){bets=bets.filter(function(z){return z.id!==b.id;});save();render();}});a.appendChild(del);
+      d.appendChild(a);L.appendChild(d);
+    });
+  }
+  $('dt').value=today();
+  $('s').addEventListener('input',function(){$('w').style.display=parseFloat($('s').value)>15?'block':'none';});
+  $('add').addEventListener('click',function(){
+    var o=parseFloat($('o').value),st=parseFloat($('s').value);
+    if(!(o>=1)||!(st>0)){alert('Enter the total odds and your stake.');return;}
+    bets.push({id:Date.now(),desc:$('d').value.trim(),odds:o,stake:st,book:$('b').value,date:$('dt').value||today(),res:'pend'});
+    save();$('d').value='';$('o').value='';$('s').value='';$('w').style.display='none';render();
+  });
+  $('exp').addEventListener('click',function(){var b=$('box');b.style.display='block';b.value=JSON.stringify(bets);$('imp').style.display='inline-block';b.select();});
+  $('imp').addEventListener('click',function(){
+    try{var x=JSON.parse($('box').value);if(!Array.isArray(x))throw 0;
+      if(confirm('Replace your saved bets with this backup?')){bets=x.filter(function(b){return b&&b.odds>=1&&b.stake>0;});save();render();}}
+    catch(e){alert('That text is not a valid backup.');}
+  });
+  load();render();
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){model=d.slip_history||[];render();}).catch(function(){});
+})();
+</script>
+</body>
+</html>
