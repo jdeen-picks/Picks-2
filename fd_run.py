@@ -99,6 +99,70 @@ def shortlist(lam, S, min_chance):
                                 min_odds=round(max(S["minO"], (1 + S["minE"]) / w), 2)))
     return sorted(out, key=lambda r: -r["chance"])
 
+def settle(key, o, hg, ag, h1=None, a1=None):
+    """1 = leg won, 0 = lost, None = cannot be settled yet."""
+    t = key.split(" ", 1)[1]; tot = hg + ag
+    if t == "1X2": return int({"H": hg > ag, "D": hg == ag, "A": hg < ag}[o])
+    if t == "DC": return int({"1X": hg >= ag, "12": hg != ag, "X2": ag >= hg}[o])
+    if t == "BTTS": return int((hg > 0 and ag > 0) == (o == "Y"))
+    if key.startswith("1H OU"):
+        if h1 is None or a1 is None: return None
+        return int(((h1 + a1) > float(t[3:])) == (o == "O"))
+    if t.startswith("OU "): return int((tot > float(t[3:])) == (o == "O"))
+    if t.startswith("AH "):
+        line = float(t[3:]); return int((hg + line > ag) if o == "H" else (ag - line > hg))
+    if t.startswith("TTH "): return int((hg > float(t[4:])) == (o == "O"))
+    if t.startswith("TTA "): return int((ag > float(t[4:])) == (o == "O"))
+    if t.startswith("DC&T"):
+        dc, ou = o.split("&"); line = float(t[4:])
+        return int({"1X": hg >= ag, "12": hg != ag, "X2": ag >= hg}[dc] and ((tot > line) == (ou == "O")))
+    return None
+
+def build_slip(results, lo=1.90, hi=2.30):
+    """Same rule as the page: the mix of 1-3 legs (different games) between lo and hi odds with the best model chance."""
+    c = []
+    for e in results:
+        for r in e.get("shortlist", []):
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"]:
+                c.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
+                              outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
+    best = None
+    def tryit(legs):
+        nonlocal best
+        if len({l["match"] for l in legs}) < len(legs): return
+        o = p = 1.0
+        for l in legs: o *= l["odds"]; p *= l["chance"]
+        if o < lo or o > hi: return
+        if best is None or p > best[1] + 1e-9 or (abs(p - best[1]) < 1e-9 and len(legs) < len(best[0])): best = (legs, p, o)
+    n = len(c)
+    for i in range(n):
+        tryit([c[i]])
+        for j in range(i + 1, n):
+            tryit([c[i], c[j]])
+            for k in range(j + 1, n): tryit([c[i], c[j], c[k]])
+    return best
+
+def update_history(prev, results, api, today, now):
+    """Keeps the model's daily 2.0 slip and settles old legs from the real scores."""
+    hist = [d for d in (prev or []) if d.get("date") >= (today - datetime.timedelta(days=30)).isoformat()]
+    have = {d["date"] for d in hist}
+    if results and today.isoformat() not in have:
+        b = build_slip(results)
+        if b: hist.append(dict(date=today.isoformat(), skipped=False, odds=round(b[2], 2), chance=round(b[1], 3), legs=b[0]))
+        else: hist.append(dict(date=today.isoformat(), skipped=True, legs=[]))
+    for d in hist:
+        for l in d.get("legs", []):
+            if l.get("res") is not None or not l.get("id"): continue
+            ko = datetime.datetime.fromisoformat(l["kickoff"].replace("Z", ""))
+            if now < ko + datetime.timedelta(hours=2, minutes=30): continue
+            m = api.get(f"/matches/{l['id']}") or {}
+            if m.get("status") != "FINISHED": continue
+            sc = m.get("score") or {}; ft = sc.get("fullTime") or {}; ht = sc.get("halfTime") or {}
+            if ft.get("home") is None: continue
+            r = settle(l["market"], l["outcome"], ft["home"], ft["away"], ht.get("home"), ht.get("away"))
+            if r is not None: l["res"] = r; l["score"] = f"{ft['home']}-{ft['away']}"
+    return sorted(hist, key=lambda d: d["date"])
+
 def load_manual():
     p = os.path.join(HERE, "data", "manual.json")
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -171,7 +235,7 @@ def main():
         if checked: m.update(N.inj_inputs("hi", hl_)); m.update(N.inj_inputs("ai", al_))
         m.update(man.get("inj", {}))
         lam = M.lambdas(m, S)
-        e = dict(match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an],
+        e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an],
                  h2h_games=m["h2h_n"], injuries_entered=bool(man.get("inj")) or checked, data_ok=bool(lam),
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
@@ -190,7 +254,12 @@ def main():
                 e["picks"] = [dict({k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()}, name=label(x["market"], x["outcome"])) for x in r if x["status"] == "PICK" and not blocked(x["market"]) and x["blended"] * cal(x["market"]) * x["odds"] - 1 >= S["minE"] and x["blended"] * cal(x["market"]) >= S["minP"]][:8]
         results.append(e)
     os.makedirs(OUT, exist_ok=True)
-    out = dict(generated=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    try: prev = json.load(open(os.path.join(OUT, "fd_picks.json"))).get("slip_history", [])
+    except Exception: prev = []
+    try: hist = update_history(prev, results, api, today, now)
+    except Exception as ex: print("history skipped:", ex); hist = prev
+    out = dict(slip_history=hist, generated=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
                source="football-data.org (free tier)", api_calls=api.calls, matches=results,
                note="Injuries and Sportybet prices are not on the free tier: add them in data/manual.json. 'min_odds' is the lowest price at which a shortlisted market is worth taking.")
     json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
