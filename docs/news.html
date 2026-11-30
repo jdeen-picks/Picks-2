@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--good:#14663a;--good-bg:#dff5e6;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--good:#7be3a2;--good-bg:#12301d;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font:600 14px 'Playfair Display',Georgia,serif;color:#ffe3ec;margin:0;max-width:30ch}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+h3{font:600 20px 'Playfair Display',Georgia,serif;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.alt{background:var(--accent-bg);color:var(--accent)}
+.sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mr{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.mr small{display:block;color:var(--mute);font-size:12.5px}
+.mr .r{text-align:right;white-space:nowrap}
+.up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.xgb{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav"><a class="chip" href="./">Today</a><a class="chip" href="results.html">Results</a><a class="chip" href="mybets.html">My bets</a><span class="chip on">Team news</span></div>
+    <h1>Team <em>News</em></h1>
+    <p class="tag">Enter who is out. The chances update straight away.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h3>Pick a game</h3>
+    <select id="g"></select>
+    <p class="hint">Count only key players: regular starters or top scorers. Leave everything at 0 if the team has no important absences.</p>
+    <div id="forms"></div>
+    <p style="margin:14px 0 0"><button class="btn alt sm" id="reset">Reset</button></p>
+  </div>
+  <div class="card"><h3>Expected goals</h3><div id="xg"></div></div>
+  <div class="card"><h3>Markets (65% or better)</h3><div id="out"></div>
+    <p class="hint">The model's own adjustment: each missing key attacker cuts that team's scoring by about 4%, a midfielder 2%, and each missing defender raises the other team's scoring by about 4%. This is an estimate on top of the morning numbers, not a replacement for checking line-ups an hour before kickoff.</p></div>
+  <p class="foot">Model estimates, not guarantees. For 18+ only. Never stake money you cannot afford to lose.</p>
+</div>
+<script>
+(function(){
+  var data=null,m=null;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function $(i){return document.getElementById(i);}
+  function pois(l){var p=[Math.exp(-l)],i;for(i=1;i<=12;i++)p.push(p[i-1]*l/i);return p;}
+  function grid(lh,la){var a=pois(lh),b=pois(la);return {a:a,b:b};}
+  function pr(g,f){var s=0,i,j;for(i=0;i<=12;i++)for(j=0;j<=12;j++)if(f(i,j))s+=g.a[i]*g.b[j];return s;}
+  var CAL={dc:0.99,ah:1.0,ou15:0.98,ou35:0.92,ou45:1.0,tt:0.955};
+  function markets(lh,la){
+    var g=grid(lh,la),o=[];
+    function add(n,c,k){o.push({n:n,c:Math.min(0.995,c*k)});}
+    add('Home or Draw',pr(g,function(h,a){return h>=a;}),CAL.dc);
+    add('Draw or Away',pr(g,function(h,a){return a>=h;}),CAL.dc);
+    add('Home or Away',pr(g,function(h,a){return h!==a;}),CAL.dc);
+    [[1.5,'ou15'],[3.5,'ou35'],[4.5,'ou45']].forEach(function(x){
+      add('Over '+x[0],pr(g,function(h,a){return h+a>x[0];}),CAL[x[1]]);add('Under '+x[0],pr(g,function(h,a){return h+a<x[0];}),CAL[x[1]]);});
+    [-1.5,-0.5,0.5,1.5].forEach(function(t){var c=pr(g,function(h,a){return h+t>a;});
+      add('Asian handicap Home '+(t>0?'+':'')+t,c,CAL.ah);add('Asian handicap Away '+(-t>0?'+':'')+(-t),1-c,CAL.ah);});
+    [0.5,1.5].forEach(function(l){add('Home team over '+l,pr(g,function(h){return h>l;}),CAL.tt);add('Home team under '+l,pr(g,function(h){return h<l;}),CAL.tt);
+      add('Away team over '+l,pr(g,function(h,a){return a>l;}),CAL.tt);add('Away team under '+l,pr(g,function(h,a){return a<l;}),CAL.tt);});
+    return o;
+  }
+  function vals(side){return ['att','mid','def'].map(function(k){return parseFloat($(side+k).value)||0;});}
+  function sel(id,lbl){var d=el('div');d.appendChild(el('label',null,lbl));var s=document.createElement('select');s.id=id;[0,1,2,3].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o);});s.addEventListener('change',calc);d.appendChild(s);return d;}
+  function forms(){var f=$('forms');f.textContent='';
+    [['h','Home team: key players out'],['a','Away team: key players out']].forEach(function(x){
+      f.appendChild(el('label',null,x[1]));var r=el('div','sel');r.appendChild(sel(x[0]+'att','Attackers'));r.appendChild(sel(x[0]+'mid','Midfielders'));r.appendChild(sel(x[0]+'def','Defenders'));f.appendChild(r);});}
+  function calc(){
+    if(!m||!m.xg){$('xg').textContent='No expected goals for this game.';$('out').textContent='';return;}
+    var h=vals('h'),a=vals('a');
+    var fh=Math.max(0.75,1-0.04*h[0]-0.02*h[1]),fa=Math.max(0.75,1-0.04*a[0]-0.02*a[1]);
+    var dh=Math.min(1.35,1+0.04*h[2]+0.02*h[1]),da=Math.min(1.35,1+0.04*a[2]+0.02*a[1]);
+    var lh0=m.xg[0],la0=m.xg[1],lh=lh0*fh*da,la=la0*fa*dh;
+    var x=$('xg');x.textContent='';
+    var r1=el('div','xgb');r1.appendChild(el('span',null,m.match.split(' v ')[0]));r1.appendChild(el('b',null,lh0.toFixed(2)+' to '+lh.toFixed(2)));x.appendChild(r1);
+    var r2=el('div','xgb');r2.appendChild(el('span',null,m.match.split(' v ')[1]));r2.appendChild(el('b',null,la0.toFixed(2)+' to '+la.toFixed(2)));x.appendChild(r2);
+    var base=markets(lh0,la0),now=markets(lh,la),out=$('out');out.textContent='';
+    var rows=now.map(function(r,i){return {n:r.n,c:r.c,b:base[i].c};}).filter(function(r){return r.c>=0.65||r.b>=0.65;}).sort(function(p,q){return q.c-p.c;});
+    if(!rows.length)out.appendChild(el('p','hint','No market reaches 65% for this game now. Skip it.'));
+    rows.slice(0,14).forEach(function(r){
+      var row=el('div','mr'),l=el('div');l.appendChild(document.createTextNode(r.n));
+      l.appendChild(el('small',null,r.c>=0.65?'Take only if odds are at least '+Math.max(1.15,1.03/r.c).toFixed(2):'Dropped below 65%: skip'));
+      var d=Math.round((r.c-r.b)*100),rr=el('div','r');rr.appendChild(el('b',null,Math.round(r.c*100)+'%'));
+      rr.appendChild(el('small',d===0?'no change':'was '+Math.round(r.b*100)+'%'));
+      if(d!==0)rr.lastChild.className=d>0?'up':'dn';
+      row.appendChild(l);row.appendChild(rr);out.appendChild(row);});
+  }
+  function pick(){m=data.matches[parseInt($('g').value,10)];forms();calc();}
+  $('reset').addEventListener('click',function(){forms();calc();});
+  $('g').addEventListener('change',pick);
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    data=d;var g=$('g');(d.matches||[]).forEach(function(x,i){if(!x.xg)return;var o=document.createElement('option');o.value=i;
+      o.textContent=x.match+' ('+new Date(x.kickoff).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+')';g.appendChild(o);});
+    if(!g.options.length){$('xg').textContent='No games with data right now.';return;}pick();
+  }).catch(function(){$('xg').textContent='Could not load the games. Try again in a minute.';});
+})();
+</script>
+</body>
+</html>
