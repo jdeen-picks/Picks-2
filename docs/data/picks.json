@@ -1,142 +1,72 @@
 {
- "generated": "2026-11-29T08:48:39Z",
- "date": "2026-11-29",
+ "generated": "2026-11-30T09:22:21Z",
+ "date": "2026-11-30",
  "matches": [
   {
-   "fixture_id": 1584477,
-   "match": "\u00c7orum FK v Kocaelispor",
+   "fixture_id": 1584481,
+   "match": "G\u00f6ztepe v Trabzonspor",
    "league": "Super Lig",
-   "kickoff": "2026-11-29T10:30:00+00:00",
+   "kickoff": "2026-11-30T16:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1552235,
-   "match": "ADO Den Haag v Utrecht",
-   "league": "Eredivisie",
-   "kickoff": "2026-11-29T11:15:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1550215,
-   "match": "Udinese v Fiorentina",
+   "fixture_id": 1550212,
+   "match": "Lecce v Atalanta",
    "league": "Serie A",
-   "kickoff": "2026-11-29T11:30:00+00:00",
+   "kickoff": "2026-11-30T17:30:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1557480,
-   "match": "Everton v Liverpool",
-   "league": "Premier League",
-   "kickoff": "2026-11-29T12:00:00+00:00",
+   "fixture_id": 1584476,
+   "match": "Be\u015fikta\u015f v Galatasaray",
+   "league": "Super Lig",
+   "kickoff": "2026-11-30T18:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1558696,
-   "match": "St. Truiden v Genk",
-   "league": "Belgian Pro League",
-   "kickoff": "2026-11-29T12:30:00+00:00",
+   "fixture_id": 1550208,
+   "match": "Cagliari v AC Milan",
+   "league": "Serie A",
+   "kickoff": "2026-11-30T19:45:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1570472,
-   "match": "Valencia v Osasuna",
+   "fixture_id": 1570467,
+   "match": "Espanyol v Getafe",
    "league": "La Liga",
-   "kickoff": "2026-11-29T13:00:00+00:00",
+   "kickoff": "2026-11-30T20:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1584478,
-   "match": "Ey\u00fcpspor v Ba\u015fak\u015fehir",
-   "league": "Super Lig",
-   "kickoff": "2026-11-29T13:00:00+00:00",
+   "fixture_id": 1575547,
+   "match": "Benfica v Famalicao",
+   "league": "Primeira Liga",
+   "kickoff": "2026-11-30T20:15:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1552237,
-   "match": "Feyenoord v Ajax",
-   "league": "Eredivisie",
-   "kickoff": "2026-11-29T13:30:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1552241,
-   "match": "Fortuna Sittard v Heerenveen",
-   "league": "Eredivisie",
-   "kickoff": "2026-11-29T13:30:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1550213,
-   "match": "Sassuolo v Napoli",
-   "league": "Serie A",
-   "kickoff": "2026-11-29T14:00:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1552829,
-   "match": "Auxerre v Marseille",
-   "league": "Ligue 1",
-   "kickoff": "2026-11-29T14:00:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1557478,
-   "match": "Brighton v Newcastle",
-   "league": "Premier League",
-   "kickoff": "2026-11-29T14:05:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1557479,
-   "match": "Crystal Palace v Hull City",
-   "league": "Premier League",
-   "kickoff": "2026-11-29T14:05:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1557481,
-   "match": "Fulham v Bournemouth",
-   "league": "Premier League",
-   "kickoff": "2026-11-29T14:05:00+00:00",
+   "fixture_id": 1575548,
+   "match": "Casa Pia v SC Braga",
+   "league": "Primeira Liga",
+   "kickoff": "2026-11-30T20:15:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
@@ -151,6 +81,6 @@
   "profit": 0.0,
   "settled": 0
  },
- "api_calls": 71,
- "requests_remaining": "63"
+ "api_calls": 36,
+ "requests_remaining": "83"
 }
