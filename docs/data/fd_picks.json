@@ -37,9 +37,9 @@
    ]
   }
  ],
- "generated": "2026-11-30T00:16:02Z",
+ "generated": "2026-11-30T08:44:42Z",
  "source": "football-data.org (free tier)",
- "api_calls": 29,
+ "api_calls": 28,
  "matches": [
   {
    "id": 558516,
@@ -92,7 +92,7 @@
      "chance": 0.779,
      "fair_odds": 1.28,
      "min_odds": 1.32,
-     "ref_odds": 1.27,
+     "ref_odds": 1.26,
      "ref_books": 25
     },
     {
@@ -145,7 +145,7 @@
      "fair_odds": 1.42,
      "min_odds": 1.46,
      "ref_odds": 1.37,
-     "ref_books": 2
+     "ref_books": 1
     }
    ],
    "picks": [],
@@ -203,7 +203,7 @@
      "chance": 0.82,
      "fair_odds": 1.22,
      "min_odds": 1.26,
-     "ref_odds": 1.18,
+     "ref_odds": 1.19,
      "ref_books": 25
     },
     {
@@ -229,7 +229,7 @@
      "chance": 0.786,
      "fair_odds": 1.27,
      "min_odds": 1.31,
-     "ref_odds": 1.28,
+     "ref_odds": 1.27,
      "ref_books": 25
     },
     {
@@ -253,15 +253,28 @@
     {
      "market": "FT AH 0.75",
      "outcome": "A",
-     "odds": 2.01,
-     "model": 0.5631,
+     "odds": 2.03,
+     "model": 0.5625,
      "fair": null,
-     "blended": 0.5631,
-     "edge": 0.1319,
+     "blended": 0.5625,
+     "edge": 0.142,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Away -0.75"
+    },
+    {
+     "market": "FT AH 0.5",
+     "outcome": "A",
+     "odds": 1.75,
+     "model": 0.6229,
+     "fair": 0.5431,
+     "blended": 0.591,
+     "edge": 0.0342,
+     "gap": 0.0798,
+     "status": "PICK",
+     "note": "",
+     "name": "Asian handicap Away -0.5"
     }
    ],
    "odds_checked": true,
@@ -326,7 +339,7 @@
      "chance": 0.818,
      "fair_odds": 1.22,
      "min_odds": 1.26,
-     "ref_odds": 1.21,
+     "ref_odds": 1.22,
      "ref_books": 21
     },
     {
@@ -360,7 +373,7 @@
      "chance": 0.708,
      "fair_odds": 1.41,
      "min_odds": 1.45,
-     "ref_odds": 1.33,
+     "ref_odds": 1.35,
      "ref_books": 21
     },
     {
@@ -389,103 +402,6 @@
    ],
    "odds_checked": true,
    "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 567360,
-   "match": "Sport Lisboa e Benfica v FC Famalic\u00e3o",
-   "league": "Primeira Liga",
-   "kickoff": "2026-11-30T20:15:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": false,
-   "data_ok": true,
-   "news": {
-    "checked": false
-   },
-   "xg": [
-    2.09,
-    0.91
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.951,
-     "fair_odds": 1.05,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.847,
-     "fair_odds": 1.18,
-     "min_odds": 1.22
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.839,
-     "fair_odds": 1.19,
-     "min_odds": 1.23
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.837,
-     "fair_odds": 1.19,
-     "min_odds": 1.23
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.816,
-     "fair_odds": 1.23,
-     "min_odds": 1.26
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.792,
-     "fair_odds": 1.26,
-     "min_odds": 1.3
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.784,
-     "fair_odds": 1.28,
-     "min_odds": 1.31
-    },
-    {
-     "name": "Away team under 1.5",
-     "market": "FT TTA 1.5",
-     "outcome": "U",
-     "chance": 0.736,
-     "fair_odds": 1.36,
-     "min_odds": 1.4
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.688,
-     "fair_odds": 1.45,
-     "min_odds": 1.5
-    }
-   ],
-   "picks": [],
-   "odds_checked": false,
-   "odds_source": null
   },
   {
    "id": 567359,
@@ -586,6 +502,103 @@
      "chance": 0.659,
      "fair_odds": 1.52,
      "min_odds": 1.56
+    }
+   ],
+   "picks": [],
+   "odds_checked": false,
+   "odds_source": null
+  },
+  {
+   "id": 567360,
+   "match": "Sport Lisboa e Benfica v FC Famalic\u00e3o",
+   "league": "Primeira Liga",
+   "kickoff": "2026-11-30T20:15:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 5,
+   "injuries_entered": false,
+   "data_ok": true,
+   "news": {
+    "checked": false
+   },
+   "xg": [
+    2.09,
+    0.91
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.951,
+     "fair_odds": 1.05,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.847,
+     "fair_odds": 1.18,
+     "min_odds": 1.22
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.839,
+     "fair_odds": 1.19,
+     "min_odds": 1.23
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.837,
+     "fair_odds": 1.19,
+     "min_odds": 1.23
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.816,
+     "fair_odds": 1.23,
+     "min_odds": 1.26
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.792,
+     "fair_odds": 1.26,
+     "min_odds": 1.3
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.784,
+     "fair_odds": 1.28,
+     "min_odds": 1.31
+    },
+    {
+     "name": "Away team under 1.5",
+     "market": "FT TTA 1.5",
+     "outcome": "U",
+     "chance": 0.736,
+     "fair_odds": 1.36,
+     "min_odds": 1.4
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.688,
+     "fair_odds": 1.45,
+     "min_odds": 1.5
     }
    ],
    "picks": [],
@@ -803,7 +816,7 @@
      "chance": 0.766,
      "fair_odds": 1.31,
      "min_odds": 1.34,
-     "ref_odds": 1.29,
+     "ref_odds": 1.3,
      "ref_books": 24
     },
     {
@@ -835,11 +848,11 @@
     {
      "market": "FT OU 2.75",
      "outcome": "O",
-     "odds": 1.89,
-     "model": 0.607,
+     "odds": 1.94,
+     "model": 0.6055,
      "fair": null,
-     "blended": 0.607,
-     "edge": 0.1471,
+     "blended": 0.6055,
+     "edge": 0.1746,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -900,7 +913,7 @@
      "chance": 0.812,
      "fair_odds": 1.23,
      "min_odds": 1.27,
-     "ref_odds": 1.16,
+     "ref_odds": 1.17,
      "ref_books": 21
     },
     {
@@ -926,7 +939,7 @@
      "chance": 0.777,
      "fair_odds": 1.29,
      "min_odds": 1.33,
-     "ref_odds": 1.12,
+     "ref_odds": 1.13,
      "ref_books": 21
     },
     {
@@ -947,882 +960,6 @@
     }
    ],
    "picks": [],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 560663,
-   "match": "Liverpool FC v Sunderland AFC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T19:30:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 2,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "Pecsi",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined TSV Hartberg on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Jaros",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Bradley",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Expected back 12 Dec",
-      "key": false
-     },
-     {
-      "name": "Leoni",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Expected back 12 Dec",
-      "key": false
-     },
-     {
-      "name": "Ramsay",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined St Mirren on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Gakpo",
-      "status": "out",
-      "chance": null,
-      "note": "Calf injury - Expected back 2 Dec",
-      "key": true
-     },
-     {
-      "name": "Gravenberch",
-      "status": "doubtful",
-      "chance": 0.25,
-      "note": "Foot injury - 25% chance of playing",
-      "key": false
-     },
-     {
-      "name": "C.Jones",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Internazionale permanently",
-      "key": false
-     },
-     {
-      "name": "Bajcetic",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Celta Vigo permanently",
-      "key": false
-     },
-     {
-      "name": "Ekitik\u00e9",
-      "status": "out",
-      "chance": null,
-      "note": "Achilles injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Elliott",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Valencia on loan for the rest of the season",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "Patterson",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Wrexham permanently",
-      "key": false
-     },
-     {
-      "name": "Ballard",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Seelt",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Swansea City on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Hjelde",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined KV Mechelen on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Masuaku",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Konyaspor permanently",
-      "key": false
-     },
-     {
-      "name": "Meunier",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 20 Dec",
-      "key": true
-     },
-     {
-      "name": "E.Le F\u00e9e",
-      "status": "doubtful",
-      "chance": 0.25,
-      "note": "Knee injury - 25% chance of playing",
-      "key": true
-     },
-     {
-      "name": "Diarra",
-      "status": "out",
-      "chance": null,
-      "note": "Muscular injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Xhaka",
-      "status": "out",
-      "chance": null,
-      "note": "Calf injury - Unknown return date",
-      "key": true
-     },
-     {
-      "name": "Adingra",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Ajax on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Mundle",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Brobbey",
-      "status": "out",
-      "chance": null,
-      "note": "Muscular injury - Unknown return date",
-      "key": true
-     }
-    ]
-   },
-   "xg": [
-    2.78,
-    0.71
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.982,
-     "fair_odds": 1.02,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.931,
-     "fair_odds": 1.07,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.921,
-     "fair_odds": 1.09,
-     "min_odds": 1.15,
-     "ref_odds": 1.06,
-     "ref_books": 24
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.896,
-     "fair_odds": 1.12,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.863,
-     "fair_odds": 1.16,
-     "min_odds": 1.19,
-     "ref_odds": 1.14,
-     "ref_books": 24
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.846,
-     "fair_odds": 1.18,
-     "min_odds": 1.22
-    },
-    {
-     "name": "Asian handicap Home -0.5",
-     "market": "FT AH -0.5",
-     "outcome": "H",
-     "chance": 0.803,
-     "fair_odds": 1.25,
-     "min_odds": 1.28
-    },
-    {
-     "name": "Away team under 1.5",
-     "market": "FT TTA 1.5",
-     "outcome": "U",
-     "chance": 0.802,
-     "fair_odds": 1.25,
-     "min_odds": 1.28
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.738,
-     "fair_odds": 1.36,
-     "min_odds": 1.4
-    },
-    {
-     "name": "Home team over 1.5",
-     "market": "FT TTH 1.5",
-     "outcome": "O",
-     "chance": 0.731,
-     "fair_odds": 1.37,
-     "min_odds": 1.41
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.726,
-     "fair_odds": 1.38,
-     "min_odds": 1.42
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT AH -1",
-     "outcome": "H",
-     "odds": 1.49,
-     "model": 0.7365,
-     "fair": null,
-     "blended": 0.7365,
-     "edge": 0.0974,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Home -1"
-    },
-    {
-     "market": "FT AH -1.5",
-     "outcome": "H",
-     "odds": 1.93,
-     "model": 0.6016,
-     "fair": 0.4974,
-     "blended": 0.5599,
-     "edge": 0.0807,
-     "gap": 0.1042,
-     "status": "PICK",
-     "note": "",
-     "name": "Asian handicap Home -1.5"
-    }
-   ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 560669,
-   "match": "Manchester City FC v Leeds United FC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T19:30:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "Alleyne",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Burnley on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Semenyo",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Expected back 2 Dec",
-      "key": true
-     },
-     {
-      "name": "Rodrigo",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Barcelona permanently",
-      "key": false
-     },
-     {
-      "name": "Reijnders",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Al Qadsiah permanently",
-      "key": false
-     },
-     {
-      "name": "Echeverri",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Benfica on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Phillips",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Sheffield United on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Mukasa",
-      "status": "unavailable",
-      "chance": null,
-      "note": "has joined West Ham on loan for the rest of the seaon.",
-      "key": false
-     },
-     {
-      "name": "Monga",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Swansea City on loan for the rest of the season",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "Perri",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Torino on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Bogle",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 5 Dec",
-      "key": true
-     },
-     {
-      "name": "Bornauw",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Hamburg SV on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Gnonto",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined ACF Fiorentina on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Harrison",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined New England Revolution permanently",
-      "key": false
-     },
-     {
-      "name": "Piroe",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined West Ham United on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Mateo Joseph",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     }
-    ]
-   },
-   "xg": [
-    1.69,
-    1.35
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.865,
-     "fair_odds": 1.16,
-     "min_odds": 1.19
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.808,
-     "fair_odds": 1.24,
-     "min_odds": 1.28
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.791,
-     "fair_odds": 1.26,
-     "min_odds": 1.3
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.78,
-     "fair_odds": 1.28,
-     "min_odds": 1.32
-    },
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.759,
-     "fair_odds": 1.32,
-     "min_odds": 1.36,
-     "ref_odds": 1.52,
-     "ref_books": 1
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.755,
-     "fair_odds": 1.32,
-     "min_odds": 1.36,
-     "ref_odds": 1.23,
-     "ref_books": 24
-    },
-    {
-     "name": "Away team over 0.5",
-     "market": "FT TTA 0.5",
-     "outcome": "O",
-     "chance": 0.708,
-     "fair_odds": 1.41,
-     "min_odds": 1.46
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.694,
-     "fair_odds": 1.44,
-     "min_odds": 1.48
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.693,
-     "fair_odds": 1.44,
-     "min_odds": 1.49
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.687,
-     "fair_odds": 1.46,
-     "min_odds": 1.5,
-     "ref_odds": 1.19,
-     "ref_books": 24
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT AH -0.75",
-     "outcome": "A",
-     "odds": 2.06,
-     "model": 0.596,
-     "fair": null,
-     "blended": 0.596,
-     "edge": 0.2278,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Away +0.75"
-    },
-    {
-     "market": "FT AH -1",
-     "outcome": "A",
-     "odds": 1.76,
-     "model": 0.6662,
-     "fair": null,
-     "blended": 0.6662,
-     "edge": 0.1726,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Away +1"
-    },
-    {
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "odds": 1.52,
-     "model": 0.7594,
-     "fair": 0.6465,
-     "blended": 0.7142,
-     "edge": 0.0856,
-     "gap": 0.1128,
-     "status": "PICK",
-     "note": "",
-     "name": "Asian handicap Away +1.5"
-    }
-   ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 560665,
-   "match": "Chelsea FC v Crystal Palace FC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T19:30:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "S\u00e1nchez",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Como on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "J\u00f6rgensen",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined RC Strasbourg on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "James",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Chalobah",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Como permanently",
-      "key": false
-     },
-     {
-      "name": "B.Badiashile",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Napoli on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Hato",
-      "status": "out",
-      "chance": null,
-      "note": "Back injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "M.Sarr",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Real Sociedad on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Gittens",
-      "status": "out",
-      "chance": null,
-      "note": "Ankle injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "D.Essugo",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined RC Strasbourg on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Jo\u00e3o Pedro",
-      "status": "out",
-      "chance": null,
-      "note": "Thigh injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Marc Guiu",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined RB Leipzig permanently",
-      "key": false
-     },
-     {
-      "name": "Lacroix",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Unknown return date",
-      "key": true
-     }
-    ],
-    "away": [
-     {
-      "name": "Sosa",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined FC Cologne on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Chadi Riad",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Sarr",
-      "status": "out",
-      "chance": null,
-      "note": "Groin injury - Expected back 2 Dec",
-      "key": false
-     },
-     {
-      "name": "Devenny",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Stoke City permanently",
-      "key": false
-     },
-     {
-      "name": "Esse",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Millwall on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "M.Fran\u00e7a",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Alverca on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "J.Rak-Sakyi",
-      "status": "unavailable",
-      "chance": null,
-      "note": "has joined  Kasimpasa on loan for the rest of the seaon.",
-      "key": false
-     },
-     {
-      "name": "Cardines",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Bristol City on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Uche",
-      "status": "unavailable",
-      "chance": null,
-      "note": "has returned to Getafe CF",
-      "key": false
-     },
-     {
-      "name": "Tomiyasu",
-      "status": "out",
-      "chance": null,
-      "note": "Calf injury - Expected back 2 Dec",
-      "key": false
-     }
-    ]
-   },
-   "xg": [
-    2.59,
-    1.28
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.932,
-     "fair_odds": 1.07,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.883,
-     "fair_odds": 1.13,
-     "min_odds": 1.17
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.881,
-     "fair_odds": 1.14,
-     "min_odds": 1.17
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.829,
-     "fair_odds": 1.21,
-     "min_odds": 1.24
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.82,
-     "fair_odds": 1.22,
-     "min_odds": 1.26,
-     "ref_odds": 1.16,
-     "ref_books": 24
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.818,
-     "fair_odds": 1.22,
-     "min_odds": 1.26,
-     "ref_odds": 1.19,
-     "ref_books": 24
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.769,
-     "fair_odds": 1.3,
-     "min_odds": 1.34
-    },
-    {
-     "name": "Home team over 1.5",
-     "market": "FT TTH 1.5",
-     "outcome": "O",
-     "chance": 0.698,
-     "fair_odds": 1.43,
-     "min_odds": 1.48
-    },
-    {
-     "name": "Away team over 0.5",
-     "market": "FT TTA 0.5",
-     "outcome": "O",
-     "chance": 0.691,
-     "fair_odds": 1.45,
-     "min_odds": 1.49
-    },
-    {
-     "name": "Asian handicap Home -0.5",
-     "market": "FT AH -0.5",
-     "outcome": "H",
-     "chance": 0.655,
-     "fair_odds": 1.53,
-     "min_odds": 1.57,
-     "ref_odds": 1.56,
-     "ref_books": 2
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.653,
-     "fair_odds": 1.53,
-     "min_odds": 1.58
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT OU 3",
-     "outcome": "O",
-     "odds": 1.79,
-     "model": 0.6543,
-     "fair": null,
-     "blended": 0.6543,
-     "edge": 0.1712,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Over 3"
-    },
-    {
-     "market": "FT AH -1",
-     "outcome": "H",
-     "odds": 1.96,
-     "model": 0.5529,
-     "fair": null,
-     "blended": 0.5529,
-     "edge": 0.0836,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Home -1"
-    }
-   ],
    "odds_checked": true,
    "odds_source": "reference: median of European bookmakers"
   },
@@ -2015,15 +1152,15 @@
     ]
    },
    "xg": [
-    1.52,
-    1.01
+    1.62,
+    1.03
    ],
    "shortlist": [
     {
      "name": "Asian handicap Home +1.5",
      "market": "FT AH 1.5",
      "outcome": "H",
-     "chance": 0.909,
+     "chance": 0.913,
      "fair_odds": 1.1,
      "min_odds": 1.15
     },
@@ -2031,43 +1168,35 @@
      "name": "Under 4.5",
      "market": "FT OU 4.5",
      "outcome": "U",
-     "chance": 0.887,
-     "fair_odds": 1.13,
-     "min_odds": 1.16
-    },
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.75,
-     "fair_odds": 1.33,
-     "min_odds": 1.37
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.749,
-     "fair_odds": 1.33,
-     "min_odds": 1.37,
-     "ref_odds": 1.92,
-     "ref_books": 5
+     "chance": 0.871,
+     "fair_odds": 1.15,
+     "min_odds": 1.18
     },
     {
      "name": "Home team over 0.5",
      "market": "FT TTH 0.5",
      "outcome": "O",
-     "chance": 0.747,
-     "fair_odds": 1.34,
-     "min_odds": 1.38
+     "chance": 0.766,
+     "fair_odds": 1.31,
+     "min_odds": 1.34
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.76,
+     "fair_odds": 1.32,
+     "min_odds": 1.35,
+     "ref_odds": 1.87,
+     "ref_books": 5
     },
     {
      "name": "Home or Draw",
      "market": "FT DC",
      "outcome": "1X",
-     "chance": 0.742,
-     "fair_odds": 1.35,
-     "min_odds": 1.39,
+     "chance": 0.753,
+     "fair_odds": 1.33,
+     "min_odds": 1.37,
      "ref_odds": 1.84,
      "ref_books": 24
     },
@@ -2075,43 +1204,43 @@
      "name": "Home or Away",
      "market": "FT DC",
      "outcome": "12",
-     "chance": 0.735,
-     "fair_odds": 1.36,
-     "min_odds": 1.4,
+     "chance": 0.745,
+     "fair_odds": 1.34,
+     "min_odds": 1.38,
      "ref_odds": 1.29,
      "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.728,
+     "fair_odds": 1.37,
+     "min_odds": 1.41
     },
     {
      "name": "Over 1.5",
      "market": "FT OU 1.5",
      "outcome": "O",
-     "chance": 0.705,
-     "fair_odds": 1.42,
-     "min_odds": 1.46
+     "chance": 0.727,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
     },
     {
      "name": "Away team under 1.5",
      "market": "FT TTA 1.5",
      "outcome": "U",
-     "chance": 0.7,
-     "fair_odds": 1.43,
-     "min_odds": 1.47
+     "chance": 0.694,
+     "fair_odds": 1.44,
+     "min_odds": 1.49
     },
     {
      "name": "Under 3.5",
      "market": "FT OU 3.5",
      "outcome": "U",
-     "chance": 0.691,
-     "fair_odds": 1.45,
-     "min_odds": 1.49
-    },
-    {
-     "name": "1st half Under 1.5",
-     "market": "1H OU 1.5",
-     "outcome": "U",
-     "chance": 0.652,
-     "fair_odds": 1.53,
-     "min_odds": 1.58
+     "chance": 0.668,
+     "fair_odds": 1.5,
+     "min_odds": 1.54
     }
    ],
    "picks": [
@@ -2119,10 +1248,10 @@
      "market": "FT AH 0",
      "outcome": "H",
      "odds": 2.88,
-     "model": 0.5811,
+     "model": 0.5985,
      "fair": null,
-     "blended": 0.5811,
-     "edge": 0.6736,
+     "blended": 0.5985,
+     "edge": 0.7236,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -2132,16 +1261,1372 @@
      "market": "FT AH 1",
      "outcome": "H",
      "odds": 1.46,
-     "model": 0.8587,
+     "model": 0.8646,
      "fair": null,
-     "blended": 0.8587,
-     "edge": 0.2537,
+     "blended": 0.8646,
+     "edge": 0.2623,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Home +1"
     }
    ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 560669,
+   "match": "Manchester City FC v Leeds United FC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 5,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "Alleyne",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Burnley on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Semenyo",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Expected back 2 Dec",
+      "key": true
+     },
+     {
+      "name": "Rodrigo",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Barcelona permanently",
+      "key": false
+     },
+     {
+      "name": "Reijnders",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Al Qadsiah permanently",
+      "key": false
+     },
+     {
+      "name": "Echeverri",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Benfica on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Phillips",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Sheffield United on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Mukasa",
+      "status": "unavailable",
+      "chance": null,
+      "note": "has joined West Ham on loan for the rest of the seaon.",
+      "key": false
+     },
+     {
+      "name": "Monga",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Swansea City on loan for the rest of the season",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "Perri",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Torino on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Bogle",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 5 Dec",
+      "key": true
+     },
+     {
+      "name": "Bornauw",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Hamburg SV on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Gnonto",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined ACF Fiorentina on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Harrison",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined New England Revolution permanently",
+      "key": false
+     },
+     {
+      "name": "Piroe",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined West Ham United on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Mateo Joseph",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     }
+    ]
+   },
+   "xg": [
+    1.66,
+    1.36
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.86,
+     "fair_odds": 1.16,
+     "min_odds": 1.2
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.811,
+     "fair_odds": 1.23,
+     "min_odds": 1.27
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.788,
+     "fair_odds": 1.27,
+     "min_odds": 1.31
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.773,
+     "fair_odds": 1.29,
+     "min_odds": 1.33
+    },
+    {
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.769,
+     "fair_odds": 1.3,
+     "min_odds": 1.34,
+     "ref_odds": 1.52,
+     "ref_books": 1
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.753,
+     "fair_odds": 1.33,
+     "min_odds": 1.37,
+     "ref_odds": 1.23,
+     "ref_books": 24
+    },
+    {
+     "name": "Away team over 0.5",
+     "market": "FT TTA 0.5",
+     "outcome": "O",
+     "chance": 0.711,
+     "fair_odds": 1.41,
+     "min_odds": 1.45
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.691,
+     "fair_odds": 1.45,
+     "min_odds": 1.49
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.684,
+     "fair_odds": 1.46,
+     "min_odds": 1.51
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.677,
+     "fair_odds": 1.48,
+     "min_odds": 1.52,
+     "ref_odds": 1.19,
+     "ref_books": 24
+    }
+   ],
+   "picks": [
+    {
+     "market": "FT AH -0.75",
+     "outcome": "A",
+     "odds": 2.06,
+     "model": 0.6068,
+     "fair": null,
+     "blended": 0.6068,
+     "edge": 0.2499,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Away +0.75"
+    },
+    {
+     "market": "FT AH -1",
+     "outcome": "A",
+     "odds": 1.76,
+     "model": 0.6764,
+     "fair": null,
+     "blended": 0.6764,
+     "edge": 0.1904,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Away +1"
+    },
+    {
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "odds": 1.52,
+     "model": 0.7687,
+     "fair": 0.6465,
+     "blended": 0.7198,
+     "edge": 0.0941,
+     "gap": 0.1222,
+     "status": "PICK",
+     "note": "",
+     "name": "Asian handicap Away +1.5"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 560665,
+   "match": "Chelsea FC v Crystal Palace FC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 5,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "S\u00e1nchez",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Como on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "J\u00f6rgensen",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined RC Strasbourg on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "James",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Chalobah",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Como permanently",
+      "key": false
+     },
+     {
+      "name": "B.Badiashile",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Napoli on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Hato",
+      "status": "out",
+      "chance": null,
+      "note": "Back injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "M.Sarr",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Real Sociedad on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Gittens",
+      "status": "out",
+      "chance": null,
+      "note": "Ankle injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "D.Essugo",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined RC Strasbourg on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Jo\u00e3o Pedro",
+      "status": "out",
+      "chance": null,
+      "note": "Thigh injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Marc Guiu",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined RB Leipzig permanently",
+      "key": false
+     },
+     {
+      "name": "Lacroix",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Unknown return date",
+      "key": true
+     }
+    ],
+    "away": [
+     {
+      "name": "Sosa",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined FC Cologne on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Chadi Riad",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Sarr",
+      "status": "out",
+      "chance": null,
+      "note": "Groin injury - Expected back 2 Dec",
+      "key": false
+     },
+     {
+      "name": "Devenny",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Stoke City permanently",
+      "key": false
+     },
+     {
+      "name": "Esse",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Millwall on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "M.Fran\u00e7a",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Alverca on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "J.Rak-Sakyi",
+      "status": "unavailable",
+      "chance": null,
+      "note": "has joined  Kasimpasa on loan for the rest of the seaon.",
+      "key": false
+     },
+     {
+      "name": "Cardines",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Bristol City on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Uche",
+      "status": "unavailable",
+      "chance": null,
+      "note": "has returned to Getafe CF",
+      "key": false
+     },
+     {
+      "name": "Tomiyasu",
+      "status": "out",
+      "chance": null,
+      "note": "Calf injury - Expected back 2 Dec",
+      "key": false
+     }
+    ]
+   },
+   "xg": [
+    2.62,
+    1.31
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.932,
+     "fair_odds": 1.07,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.886,
+     "fair_odds": 1.13,
+     "min_odds": 1.16
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.885,
+     "fair_odds": 1.13,
+     "min_odds": 1.16
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.829,
+     "fair_odds": 1.21,
+     "min_odds": 1.24
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.82,
+     "fair_odds": 1.22,
+     "min_odds": 1.26,
+     "ref_odds": 1.17,
+     "ref_books": 24
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.82,
+     "fair_odds": 1.22,
+     "min_odds": 1.26,
+     "ref_odds": 1.2,
+     "ref_books": 24
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.773,
+     "fair_odds": 1.29,
+     "min_odds": 1.33
+    },
+    {
+     "name": "Home team over 1.5",
+     "market": "FT TTH 1.5",
+     "outcome": "O",
+     "chance": 0.704,
+     "fair_odds": 1.42,
+     "min_odds": 1.46
+    },
+    {
+     "name": "Away team over 0.5",
+     "market": "FT TTA 0.5",
+     "outcome": "O",
+     "chance": 0.696,
+     "fair_odds": 1.44,
+     "min_odds": 1.48
+    },
+    {
+     "name": "Asian handicap Home -0.5",
+     "market": "FT AH -0.5",
+     "outcome": "H",
+     "chance": 0.657,
+     "fair_odds": 1.52,
+     "min_odds": 1.57,
+     "ref_odds": 1.56,
+     "ref_books": 2
+    }
+   ],
+   "picks": [
+    {
+     "market": "FT OU 3.25",
+     "outcome": "O",
+     "odds": 2.06,
+     "model": 0.6008,
+     "fair": null,
+     "blended": 0.6008,
+     "edge": 0.2377,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Over 3.25"
+    },
+    {
+     "market": "FT OU 3",
+     "outcome": "O",
+     "odds": 1.79,
+     "model": 0.6636,
+     "fair": null,
+     "blended": 0.6636,
+     "edge": 0.1879,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Over 3"
+    },
+    {
+     "market": "FT AH -1",
+     "outcome": "H",
+     "odds": 1.96,
+     "model": 0.5549,
+     "fair": null,
+     "blended": 0.5549,
+     "edge": 0.0877,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home -1"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 560663,
+   "match": "Liverpool FC v Sunderland AFC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 2,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "Pecsi",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined TSV Hartberg on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Jaros",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Bradley",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Expected back 12 Dec",
+      "key": false
+     },
+     {
+      "name": "Leoni",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Expected back 12 Dec",
+      "key": false
+     },
+     {
+      "name": "Ramsay",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined St Mirren on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Gakpo",
+      "status": "out",
+      "chance": null,
+      "note": "Calf injury - Expected back 2 Dec",
+      "key": true
+     },
+     {
+      "name": "Gravenberch",
+      "status": "doubtful",
+      "chance": 0.25,
+      "note": "Foot injury - 25% chance of playing",
+      "key": false
+     },
+     {
+      "name": "C.Jones",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Internazionale permanently",
+      "key": false
+     },
+     {
+      "name": "Bajcetic",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Celta Vigo permanently",
+      "key": false
+     },
+     {
+      "name": "Ekitik\u00e9",
+      "status": "out",
+      "chance": null,
+      "note": "Achilles injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Elliott",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Valencia on loan for the rest of the season",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "Patterson",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Wrexham permanently",
+      "key": false
+     },
+     {
+      "name": "Ballard",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Seelt",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Swansea City on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Hjelde",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined KV Mechelen on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Masuaku",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Konyaspor permanently",
+      "key": false
+     },
+     {
+      "name": "Meunier",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 20 Dec",
+      "key": true
+     },
+     {
+      "name": "E.Le F\u00e9e",
+      "status": "doubtful",
+      "chance": 0.25,
+      "note": "Knee injury - 25% chance of playing",
+      "key": true
+     },
+     {
+      "name": "Diarra",
+      "status": "out",
+      "chance": null,
+      "note": "Muscular injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Xhaka",
+      "status": "out",
+      "chance": null,
+      "note": "Calf injury - Unknown return date",
+      "key": true
+     },
+     {
+      "name": "Adingra",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Ajax on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Mundle",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Brobbey",
+      "status": "out",
+      "chance": null,
+      "note": "Muscular injury - Unknown return date",
+      "key": true
+     }
+    ]
+   },
+   "xg": [
+    2.73,
+    0.69
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.983,
+     "fair_odds": 1.02,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.931,
+     "fair_odds": 1.07,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.922,
+     "fair_odds": 1.08,
+     "min_odds": 1.15,
+     "ref_odds": 1.06,
+     "ref_books": 24
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.893,
+     "fair_odds": 1.12,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.861,
+     "fair_odds": 1.16,
+     "min_odds": 1.2,
+     "ref_odds": 1.15,
+     "ref_books": 24
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.838,
+     "fair_odds": 1.19,
+     "min_odds": 1.23
+    },
+    {
+     "name": "Away team under 1.5",
+     "market": "FT TTA 1.5",
+     "outcome": "U",
+     "chance": 0.81,
+     "fair_odds": 1.24,
+     "min_odds": 1.27
+    },
+    {
+     "name": "Asian handicap Home -0.5",
+     "market": "FT AH -0.5",
+     "outcome": "H",
+     "chance": 0.801,
+     "fair_odds": 1.25,
+     "min_odds": 1.29
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.74,
+     "fair_odds": 1.35,
+     "min_odds": 1.39
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.731,
+     "fair_odds": 1.37,
+     "min_odds": 1.41
+    },
+    {
+     "name": "Home team over 1.5",
+     "market": "FT TTH 1.5",
+     "outcome": "O",
+     "chance": 0.723,
+     "fair_odds": 1.38,
+     "min_odds": 1.43
+    }
+   ],
+   "picks": [
+    {
+     "market": "FT AH -1",
+     "outcome": "H",
+     "odds": 1.49,
+     "model": 0.7338,
+     "fair": null,
+     "blended": 0.7338,
+     "edge": 0.0934,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home -1"
+    },
+    {
+     "market": "FT AH -1.5",
+     "outcome": "H",
+     "odds": 1.94,
+     "model": 0.5967,
+     "fair": 0.5013,
+     "blended": 0.5585,
+     "edge": 0.0835,
+     "gap": 0.0954,
+     "status": "PICK",
+     "note": "",
+     "name": "Asian handicap Home -1.5"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 560670,
+   "match": "Newcastle United FC v Manchester United FC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T20:15:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 5,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "Jaouen",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "A.Murphy",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined FC Kaiserslautern on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Joelinton",
+      "status": "out",
+      "chance": null,
+      "note": "Unspecified injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Steur",
+      "status": "doubtful",
+      "chance": 0.75,
+      "note": "Illness - 75% chance of playing",
+      "key": false
+     },
+     {
+      "name": "Woltemade",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Juventus on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Neave",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Wolves on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Shahar",
+      "status": "unavailable",
+      "chance": null,
+      "note": "has joined Arouca on loan for the rest of the seaon.",
+      "key": false
+     },
+     {
+      "name": "Fernandez-Pardo",
+      "status": "doubtful",
+      "chance": 0.75,
+      "note": "Unspecified injury - 75% chance of playing",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "Baleba",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Expected back 1 Feb",
+      "key": false
+     },
+     {
+      "name": "Bayindir",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Celta Vigo on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Maguire",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 5 Dec",
+      "key": true
+     },
+     {
+      "name": "Fredricson",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Lausanne-Sport permanently",
+      "key": false
+     },
+     {
+      "name": "Rashford",
+      "status": "out",
+      "chance": null,
+      "note": "Hip injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Ugarte",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Collyer",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined West Brom permanently",
+      "key": false
+     },
+     {
+      "name": "\u0160e\u0161ko",
+      "status": "out",
+      "chance": null,
+      "note": "Shin injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Obi",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Willem II on loan for the rest of the season",
+      "key": false
+     }
+    ]
+   },
+   "xg": [
+    2.5,
+    1.22
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.935,
+     "fair_odds": 1.07,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.877,
+     "fair_odds": 1.14,
+     "min_odds": 1.17
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.868,
+     "fair_odds": 1.15,
+     "min_odds": 1.19
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.831,
+     "fair_odds": 1.2,
+     "min_odds": 1.24
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.823,
+     "fair_odds": 1.22,
+     "min_odds": 1.25,
+     "ref_odds": 1.42,
+     "ref_books": 24
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.814,
+     "fair_odds": 1.23,
+     "min_odds": 1.26,
+     "ref_odds": 1.26,
+     "ref_books": 24
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.757,
+     "fair_odds": 1.32,
+     "min_odds": 1.36
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.683,
+     "fair_odds": 1.46,
+     "min_odds": 1.51
+    },
+    {
+     "name": "Home team over 1.5",
+     "market": "FT TTH 1.5",
+     "outcome": "O",
+     "chance": 0.682,
+     "fair_odds": 1.47,
+     "min_odds": 1.51
+    },
+    {
+     "name": "Away team over 0.5",
+     "market": "FT TTA 0.5",
+     "outcome": "O",
+     "chance": 0.673,
+     "fair_odds": 1.49,
+     "min_odds": 1.53
+    },
+    {
+     "name": "Asian handicap Home -0.5",
+     "market": "FT AH -0.5",
+     "outcome": "H",
+     "chance": 0.654,
+     "fair_odds": 1.53,
+     "min_odds": 1.58,
+     "ref_odds": 2.17,
+     "ref_books": 2
+    }
+   ],
+   "picks": [
+    {
+     "market": "FT AH -0.25",
+     "outcome": "H",
+     "odds": 2.0,
+     "model": 0.6983,
+     "fair": null,
+     "blended": 0.6983,
+     "edge": 0.3965,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home -0.25"
+    },
+    {
+     "market": "FT AH 0",
+     "outcome": "H",
+     "odds": 1.71,
+     "model": 0.7576,
+     "fair": null,
+     "blended": 0.7576,
+     "edge": 0.2956,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Draw no bet: Home"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 560666,
+   "match": "Aston Villa FC v Everton FC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T20:15:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "h2h_games": 5,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "Digne",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Paris Saint-Germain permanently",
+      "key": false
+     },
+     {
+      "name": "A.Garc\u00eda",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Getafe on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Nedeljkovic",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Rangers on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Bailey",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Olympiakos permanently",
+      "key": false
+     },
+     {
+      "name": "Onana",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Iling Jr",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Bolton Wanderers on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Watkins",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Al Hilal permanently",
+      "key": false
+     },
+     {
+      "name": "Ruggeri",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Expected back 2 Jan",
+      "key": false
+     },
+     {
+      "name": "Lynch",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Oxford United on loan until January",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "Tarkowski",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 13 Dec",
+      "key": true
+     },
+     {
+      "name": "Patterson",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Torino permanently",
+      "key": false
+     },
+     {
+      "name": "Aznou",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Malaga on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Beto",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Fiorentina permanently",
+      "key": false
+     }
+    ]
+   },
+   "xg": [
+    1.74,
+    1.12
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.906,
+     "fair_odds": 1.1,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.839,
+     "fair_odds": 1.19,
+     "min_odds": 1.23
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.787,
+     "fair_odds": 1.27,
+     "min_odds": 1.31
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.762,
+     "fair_odds": 1.31,
+     "min_odds": 1.35
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.756,
+     "fair_odds": 1.32,
+     "min_odds": 1.36,
+     "ref_odds": 1.28,
+     "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.756,
+     "fair_odds": 1.32,
+     "min_odds": 1.36
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.748,
+     "fair_odds": 1.34,
+     "min_odds": 1.38,
+     "ref_odds": 1.28,
+     "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.715,
+     "fair_odds": 1.4,
+     "min_odds": 1.44
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.672,
+     "fair_odds": 1.49,
+     "min_odds": 1.53
+    },
+    {
+     "name": "Away team under 1.5",
+     "market": "FT TTA 1.5",
+     "outcome": "U",
+     "chance": 0.662,
+     "fair_odds": 1.51,
+     "min_odds": 1.56
+    }
+   ],
+   "picks": [],
    "odds_checked": true,
    "odds_source": "reference: median of European bookmakers"
   },
@@ -2320,106 +2805,86 @@
     ]
    },
    "xg": [
-    1.27,
-    1.69
+    1.34,
+    1.43
    ],
    "shortlist": [
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.879,
-     "fair_odds": 1.14,
-     "min_odds": 1.17
-    },
     {
      "name": "Under 4.5",
      "market": "FT OU 4.5",
      "outcome": "U",
-     "chance": 0.822,
-     "fair_odds": 1.22,
-     "min_odds": 1.25
+     "chance": 0.852,
+     "fair_odds": 1.17,
+     "min_odds": 1.21
     },
     {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.779,
-     "fair_odds": 1.28,
-     "min_odds": 1.32
-    },
-    {
-     "name": "Away team over 0.5",
-     "market": "FT TTA 0.5",
-     "outcome": "O",
-     "chance": 0.779,
-     "fair_odds": 1.28,
-     "min_odds": 1.32
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.754,
-     "fair_odds": 1.33,
-     "min_odds": 1.37,
-     "ref_odds": 1.28,
-     "ref_books": 24
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.843,
+     "fair_odds": 1.19,
+     "min_odds": 1.22
     },
     {
      "name": "Asian handicap Home +1.5",
      "market": "FT AH 1.5",
      "outcome": "H",
-     "chance": 0.748,
+     "chance": 0.814,
+     "fair_odds": 1.23,
+     "min_odds": 1.27
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.749,
      "fair_odds": 1.34,
      "min_odds": 1.38
     },
     {
-     "name": "Asian handicap Away +0.5",
-     "market": "FT AH -0.5",
-     "outcome": "A",
-     "chance": 0.712,
-     "fair_odds": 1.4,
-     "min_odds": 1.45,
-     "ref_odds": 1.67,
-     "ref_books": 3
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.739,
+     "fair_odds": 1.35,
+     "min_odds": 1.39,
+     "ref_odds": 1.29,
+     "ref_books": 24
     },
     {
-     "name": "Draw or Away",
-     "market": "FT DC",
-     "outcome": "X2",
-     "chance": 0.705,
-     "fair_odds": 1.42,
-     "min_odds": 1.46,
-     "ref_odds": 1.68,
-     "ref_books": 24
+     "name": "Away team over 0.5",
+     "market": "FT TTA 0.5",
+     "outcome": "O",
+     "chance": 0.727,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
     },
     {
      "name": "Home team over 0.5",
      "market": "FT TTH 0.5",
      "outcome": "O",
-     "chance": 0.687,
-     "fair_odds": 1.46,
-     "min_odds": 1.5
+     "chance": 0.705,
+     "fair_odds": 1.42,
+     "min_odds": 1.46
     },
     {
      "name": "1st half Over 0.5",
      "market": "1H OU 0.5",
      "outcome": "O",
-     "chance": 0.685,
-     "fair_odds": 1.46,
-     "min_odds": 1.5
+     "chance": 0.662,
+     "fair_odds": 1.51,
+     "min_odds": 1.56
     }
    ],
    "picks": [
     {
      "market": "FT AH -0.25",
      "outcome": "A",
-     "odds": 2.04,
-     "model": 0.6515,
+     "odds": 2.0,
+     "model": 0.5847,
      "fair": null,
-     "blended": 0.6515,
-     "edge": 0.3291,
+     "blended": 0.5847,
+     "edge": 0.1695,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -2429,10 +2894,10 @@
      "market": "FT AH -1",
      "outcome": "A",
      "odds": 1.36,
-     "model": 0.8348,
+     "model": 0.7911,
      "fair": null,
-     "blended": 0.8348,
-     "edge": 0.1353,
+     "blended": 0.7911,
+     "edge": 0.0759,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -2575,103 +3040,95 @@
     ]
    },
    "xg": [
-    1.35,
-    1.11
+    1.49,
+    1.14
    ],
    "shortlist": [
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.896,
-     "fair_odds": 1.12,
-     "min_odds": 1.15
-    },
     {
      "name": "Asian handicap Home +1.5",
      "market": "FT AH 1.5",
      "outcome": "H",
-     "chance": 0.879,
-     "fair_odds": 1.14,
-     "min_odds": 1.17
+     "chance": 0.885,
+     "fair_odds": 1.13,
+     "min_odds": 1.16
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.873,
+     "fair_odds": 1.15,
+     "min_odds": 1.18
     },
     {
      "name": "Asian handicap Away +1.5",
      "market": "FT AH -1.5",
      "outcome": "A",
-     "chance": 0.803,
-     "fair_odds": 1.25,
-     "min_odds": 1.28
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.723,
-     "fair_odds": 1.38,
-     "min_odds": 1.43,
-     "ref_odds": 1.28,
-     "ref_books": 24
+     "chance": 0.775,
+     "fair_odds": 1.29,
+     "min_odds": 1.33
     },
     {
      "name": "Home team over 0.5",
      "market": "FT TTH 0.5",
      "outcome": "O",
-     "chance": 0.708,
-     "fair_odds": 1.41,
-     "min_odds": 1.45
+     "chance": 0.741,
+     "fair_odds": 1.35,
+     "min_odds": 1.39
     },
     {
-     "name": "Under 3.5",
-     "market": "FT OU 3.5",
-     "outcome": "U",
-     "chance": 0.705,
-     "fair_odds": 1.42,
-     "min_odds": 1.46
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.694,
-     "fair_odds": 1.44,
-     "min_odds": 1.48,
-     "ref_odds": 1.96,
-     "ref_books": 5
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.735,
+     "fair_odds": 1.36,
+     "min_odds": 1.4,
+     "ref_odds": 1.28,
+     "ref_books": 24
     },
     {
      "name": "Over 1.5",
      "market": "FT OU 1.5",
      "outcome": "O",
-     "chance": 0.691,
-     "fair_odds": 1.45,
-     "min_odds": 1.49
+     "chance": 0.724,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.711,
+     "fair_odds": 1.41,
+     "min_odds": 1.45,
+     "ref_odds": 1.91,
+     "ref_books": 5
     },
     {
      "name": "Home or Draw",
      "market": "FT DC",
      "outcome": "1X",
-     "chance": 0.687,
-     "fair_odds": 1.46,
-     "min_odds": 1.5,
+     "chance": 0.704,
+     "fair_odds": 1.42,
+     "min_odds": 1.46,
      "ref_odds": 1.89,
      "ref_books": 24
+    },
+    {
+     "name": "Under 3.5",
+     "market": "FT OU 3.5",
+     "outcome": "U",
+     "chance": 0.671,
+     "fair_odds": 1.49,
+     "min_odds": 1.54
     },
     {
      "name": "Away team under 1.5",
      "market": "FT TTA 1.5",
      "outcome": "U",
-     "chance": 0.665,
-     "fair_odds": 1.5,
-     "min_odds": 1.55
-    },
-    {
-     "name": "1st half Under 1.5",
-     "market": "1H OU 1.5",
-     "outcome": "U",
-     "chance": 0.663,
-     "fair_odds": 1.51,
-     "min_odds": 1.55
+     "chance": 0.654,
+     "fair_odds": 1.53,
+     "min_odds": 1.57
     }
    ],
    "picks": [
@@ -2679,512 +3136,16 @@
      "market": "FT AH 1",
      "outcome": "H",
      "odds": 1.48,
-     "model": 0.8191,
+     "model": 0.829,
      "fair": null,
-     "blended": 0.8191,
-     "edge": 0.2122,
+     "blended": 0.829,
+     "edge": 0.2269,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Home +1"
-    },
-    {
-     "market": "FT OU 2.75",
-     "outcome": "U",
-     "odds": 1.88,
-     "model": 0.6101,
-     "fair": null,
-     "blended": 0.6101,
-     "edge": 0.147,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Under 2.75"
     }
    ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 560670,
-   "match": "Newcastle United FC v Manchester United FC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T20:15:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "Jaouen",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "A.Murphy",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined FC Kaiserslautern on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Joelinton",
-      "status": "out",
-      "chance": null,
-      "note": "Unspecified injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Steur",
-      "status": "doubtful",
-      "chance": 0.75,
-      "note": "Illness - 75% chance of playing",
-      "key": false
-     },
-     {
-      "name": "Woltemade",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Juventus on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Neave",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Wolves on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Shahar",
-      "status": "unavailable",
-      "chance": null,
-      "note": "has joined Arouca on loan for the rest of the seaon.",
-      "key": false
-     },
-     {
-      "name": "Fernandez-Pardo",
-      "status": "doubtful",
-      "chance": 0.75,
-      "note": "Unspecified injury - 75% chance of playing",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "Baleba",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Expected back 1 Feb",
-      "key": false
-     },
-     {
-      "name": "Bayindir",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Celta Vigo on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Maguire",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 5 Dec",
-      "key": true
-     },
-     {
-      "name": "Fredricson",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Lausanne-Sport permanently",
-      "key": false
-     },
-     {
-      "name": "Rashford",
-      "status": "out",
-      "chance": null,
-      "note": "Hip injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Ugarte",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Collyer",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined West Brom permanently",
-      "key": false
-     },
-     {
-      "name": "\u0160e\u0161ko",
-      "status": "out",
-      "chance": null,
-      "note": "Shin injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Obi",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Willem II on loan for the rest of the season",
-      "key": false
-     }
-    ]
-   },
-   "xg": [
-    2.51,
-    1.39
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.917,
-     "fair_odds": 1.09,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.883,
-     "fair_odds": 1.13,
-     "min_odds": 1.17
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.878,
-     "fair_odds": 1.14,
-     "min_odds": 1.17
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.81,
-     "fair_odds": 1.23,
-     "min_odds": 1.27,
-     "ref_odds": 1.25,
-     "ref_books": 24
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.802,
-     "fair_odds": 1.25,
-     "min_odds": 1.28
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.794,
-     "fair_odds": 1.26,
-     "min_odds": 1.3,
-     "ref_odds": 1.42,
-     "ref_books": 24
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.771,
-     "fair_odds": 1.3,
-     "min_odds": 1.34
-    },
-    {
-     "name": "Away team over 0.5",
-     "market": "FT TTA 0.5",
-     "outcome": "O",
-     "chance": 0.716,
-     "fair_odds": 1.4,
-     "min_odds": 1.44
-    },
-    {
-     "name": "Home team over 1.5",
-     "market": "FT TTH 1.5",
-     "outcome": "O",
-     "chance": 0.683,
-     "fair_odds": 1.46,
-     "min_odds": 1.51
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT AH -0.25",
-     "outcome": "H",
-     "odds": 2.02,
-     "model": 0.6653,
-     "fair": null,
-     "blended": 0.6653,
-     "edge": 0.344,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Home -0.25"
-    },
-    {
-     "market": "FT AH 0",
-     "outcome": "H",
-     "odds": 1.76,
-     "model": 0.7237,
-     "fair": null,
-     "blended": 0.7237,
-     "edge": 0.2737,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Draw no bet: Home"
-    },
-    {
-     "market": "FT OU 3.25",
-     "outcome": "O",
-     "odds": 1.98,
-     "model": 0.5975,
-     "fair": null,
-     "blended": 0.5975,
-     "edge": 0.1831,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Over 3.25"
-    },
-    {
-     "market": "FT OU 3",
-     "outcome": "O",
-     "odds": 1.73,
-     "model": 0.6626,
-     "fair": null,
-     "blended": 0.6626,
-     "edge": 0.1464,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Over 3"
-    }
-   ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 560666,
-   "match": "Aston Villa FC v Everton FC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T20:15:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "Digne",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Paris Saint-Germain permanently",
-      "key": false
-     },
-     {
-      "name": "A.Garc\u00eda",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Getafe on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Nedeljkovic",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Rangers on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Bailey",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Olympiakos permanently",
-      "key": false
-     },
-     {
-      "name": "Onana",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Iling Jr",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Bolton Wanderers on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Watkins",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Al Hilal permanently",
-      "key": false
-     },
-     {
-      "name": "Ruggeri",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Expected back 2 Jan",
-      "key": false
-     },
-     {
-      "name": "Lynch",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Oxford United on loan until January",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "Tarkowski",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 13 Dec",
-      "key": true
-     },
-     {
-      "name": "Patterson",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Torino permanently",
-      "key": false
-     },
-     {
-      "name": "Aznou",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Malaga on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Beto",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Fiorentina permanently",
-      "key": false
-     }
-    ]
-   },
-   "xg": [
-    1.7,
-    1.09
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.908,
-     "fair_odds": 1.1,
-     "min_odds": 1.15
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.85,
-     "fair_odds": 1.18,
-     "min_odds": 1.21
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.78,
-     "fair_odds": 1.28,
-     "min_odds": 1.32
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.757,
-     "fair_odds": 1.32,
-     "min_odds": 1.36
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.752,
-     "fair_odds": 1.33,
-     "min_odds": 1.37,
-     "ref_odds": 1.28,
-     "ref_books": 24
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.751,
-     "fair_odds": 1.33,
-     "min_odds": 1.37
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.75,
-     "fair_odds": 1.33,
-     "min_odds": 1.37,
-     "ref_odds": 1.28,
-     "ref_books": 24
-    },
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.719,
-     "fair_odds": 1.39,
-     "min_odds": 1.43
-    },
-    {
-     "name": "Away team under 1.5",
-     "market": "FT TTA 1.5",
-     "outcome": "U",
-     "chance": 0.672,
-     "fair_odds": 1.49,
-     "min_odds": 1.53
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.664,
-     "fair_odds": 1.51,
-     "min_odds": 1.55
-    }
-   ],
-   "picks": [],
    "odds_checked": true,
    "odds_source": "reference: median of European bookmakers"
   },
@@ -3468,33 +3429,59 @@
     ]
    },
    "xg": [
-    1.24,
-    0.84
+    1.44,
+    0.83
    ],
    "shortlist": [
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.939,
-     "fair_odds": 1.06,
-     "min_odds": 1.15
-    },
     {
      "name": "Asian handicap Home +1.5",
      "market": "FT AH 1.5",
      "outcome": "H",
-     "chance": 0.919,
+     "chance": 0.931,
+     "fair_odds": 1.07,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.92,
      "fair_odds": 1.09,
      "min_odds": 1.15
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.783,
+     "fair_odds": 1.28,
+     "min_odds": 1.32
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.775,
+     "fair_odds": 1.29,
+     "min_odds": 1.33,
+     "ref_odds": 1.2,
+     "ref_books": 24
+    },
+    {
+     "name": "Away team under 1.5",
+     "market": "FT TTA 1.5",
+     "outcome": "U",
+     "chance": 0.762,
+     "fair_odds": 1.31,
+     "min_odds": 1.35
     },
     {
      "name": "Asian handicap Away +1.5",
      "market": "FT AH -1.5",
      "outcome": "A",
-     "chance": 0.794,
-     "fair_odds": 1.26,
-     "min_odds": 1.3,
+     "chance": 0.744,
+     "fair_odds": 1.34,
+     "min_odds": 1.38,
      "ref_odds": 1.4,
      "ref_books": 1
     },
@@ -3502,61 +3489,35 @@
      "name": "Under 3.5",
      "market": "FT OU 3.5",
      "outcome": "U",
-     "chance": 0.774,
-     "fair_odds": 1.29,
-     "min_odds": 1.33
-    },
-    {
-     "name": "Away team under 1.5",
-     "market": "FT TTA 1.5",
-     "outcome": "U",
-     "chance": 0.759,
-     "fair_odds": 1.32,
-     "min_odds": 1.36
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.75,
-     "fair_odds": 1.33,
-     "min_odds": 1.37
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
      "chance": 0.742,
      "fair_odds": 1.35,
-     "min_odds": 1.39,
-     "ref_odds": 1.2,
+     "min_odds": 1.39
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.728,
+     "fair_odds": 1.37,
+     "min_odds": 1.41
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.723,
+     "fair_odds": 1.38,
+     "min_odds": 1.42,
+     "ref_odds": 1.26,
      "ref_books": 24
     },
     {
      "name": "1st half Under 1.5",
      "market": "1H OU 1.5",
      "outcome": "U",
-     "chance": 0.72,
-     "fair_odds": 1.39,
-     "min_odds": 1.43
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.7,
-     "fair_odds": 1.43,
-     "min_odds": 1.47,
-     "ref_odds": 1.26,
-     "ref_books": 24
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.68,
-     "fair_odds": 1.47,
-     "min_odds": 1.52
+     "chance": 0.692,
+     "fair_odds": 1.44,
+     "min_odds": 1.49
     }
    ],
    "picks": [
@@ -3564,10 +3525,10 @@
      "market": "FT OU 2.75",
      "outcome": "U",
      "odds": 1.9,
-     "model": 0.7033,
+     "model": 0.6577,
      "fair": null,
-     "blended": 0.7033,
-     "edge": 0.3363,
+     "blended": 0.6577,
+     "edge": 0.2497,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3576,11 +3537,11 @@
     {
      "market": "FT AH -0.75",
      "outcome": "A",
-     "odds": 1.98,
-     "model": 0.6065,
+     "odds": 1.99,
+     "model": 0.5512,
      "fair": null,
-     "blended": 0.6065,
-     "edge": 0.2009,
+     "blended": 0.5512,
+     "edge": 0.0968,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3590,27 +3551,14 @@
      "market": "FT AH -1",
      "outcome": "A",
      "odds": 1.65,
-     "model": 0.6953,
+     "model": 0.6424,
      "fair": null,
-     "blended": 0.6953,
-     "edge": 0.1472,
+     "blended": 0.6424,
+     "edge": 0.06,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Away +1"
-    },
-    {
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "odds": 1.4,
-     "model": 0.7942,
-     "fair": 0.704,
-     "blended": 0.7581,
-     "edge": 0.0613,
-     "gap": 0.0901,
-     "status": "PICK",
-     "note": "",
-     "name": "Asian handicap Away +1.5"
     }
    ],
    "odds_checked": true,
@@ -3827,101 +3775,142 @@
    "odds_source": null
   },
   {
-   "id": 559609,
-   "match": "Toulouse FC v Paris Saint-Germain FC",
-   "league": "Ligue 1",
+   "id": 558502,
+   "match": "Bologna FC 1909 v AS Roma",
+   "league": "Serie A",
    "kickoff": "2026-12-04T19:45:00Z",
    "form_games": [
     8,
     8
    ],
-   "h2h_games": 5,
+   "h2h_games": 3,
    "injuries_entered": false,
    "data_ok": true,
    "news": {
     "checked": false
    },
    "xg": [
-    1.42,
-    2.28
+    1.46,
+    2.04
    ],
    "shortlist": [
     {
      "name": "Asian handicap Away +1.5",
      "market": "FT AH -1.5",
      "outcome": "A",
-     "chance": 0.899,
-     "fair_odds": 1.11,
-     "min_odds": 1.15
+     "chance": 0.876,
+     "fair_odds": 1.14,
+     "min_odds": 1.18
     },
     {
      "name": "Over 1.5",
      "market": "FT OU 1.5",
      "outcome": "O",
-     "chance": 0.866,
-     "fair_odds": 1.15,
-     "min_odds": 1.19
+     "chance": 0.847,
+     "fair_odds": 1.18,
+     "min_odds": 1.22
     },
     {
      "name": "Away team over 0.5",
      "market": "FT TTA 0.5",
      "outcome": "O",
-     "chance": 0.857,
-     "fair_odds": 1.17,
-     "min_odds": 1.2
+     "chance": 0.831,
+     "fair_odds": 1.2,
+     "min_odds": 1.24
     },
     {
      "name": "Home or Away",
      "market": "FT DC",
      "outcome": "12",
-     "chance": 0.794,
-     "fair_odds": 1.26,
-     "min_odds": 1.3
-    },
-    {
-     "name": "Asian handicap Away +0.5",
-     "market": "FT AH -0.5",
-     "outcome": "A",
-     "chance": 0.767,
-     "fair_odds": 1.3,
-     "min_odds": 1.34
-    },
-    {
-     "name": "Draw or Away",
-     "market": "FT DC",
-     "outcome": "X2",
-     "chance": 0.759,
-     "fair_odds": 1.32,
-     "min_odds": 1.36
+     "chance": 0.778,
+     "fair_odds": 1.28,
+     "min_odds": 1.32,
+     "ref_odds": 1.24,
+     "ref_books": 24
     },
     {
      "name": "1st half Over 0.5",
      "market": "1H OU 0.5",
      "outcome": "O",
-     "chance": 0.755,
-     "fair_odds": 1.32,
-     "min_odds": 1.36
+     "chance": 0.739,
+     "fair_odds": 1.35,
+     "min_odds": 1.39
     },
     {
      "name": "Home team over 0.5",
      "market": "FT TTH 0.5",
      "outcome": "O",
-     "chance": 0.724,
-     "fair_odds": 1.38,
-     "min_odds": 1.42
+     "chance": 0.733,
+     "fair_odds": 1.36,
+     "min_odds": 1.4
     },
     {
      "name": "Under 4.5",
      "market": "FT OU 4.5",
      "outcome": "U",
-     "chance": 0.688,
-     "fair_odds": 1.45,
-     "min_odds": 1.5
+     "chance": 0.725,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
+    },
+    {
+     "name": "Asian handicap Away +0.5",
+     "market": "FT AH -0.5",
+     "outcome": "A",
+     "chance": 0.725,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
+    },
+    {
+     "name": "Draw or Away",
+     "market": "FT DC",
+     "outcome": "X2",
+     "chance": 0.717,
+     "fair_odds": 1.39,
+     "min_odds": 1.44,
+     "ref_odds": 1.19,
+     "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.701,
+     "fair_odds": 1.43,
+     "min_odds": 1.47,
+     "ref_odds": 1.4,
+     "ref_books": 1
     }
    ],
-   "picks": [],
-   "odds_checked": false,
-   "odds_source": null
+   "picks": [
+    {
+     "market": "FT OU 2.75",
+     "outcome": "O",
+     "odds": 1.87,
+     "model": 0.6293,
+     "fair": null,
+     "blended": 0.6293,
+     "edge": 0.1767,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Over 2.75"
+    },
+    {
+     "market": "FT AH 1",
+     "outcome": "H",
+     "odds": 1.69,
+     "model": 0.6147,
+     "fair": null,
+     "blended": 0.6147,
+     "edge": 0.0388,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home +1"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
   }
  ],
  "note": "Injuries and Sportybet prices are not on the free tier: add them in data/manual.json. 'min_odds' is the lowest price at which a shortlisted market is worth taking."
