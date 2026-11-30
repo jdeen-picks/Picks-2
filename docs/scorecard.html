@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--good:#14663a;--good-bg:#dff5e6;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--good:#7be3a2;--good-bg:#12301d;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font:600 14px 'Playfair Display',Georgia,serif;color:#ffe3ec;margin:0;max-width:30ch}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+h3{font:600 20px 'Playfair Display',Georgia,serif;margin:0 0 10px}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.sum b{display:block;font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.sum span{font-size:12px;color:var(--mute)}
+.mr{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.mr small{display:block;color:var(--mute);font-size:12.5px}
+.mr .r{text-align:right;white-space:nowrap}
+.up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.note{font-size:13px;background:var(--accent-bg);color:var(--accent);border-radius:12px;padding:8px 10px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav"><a class="chip" href="./">Today</a><a class="chip" href="results.html">Results</a><a class="chip" href="mybets.html">My bets</a><a class="chip" href="news.html">Team news</a><span class="chip on">Scorecard</span></div>
+    <h1>Model <em>Scorecard</em></h1>
+    <p class="tag">Does the model's confidence match what really happens?</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="card"><h3>Legs: said vs won</h3><div id="legs"></div></div>
+  <div class="card"><h3>By market type</h3><div id="fam"></div></div>
+  <div class="card"><h3>Slips: said vs won</h3><div id="slips"></div></div>
+  <p class="foot">Counts only the model's daily slips, so the numbers are small at first. Past results do not predict future ones. For 18+ only.</p>
+</div>
+<script>
+(function(){
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function $(i){return document.getElementById(i);}
+  function stat(box,v,t){var d=el('div');d.appendChild(el('b',null,v));d.appendChild(el('span',null,t));box.appendChild(d);}
+  function row(box,a,b,c,cls){var r=el('div','mr'),l=el('div');l.appendChild(document.createTextNode(a));l.appendChild(el('small',null,b));
+    var x=el('div','r');x.appendChild(el('b',cls||null,c));r.appendChild(l);r.appendChild(x);box.appendChild(r);}
+  function fam(n){n=n.toLowerCase();
+    if(n.indexOf('asian')>=0||n.indexOf('draw no bet')>=0)return 'Asian handicap';
+    if(n.indexOf('team')>=0)return 'Team goals';
+    if(n.indexOf('or draw')>=0||n.indexOf('or away')>=0)return 'Double chance';
+    if(n.indexOf('1st half')>=0)return '1st half goals';
+    if(n.indexOf('over')>=0||n.indexOf('under')>=0)return 'Over / Under';
+    return 'Other';}
+  function gap(said,won){var g=Math.round((won-said)*100);return (g>=0?'+':'')+g+' pts';}
+  function render(d){
+    var H=d.slip_history||[],legs=[],slips=[];
+    H.forEach(function(x){if(x.skipped||!x.legs||!x.legs.length)return;var lost=false,pend=false;
+      x.legs.forEach(function(l){if(l.res===1||l.res===0)legs.push(l);if(l.res===0)lost=true;else if(l.res!==1)pend=true;});
+      if(lost)slips.push({p:x.chance,w:0});else if(!pend)slips.push({p:x.chance,w:1});});
+    var s=$('sum');
+    if(legs.length<30){var n=el('div','note','Only '+legs.length+' legs have finished so far. Numbers this small are mostly luck. Wait for at least 30 before trusting them.');s.parentNode.insertBefore(n,s);}
+    var lw=0,ls=0;legs.forEach(function(l){lw+=l.res;ls+=l.chance;});
+    var sw=0,ss=0;slips.forEach(function(x){sw+=x.w;ss+=x.p;});
+    stat(s,legs.length,'legs finished');stat(s,legs.length?Math.round(100*lw/legs.length)+'%':'-','legs won');stat(s,slips.length?sw+' / '+slips.length:'-','slips won');
+    var L=$('legs');
+    if(!legs.length)L.appendChild(el('p','hint','No finished legs yet.'));
+    else row(L,'All legs','Model said '+Math.round(100*ls/legs.length)+'%, actually won '+Math.round(100*lw/legs.length)+'%',gap(ls/legs.length,lw/legs.length),lw/legs.length>=ls/legs.length?'up':'dn');
+    var F={};legs.forEach(function(l){var k=fam(l.name);(F[k]=F[k]||{n:0,w:0,s:0});F[k].n++;F[k].w+=l.res;F[k].s+=l.chance;});
+    var fb=$('fam');
+    Object.keys(F).sort(function(a,b){return F[b].n-F[a].n;}).forEach(function(k){var f=F[k];
+      row(fb,k,f.n+' legs · said '+Math.round(100*f.s/f.n)+'% · won '+Math.round(100*f.w/f.n)+'%',gap(f.s/f.n,f.w/f.n),f.w/f.n>=f.s/f.n?'up':'dn');});
+    if(!Object.keys(F).length)fb.appendChild(el('p','hint','Nothing to show yet.'));
+    var S=$('slips');
+    if(!slips.length)S.appendChild(el('p','hint','No finished slips yet.'));
+    else row(S,'All slips','Model said '+Math.round(100*ss/slips.length)+'%, actually won '+Math.round(100*sw/slips.length)+'%',gap(ss/slips.length,sw/slips.length),sw/slips.length>=ss/slips.length?'up':'dn');
+  }
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(render)
+    .catch(function(){$('sum').appendChild(el('p','hint','Could not load the data. Try again in a minute.'));});
+})();
+</script>
+</body>
+</html>
