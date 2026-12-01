@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks finished games for the saved slips, marks legs won/lost, and sends a Telegram alert once a slip is decided.
-Cheap: it only calls football-data.org for legs that are not settled yet. Usage: python settle.py [--mock] [--dry]"""
+Also keeps ONE slip per window (Wed-Sat, Sun-Tue). Cheap: it only calls football-data.org for legs that are not settled yet.
+Usage: python settle.py [--mock] [--dry]"""
 import json, os, sys, datetime, urllib.request, urllib.parse
 import fd_run as F
 
@@ -16,6 +17,23 @@ def send(text):
             return r.status == 200
     except Exception as e:
         print("Telegram failed:", type(e).__name__); return False
+
+def window_start(iso):
+    """Your two windows: Wednesday to Saturday, and Sunday to Tuesday. Returns the first day of the window."""
+    d = datetime.date.fromisoformat(iso); wd = d.weekday()          # Monday = 0
+    start = d - datetime.timedelta(days=(wd - 2) if wd in (2, 3, 4, 5) else (wd + 1) % 7)
+    return start.isoformat()
+
+def prune(hist):
+    """One slip per window: keeps the FIRST slip that passed in each window and drops the later daily extras.
+    A window where nothing ever passed keeps one 'skipped' entry."""
+    keep, byw = [], {}
+    for x in sorted(hist, key=lambda x: x["date"]):
+        byw.setdefault(window_start(x["date"]), []).append(x)
+    for w, days in byw.items():
+        real = [x for x in days if not x.get("skipped") and x.get("legs")]
+        keep.append(real[0] if real else days[-1])
+    return sorted(keep, key=lambda x: x["date"])
 
 def decided(day):
     legs = day.get("legs") or []
@@ -37,6 +55,10 @@ def text(day, state):
 def main():
     mock = "--mock" in sys.argv; dry = "--dry" in sys.argv
     d = json.load(open(PATH)); hist = d.get("slip_history", [])
+    pruned = prune(hist)
+    if len(pruned) != len(hist):
+        hist = pruned; d["slip_history"] = pruned
+        if not dry: json.dump(d, open(PATH, "w"), indent=1)
     recent = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
     todo = any(l.get("res") is None and l.get("id") for x in hist for l in x.get("legs", []))
     owed = any(decided(x) and not x.get("notified") and x["date"] >= recent for x in hist)
