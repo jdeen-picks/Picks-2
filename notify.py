@@ -4,6 +4,10 @@ import json, os, sys, datetime, urllib.request, urllib.parse
 
 SITE = "https://jdeen-picks.github.io/Picks-2/"
 
+def window_start(iso):
+    d = datetime.date.fromisoformat(iso); wd = d.weekday()
+    return (d - datetime.timedelta(days=(wd - 2) if wd in (2, 3, 4, 5) else (wd + 1) % 7)).isoformat()
+
 def message(d, today):
     day = next((x for x in d.get("slip_history", []) if x.get("date") == today), None)
     n = len(d.get("matches", []))
@@ -13,6 +17,9 @@ def message(d, today):
     elif not day or day.get("skipped") or not day.get("legs"):
         L.append("No slip passed the rules today. Skip this one and keep your money.")
     else:
+        earlier = [x for x in d.get("slip_history", []) if x.get("date") < today and not x.get("skipped") and x.get("legs")
+                   and window_start(x["date"]) == window_start(today)]
+        if earlier: L.append(f"Note: your slip for this window is already the one from {earlier[0]['date']}. Today's slip below is an extra and will not be counted.")
         L.append(f"Model slip at {day['odds']:.2f} (chance about {round(day['chance'] * 100)}%):")
         for g in day["legs"]:
             ko = g["kickoff"][11:16]
