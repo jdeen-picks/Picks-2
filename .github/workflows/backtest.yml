@@ -14,7 +14,7 @@ jobs:
       - name: Run the backtest
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
-        run: python backtest.py
+        run: python backtest2.py
       - name: Save the report
         run: |
           git config user.name "picks-bot"
