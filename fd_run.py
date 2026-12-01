@@ -122,10 +122,13 @@ def window_end(d):
     wd = d.weekday()
     return d + datetime.timedelta(days=(5 - wd) if wd in (2, 3, 4, 5) else (1 - wd) % 7)
 
+def window_end(d):
+    wd = d.weekday()
+    return d + datetime.timedelta(days=(5 - wd) if wd in (2, 3, 4, 5) else (1 - wd) % 7)
+
 def build_slip(results, lo=1.90, hi=2.30, until=None):
-    """Same rule as the page: the mix of 1-3 legs (different games) between lo and hi odds with the best model chance."""
     c = []
-        for e in results:
+    for e in results:
         if until and e["kickoff"][:10] > until: continue
         for r in e.get("shortlist", []):
             if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"]:
