@@ -1,27 +1,74 @@
-BACKTEST: 3364 finished matches, 32809 shortlist rows (model chance 65% or higher)
+=== 1. BEFORE any correction (raw model) ===
+BACKTEST: 3471 finished matches, 26890 shortlist rows (model chance 65% or higher)
 Each row = one market the model rated at 65%+ before kickoff, settled on the real score.
 
 chance band      rows   model says   actually won   gap
-65-70%          6816      67.5%        63.9%      -3.6
-70-75%          7200      72.5%        69.4%      -3.1
-75-80%          6568      77.4%        74.3%      -3.1
-80-85%          5075      82.3%        79.7%      -2.6
-85-90%          3784      87.3%        85.1%      -2.2
-90-100%         3366      93.2%        90.6%      -2.7
-ALL            32809      77.8%        74.8%      -3.0
+65-70%          5348      67.5%        67.6%      +0.1
+70-75%          6024      72.4%        73.5%      +1.1
+75-80%          5525      77.4%        77.6%      +0.3
+80-85%          4124      82.3%        82.1%      -0.2
+85-90%          3100      87.3%        87.4%      +0.1
+90-100%         2769      93.2%        91.3%      -1.9
+ALL            26890      77.8%        77.9%      +0.1
 
 By market type (model says vs actually won):
-  Asian handicap           rows 7294   says  80.8%   won  80.8%
-  Team goals               rows 6558   says  77.7%   won  74.3%
-  Double chance            rows 4966   says  76.6%   won  75.8%
-  1st half goals           rows 3250   says  74.4%   won  69.9%
-  Double chance + goals    rows 2548   says  72.6%   won  64.5%
-  Over/Under 4.5           rows 2225   says  83.9%   won  85.1%
-  Over/Under 1.5           rows 2216   says  81.1%   won  79.5%
-  Over/Under 3.5           rows 1562   says  76.4%   won  70.4%
-  Over/Under 2.5           rows 1077   says  74.3%   won  59.8%
-  Both teams to score      rows  761   says  72.0%   won  59.8%
-  1X2                      rows  352   says  72.9%   won  67.9%
+  Asian handicap           rows 7570   says  80.8%   won  80.8%
+  Team goals               rows 5951   says  75.8%   won  75.8%
+  Double chance            rows 5077   says  76.1%   won  75.9%
+  1st half goals           rows 2550   says  72.2%   won  73.1%
+  Over/Under 4.5           rows 2296   says  83.9%   won  84.8%
+  Over/Under 1.5           rows 2245   says  80.0%   won  80.0%
+  Over/Under 3.5           rows 1201   says  72.9%   won  72.4%
 
 Worst-calibrated single rows to avoid (model 80%+ but actually under 70%):
-  Over/Under 2.5: says 85% won 69% over 228 rows
+
+=== 2. AFTER the live rules (weak markets blocked, chances shrunk) ===
+BACKTEST: 3471 finished matches, 24500 shortlist rows (model chance 65% or higher)
+Each row = one market the model rated at 65%+ before kickoff, settled on the real score.
+
+chance band      rows   model says   actually won   gap
+65-70%          5496      67.5%        70.6%      +3.1
+70-75%          5659      72.5%        75.3%      +2.8
+75-80%          4818      77.4%        79.1%      +1.7
+80-85%          3430      82.3%        83.2%      +0.9
+85-90%          2650      87.3%        87.5%      +0.1
+90-100%         2447      93.3%        91.8%      -1.4
+ALL            24500      77.4%        79.1%      +1.7
+
+By market type (model says vs actually won):
+  Asian handicap           rows 7570   says  80.8%   won  80.8%
+  Team goals               rows 5037   says  74.0%   won  77.7%
+  Double chance            rows 4991   says  75.5%   won  75.9%
+  Over/Under 4.5           rows 2296   says  83.9%   won  84.8%
+  Over/Under 1.5           rows 2181   says  78.8%   won  80.2%
+  1st half goals           rows 1696   says  70.4%   won  77.4%
+  Over/Under 3.5           rows  729   says  70.1%   won  74.2%
+
+Worst-calibrated single rows to avoid (model 80%+ but actually under 70%):
+Two-leg slip of such rows: model says 60% to win, would really win about 63%.
+
+=== 3. FAIR TEST: factors learned on last season only, applied to this season ===
+factors: 1H x0.98, AH x1.00, DC x1.00, OU 1.5 x1.00, OU 3.5 x1.00, OU 4.5 x1.01, TT x1.00
+BACKTEST: 5244 finished matches, 5186 shortlist rows (model chance 65% or higher)
+Each row = one market the model rated at 65%+ before kickoff, settled on the real score.
+
+chance band      rows   model says   actually won   gap
+65-70%           965      67.6%        69.6%      +2.0
+70-75%          1077      72.5%        72.2%      -0.3
+75-80%          1054      77.5%        80.4%      +2.9
+80-85%           863      82.4%        83.1%      +0.7
+85-90%           638      87.4%        83.7%      -3.7
+90-100%          589      93.2%        89.0%      -4.2
+ALL             5186      78.4%        78.5%      +0.1
+
+By market type (model says vs actually won):
+  Asian handicap           rows 1443   says  81.0%   won  79.1%
+  Team goals               rows 1221   says  77.0%   won  76.2%
+  Double chance            rows  976   says  76.6%   won  77.6%
+  Over/Under 1.5           rows  490   says  82.4%   won  80.8%
+  1st half goals           rows  460   says  72.9%   won  85.0%
+  Over/Under 4.5           rows  397   says  83.1%   won  81.4%
+  Over/Under 3.5           rows  199   says  71.4%   won  66.3%
+
+Worst-calibrated single rows to avoid (model 80%+ but actually under 70%):
+Two-leg slip of such rows: model says 62% to win, would really win about 62%.
