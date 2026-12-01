@@ -5,6 +5,9 @@ import json, os, sys, collections, datetime
 import model as M
 from fd_run import Api, blocked, cal
 from backtest import run_season, report
+import fd_run
+fd_run.blocked = lambda k: False   # the raw test must see ALL markets, with no shrinking
+fd_run.cal = lambda k: 1.0
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def fkey(market):
