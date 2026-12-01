@@ -1,72 +1,12 @@
 {
- "generated": "2026-11-30T09:22:21Z",
- "date": "2026-11-30",
+ "generated": "2026-12-01T10:24:43Z",
+ "date": "2026-12-01",
  "matches": [
   {
-   "fixture_id": 1584481,
-   "match": "G\u00f6ztepe v Trabzonspor",
-   "league": "Super Lig",
-   "kickoff": "2026-11-30T16:00:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1550212,
-   "match": "Lecce v Atalanta",
-   "league": "Serie A",
-   "kickoff": "2026-11-30T17:30:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1584476,
-   "match": "Be\u015fikta\u015f v Galatasaray",
-   "league": "Super Lig",
-   "kickoff": "2026-11-30T18:00:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1550208,
-   "match": "Cagliari v AC Milan",
-   "league": "Serie A",
-   "kickoff": "2026-11-30T19:45:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1570467,
-   "match": "Espanyol v Getafe",
-   "league": "La Liga",
-   "kickoff": "2026-11-30T20:00:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1575547,
-   "match": "Benfica v Famalicao",
-   "league": "Primeira Liga",
-   "kickoff": "2026-11-30T20:15:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1575548,
-   "match": "Casa Pia v SC Braga",
-   "league": "Primeira Liga",
-   "kickoff": "2026-11-30T20:15:00+00:00",
+   "fixture_id": 1557491,
+   "match": "Coventry v Ipswich",
+   "league": "Premier League",
+   "kickoff": "2026-12-01T20:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
@@ -81,6 +21,6 @@
   "profit": 0.0,
   "settled": 0
  },
- "api_calls": 36,
- "requests_remaining": "83"
+ "api_calls": 6,
+ "requests_remaining": "96"
 }
