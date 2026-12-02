@@ -126,9 +126,10 @@ def window_end(d):
     wd = d.weekday()
     return d + datetime.timedelta(days=(5 - wd) if wd in (2, 3, 4, 5) else (1 - wd) % 7)
 
-def build_slip(results, lo=1.90, hi=2.30, until=None):
+def build_slip(results, lo=1.90, hi=2.30, until=None, skip=()):
     c = []
     for e in results:
+                if e.get("id") in skip: continue
         if until and e["kickoff"][:10] > until: continue
         for r in e.get("shortlist", []):
             if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"]:
