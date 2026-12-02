@@ -17,24 +17,6 @@
      "chance": 0.76
     }
    ]
-  },
-  {
-   "date": "2026-12-01",
-   "skipped": false,
-   "odds": 1.9,
-   "chance": 0.763,
-   "legs": [
-    {
-     "id": 560664,
-     "match": "Hull City AFC v Nottingham Forest FC",
-     "kickoff": "2026-12-02T19:30:00Z",
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "odds": 1.9,
-     "chance": 0.763
-    }
-   ]
   }
  ],
  "generated": "2026-12-01T22:56:25Z",
