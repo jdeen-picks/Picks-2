@@ -46,7 +46,9 @@
      "market": "FT DC",
      "outcome": "1X",
      "odds": 1.46,
-     "chance": 0.823
+     "chance": 0.823,
+     "res": 1,
+     "score": "2-1"
     }
    ],
    "reminded": [
