@@ -256,7 +256,7 @@ def main():
         if checked: m.update(N.inj_inputs("hi", hl_)); m.update(N.inj_inputs("ai", al_))
         m.update(man.get("inj", {}))
         lam = M.lambdas(m, S)
-        e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an], form=dict(home=team_form(uniq, h["id"]), away=team_form(uniq, a["id"])), an],
+        e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an], form=dict(home=team_form(uniq, h["id"]), away=team_form(uniq, a["id"])),
                  h2h_games=m["h2h_n"], injuries_entered=bool(man.get("inj")) or checked, data_ok=bool(lam),
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
