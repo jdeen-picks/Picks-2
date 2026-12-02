@@ -156,7 +156,7 @@ def update_history(prev, results, api, today, now):
     hist = [d for d in (prev or []) if d.get("date") >= (today - datetime.timedelta(days=30)).isoformat()]
     have = {d["date"] for d in hist}
     if results and today.isoformat() not in have:
-        b = build_slip(results, until=window_end(today).isoformat())
+        b = build_slip(results, until=window_end(today).isoformat(), skip=used)
         if b: hist.append(dict(date=today.isoformat(), skipped=False, odds=round(b[2], 2), chance=round(b[1], 3), legs=b[0]))
         else: hist.append(dict(date=today.isoformat(), skipped=True, legs=[]))
     for d in hist:
