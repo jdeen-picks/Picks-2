@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T10:24:54Z",
+ "generated": "2026-12-02T10:43:08Z",
  "date": "2026-12-02",
  "matches": [
   {
@@ -152,5 +152,5 @@
   "settled": 0
  },
  "api_calls": 71,
- "requests_remaining": "57"
+ "requests_remaining": "19"
 }
