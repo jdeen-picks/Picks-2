@@ -152,6 +152,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     if(v==='value')buildValue();
   }
   document.getElementById('nav').addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v)showView(v);});
+  (function(){var h=location.hash.slice(1);if(h==='short'||h==='value')showView(h);})();
   function slipBuild(){
     var box=document.getElementById('slip');box.textContent='';
     box.appendChild(el('h3',null,'Your 2.0 slip'));
