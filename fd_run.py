@@ -129,7 +129,7 @@ def window_end(d):
 def build_slip(results, lo=1.90, hi=2.30, until=None, skip=()):
     c = []
     for e in results:
-                if e.get("id") in skip: continue
+        if e.get("id") in skip: continue
         if until and e["kickoff"][:10] > until: continue
         for r in e.get("shortlist", []):
             if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"]:
