@@ -152,9 +152,8 @@ def build_slip(results, lo=1.90, hi=2.30, until=None, skip=()):
     return best
 
 def update_history(prev, results, api, today, now):
-    """Keeps the model's daily 2.0 slip and settles old legs from the real scores."""
     hist = [d for d in (prev or []) if d.get("date") >= (today - datetime.timedelta(days=30)).isoformat()]
-        used = {l.get("id") for d in hist if d.get("date") < today.isoformat() for l in d.get("legs", []) if l.get("id")}
+    used = {l.get("id") for d in hist if d.get("date") < today.isoformat() for l in d.get("legs", []) if l.get("id")}
     hist = [d for d in hist if not (d.get("date") == today.isoformat() and any(l.get("id") in used for l in d.get("legs", [])))]
     have = {d["date"] for d in hist}
     if results and today.isoformat() not in have:
