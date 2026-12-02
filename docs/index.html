@@ -153,14 +153,31 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
   function slipBuild(){
     var box=document.getElementById('slip');box.textContent='';
     box.appendChild(el('h3',null,'Your 2.0 slip'));
-    box.appendChild(el('p','win','Window: '+windowName()+' · one slip of about 2.0 odds · stake 10 to 15 cedis'));
-    var wn=el('p','hint','');box.appendChild(wn);
+       box.appendChild(el('p','win','Window: '+windowName()+' · one slip of about 2.0 odds · stake 10 to 15 cedis'));
+    var rc=el('p','hint',''),wn=el('p','hint',''),cd=el('p','hint','');box.appendChild(rc);box.appendChild(wn);box.appendChild(cd);
     window.__hp=window.__hp||fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();});
     window.__hp.then(function(d){
       var t=new Date(),iso=t.toISOString().slice(0,10),wd=(t.getUTCDay()+6)%7,back=(wd>=2&&wd<=5)?wd-2:(wd+1)%7;
-      var ws=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-back)).toISOString().slice(0,10),first=null;
-      (d.slip_history||[]).forEach(function(x){if(x.date>=ws&&x.date<=iso&&!x.skipped&&x.legs&&x.legs.length&&(!first||x.date<first.date))first=x;});
+      var ws=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-back)).toISOString().slice(0,10),first=null,H=d.slip_history||[];
+      H.forEach(function(x){if(x.date>=ws&&x.date<=iso&&!x.skipped&&x.legs&&x.legs.length&&(!first||x.date<first.date))first=x;});
       wn.textContent=!first?'No model slip yet for this window. The first one that passes is your window slip.':(first.date===iso?'The model slip saved today is your slip for this window (see Results).':'Your slip for this window is already the one from '+first.date+' (see Results). The slip below is an extra and will not be counted.');
+      function wstart(s){var p=s.split('-'),dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),w=(dt.getUTCDay()+6)%7,b=(w>=2&&w<=5)?w-2:(w+1)%7;return new Date(dt.getTime()-b*864e5).toISOString().slice(0,10);}
+      var cut=new Date(t.getTime()-6*864e5).toISOString().slice(0,10),W=0,L=0,P=0,seen={};
+      H.slice().sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(x){
+        if(x.skipped||!x.legs||!x.legs.length)return;
+        var k=wstart(x.date);if(seen[k])return;seen[k]=1;if(x.date<cut)return;
+        if(x.legs.some(function(l){return l.res===0;}))L++;else if(x.legs.every(function(l){return l.res===1;}))W++;else P++;
+      });
+      rc.textContent=(W+L+P)?'Last 7 days: '+W+' won · '+L+' lost · '+P+' waiting (see Results)':'Last 7 days: no slips yet.';
+      function tick(){
+        if(!first){cd.textContent='';return;}
+        var now=Date.now(),next=null;
+        first.legs.forEach(function(l){var k=Date.parse(l.kickoff);if(k>now&&(!next||k<next.k))next={k:k,m:l.match};});
+        if(!next){cd.textContent='All games from your window slip have started.';return;}
+        var m=Math.round((next.k-now)/6e4),h=Math.floor(m/60);
+        cd.textContent='Next game from your window slip: '+next.m+' starts in '+(h?h+'h ':'')+(m%60)+'m. Check line-ups before then.';
+      }
+      tick();if(window.__cdt)clearInterval(window.__cdt);window.__cdt=setInterval(tick,30000);
     }).catch(function(){});
         var tn=new Date(),twd=(tn.getUTCDay()+6)%7,wend=new Date(Date.UTC(tn.getUTCFullYear(),tn.getUTCMonth(),tn.getUTCDate()+((twd>=2&&twd<=5)?5-twd:(1-twd+7)%7))).toISOString().slice(0,10);
     var c=rows.filter(function(r){return r.odds>=r.min&&(!r.ko||r.ko.slice(0,10)<=wend);}),best=null,i,j,k;
