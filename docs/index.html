@@ -79,6 +79,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
 #slip .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:#ffe3ec}
 #slip .tot b{font:800 24px 'Playfair Display',serif;color:var(--gold)}
 #slip .hint{font-size:13px;color:#ffe3ec;margin:8px 0 0}
+#slip .hl{color:#ffd36e;font-weight:700;font-size:14px;background:rgba(0,0,0,.22);padding:8px 10px;border-radius:10px}
 #slip .leg b{white-space:nowrap}
 .news{font-size:12.5px;margin:4px 0 10px 6px;padding:8px 10px;border-radius:12px;background:var(--accent-bg)}
 .news b{color:var(--accent)}
@@ -155,7 +156,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     var box=document.getElementById('slip');box.textContent='';
     box.appendChild(el('h3',null,'Your 2.0 slip'));
        box.appendChild(el('p','win','Window: '+windowName()+' · one slip of about 2.0 odds · stake 10 to 15 cedis'));
-    var rc=el('p','hint',''),wn=el('p','hint',''),cd=el('p','hint','');box.appendChild(rc);box.appendChild(wn);box.appendChild(cd);
+    var rc=el('p','hint hl',''),wn=el('p','hint',''),cd=el('p','hint hl','');box.appendChild(rc);box.appendChild(wn);box.appendChild(cd);
     window.__hp=window.__hp||fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();});
     window.__hp.then(function(d){
       var t=new Date(),iso=t.toISOString().slice(0,10),wd=(t.getUTCDay()+6)%7,back=(wd>=2&&wd<=5)?wd-2:(wd+1)%7;
