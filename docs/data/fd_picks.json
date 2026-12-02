@@ -14,7 +14,9 @@
      "market": "FT AH 0.5",
      "outcome": "H",
      "odds": 1.92,
-     "chance": 0.76
+     "chance": 0.76,
+     "res": 1,
+     "score": "1-1"
     }
    ]
   },
@@ -32,7 +34,9 @@
      "market": "FT AH -1.5",
      "outcome": "A",
      "odds": 1.5,
-     "chance": 0.769
+     "chance": 0.769,
+     "res": 0,
+     "score": "2-0"
     },
     {
      "id": 560670,
@@ -47,7 +51,8 @@
    ],
    "reminded": [
     560669
-   ]
+   ],
+   "notified": true
   }
  ],
  "generated": "2026-12-02T12:45:25Z",
