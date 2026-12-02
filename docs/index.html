@@ -186,7 +186,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     if(m.injuries_entered)b.textContent='Injuries entered by hand for this game. Check lineups before betting.';
     return b;
   }
-  function shortRow(s,mname){
+    function shortRow(s,mname,ko){
     var r=el('div','row'), l1=el('div','line1');
     l1.appendChild(el('span','name',s.name||s.market)); l1.appendChild(el('span','pct',pct(s.chance)));
     var bar=el('div','bar'), i=el('i'); i.style.width=Math.min(100,Math.round(s.chance*100))+'%'; bar.appendChild(i);
