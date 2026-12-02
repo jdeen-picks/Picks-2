@@ -14,4 +14,12 @@
     var a=document.createElement('a');a.className='chip'+(it[0]===on?' on':'');a.textContent=it[1];a.href=it[2];
     a.setAttribute('data-v',it[0]);a.style.textDecoration='none';host.appendChild(a);
   });
+  document.addEventListener('DOMContentLoaded',function(){
+    var foot=document.querySelector('.foot');if(!foot)return;
+    var t=foot.textContent.replace(/For 18\+ only\.?/g,'').replace(/Never stake money you cannot afford to lose\.?/g,'').replace(/Model estimates, not guarantees\.?/g,'').replace(/\s+/g,' ').trim();
+    foot.textContent=t;
+    if(t)foot.appendChild(document.createElement('br'));
+    var s=document.createElement('strong');s.textContent='For 18+ only. Model estimates are not guarantees and any bet can lose. Never stake money you cannot afford to lose.';
+    foot.appendChild(s);
+  });
 })();
