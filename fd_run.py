@@ -49,6 +49,17 @@ def team_stats(finished, tid, n):
     def avg(lst): return (len(lst), sum(x[0] for x in lst) / len(lst), sum(x[1] for x in lst) / len(lst)) if lst else (0, None, None)
     return avg(mine[:n]), avg(mine)
 
+def team_form(finished, tid, n=10):
+    out = []
+    for m in finished:
+        hg, ag = goals(m)
+        if hg is None or ag is None: continue
+        if m["homeTeam"]["id"] == tid: gf, ga, ha, opp = hg, ag, "H", m["awayTeam"]["name"]
+        elif m["awayTeam"]["id"] == tid: gf, ga, ha, opp = ag, hg, "A", m["homeTeam"]["name"]
+        else: continue
+        out.append(["W" if gf > ga else ("D" if gf == ga else "L"), f"{gf}-{ga} ({ha}) v {opp}"])
+        if len(out) == n: break
+    return out[::-1]
 def h2h_stats(matches, home_id):
     n = tot = w = l = 0
     for m in matches or []:
@@ -245,7 +256,7 @@ def main():
         if checked: m.update(N.inj_inputs("hi", hl_)); m.update(N.inj_inputs("ai", al_))
         m.update(man.get("inj", {}))
         lam = M.lambdas(m, S)
-        e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an],
+        e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an], form=dict(home=team_form(uniq, h["id"]), away=team_form(uniq, a["id"])), an],
                  h2h_games=m["h2h_n"], injuries_entered=bool(man.get("inj")) or checked, data_ok=bool(lam),
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
