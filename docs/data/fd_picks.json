@@ -47,7 +47,7 @@
    ]
   }
  ],
- "generated": "2026-12-02T11:33:37Z",
+ "generated": "2026-12-02T12:45:25Z",
  "source": "football-data.org (free tier)",
  "api_calls": 29,
  "matches": [
@@ -60,6 +60,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "W",
+      "3-2 (A) v Elche CF"
+     ],
+     [
+      "L",
+      "0-3 (H) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "W",
+      "3-2 (A) v Valencia CF"
+     ],
+     [
+      "W",
+      "3-2 (H) v RC Deportivo La Coru\u00f1a"
+     ],
+     [
+      "W",
+      "5-2 (A) v M\u00e1laga CF"
+     ],
+     [
+      "W",
+      "2-1 (H) v Levante UD"
+     ],
+     [
+      "L",
+      "1-2 (A) v Athletic Club"
+     ],
+     [
+      "W",
+      "1-0 (H) v Rayo Vallecano de Madrid"
+     ],
+     [
+      "L",
+      "2-3 (A) v Real Racing Club de Santander"
+     ],
+     [
+      "L",
+      "2-4 (H) v Sevilla FC"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "4-3 (A) v AS Roma"
+     ],
+     [
+      "W",
+      "4-1 (H) v Sevilla FC"
+     ],
+     [
+      "W",
+      "4-1 (H) v RB Leipzig"
+     ],
+     [
+      "W",
+      "2-1 (A) v FC Barcelona"
+     ],
+     [
+      "W",
+      "3-0 (A) v Real Racing Club de Santander"
+     ],
+     [
+      "W",
+      "3-2 (A) v PAE AEK"
+     ],
+     [
+      "W",
+      "3-0 (A) v Valencia CF"
+     ],
+     [
+      "W",
+      "2-1 (H) v RC Celta de Vigo"
+     ],
+     [
+      "W",
+      "5-1 (H) v PSV"
+     ],
+     [
+      "L",
+      "1-2 (H) v Deportivo Alav\u00e9s"
+     ]
+    ]
+   },
    "h2h_games": 4,
    "injuries_entered": false,
    "data_ok": true,
@@ -175,6 +261,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "2-4 (H) v Paris Saint-Germain FC"
+     ],
+     [
+      "W",
+      "3-2 (H) v Ipswich Town FC"
+     ],
+     [
+      "W",
+      "5-1 (H) v PAE AEK"
+     ],
+     [
+      "L",
+      "1-2 (A) v Aston Villa FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Brighton & Hove Albion FC"
+     ],
+     [
+      "W",
+      "3-2 (A) v RB Leipzig"
+     ],
+     [
+      "L",
+      "1-3 (A) v Nottingham Forest FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Fulham FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v SSC Napoli"
+     ],
+     [
+      "D",
+      "2-2 (A) v Arsenal FC"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "1-1 (A) v Brighton & Hove Albion FC"
+     ],
+     [
+      "W",
+      "4-1 (H) v Newcastle United FC"
+     ],
+     [
+      "D",
+      "0-0 (H) v Crystal Palace FC"
+     ],
+     [
+      "L",
+      "1-2 (A) v Arsenal FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Manchester United FC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Sunderland AFC"
+     ],
+     [
+      "L",
+      "0-2 (A) v AFC Bournemouth"
+     ],
+     [
+      "W",
+      "1-0 (H) v Tottenham Hotspur FC"
+     ],
+     [
+      "W",
+      "4-1 (A) v Chelsea FC"
+     ],
+     [
+      "W",
+      "3-0 (H) v Coventry City FC"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -436,6 +608,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "0-0 (H) v Aston Villa FC"
+     ],
+     [
+      "D",
+      "2-2 (A) v Chelsea FC"
+     ],
+     [
+      "L",
+      "1-2 (A) v Newcastle United FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Everton FC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Fulham FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Brentford FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Ipswich Town FC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Arsenal FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Brighton & Hove Albion FC"
+     ],
+     [
+      "W",
+      "3-2 (A) v Crystal Palace FC"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "0-0 (H) v Tottenham Hotspur FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v Aston Villa FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Coventry City FC"
+     ],
+     [
+      "L",
+      "1-3 (A) v Crystal Palace FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Arsenal FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Ipswich Town FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Brentford FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v Manchester City FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v AFC Bournemouth"
+     ],
+     [
+      "W",
+      "3-2 (H) v Chelsea FC"
+     ]
+    ]
+   },
    "h2h_games": 2,
    "injuries_entered": true,
    "data_ok": true,
@@ -654,7 +912,7 @@
      "chance": 0.755,
      "fair_odds": 1.32,
      "min_odds": 1.36,
-     "ref_odds": 1.87,
+     "ref_odds": 1.86,
      "ref_books": 24
     },
     {
@@ -730,11 +988,11 @@
     {
      "market": "FT AH 1",
      "outcome": "H",
-     "odds": 1.46,
-     "model": 0.8664,
+     "odds": 1.47,
+     "model": 0.8657,
      "fair": null,
-     "blended": 0.8664,
-     "edge": 0.265,
+     "blended": 0.8657,
+     "edge": 0.2726,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -753,6 +1011,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "W",
+      "6-3 (A) v LASK Linz"
+     ],
+     [
+      "W",
+      "2-1 (A) v Brentford FC"
+     ],
+     [
+      "W",
+      "4-3 (H) v Villarreal CF"
+     ],
+     [
+      "W",
+      "2-0 (H) v Brighton & Hove Albion FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Arsenal FC"
+     ],
+     [
+      "L",
+      "2-3 (A) v Fenerbah\u00e7e SK"
+     ],
+     [
+      "W",
+      "3-1 (A) v Crystal Palace FC"
+     ],
+     [
+      "W",
+      "4-0 (H) v Manchester United FC"
+     ],
+     [
+      "W",
+      "3-0 (A) v Club Brugge KV"
+     ],
+     [
+      "D",
+      "1-1 (A) v Everton FC"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "1-1 (A) v Brentford FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Arsenal FC"
+     ],
+     [
+      "L",
+      "3-5 (A) v Manchester City FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Brighton & Hove Albion FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v AFC Bournemouth"
+     ],
+     [
+      "D",
+      "0-0 (H) v Leeds United FC"
+     ],
+     [
+      "L",
+      "1-3 (A) v Coventry City FC"
+     ],
+     [
+      "W",
+      "1-0 (H) v Chelsea FC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Aston Villa FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Tottenham Hotspur FC"
+     ]
+    ]
+   },
    "h2h_games": 2,
    "injuries_entered": true,
    "data_ok": true,
@@ -960,7 +1304,7 @@
      "chance": 0.923,
      "fair_odds": 1.08,
      "min_odds": 1.15,
-     "ref_odds": 1.05,
+     "ref_odds": 1.06,
      "ref_books": 24
     },
     {
@@ -978,7 +1322,7 @@
      "chance": 0.862,
      "fair_odds": 1.16,
      "min_odds": 1.19,
-     "ref_odds": 1.14,
+     "ref_odds": 1.15,
      "ref_books": 24
     },
     {
@@ -1057,6 +1401,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "1-2 (A) v Arsenal FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Hull City AFC"
+     ],
+     [
+      "L",
+      "0-3 (A) v Brentford FC"
+     ],
+     [
+      "W",
+      "5-1 (H) v AFC Bournemouth"
+     ],
+     [
+      "W",
+      "2-0 (A) v Everton FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Tottenham Hotspur FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Manchester United FC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Sunderland AFC"
+     ],
+     [
+      "L",
+      "1-4 (H) v Leeds United FC"
+     ],
+     [
+      "L",
+      "2-3 (A) v Nottingham Forest FC"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "3-2 (A) v Fulham FC"
+     ],
+     [
+      "L",
+      "2-3 (H) v Ipswich Town FC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Leeds United FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v Nottingham Forest FC"
+     ],
+     [
+      "L",
+      "0-5 (A) v Brighton & Hove Albion FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Newcastle United FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Tottenham Hotspur FC"
+     ],
+     [
+      "L",
+      "1-3 (H) v Liverpool FC"
+     ],
+     [
+      "L",
+      "2-3 (A) v Coventry City FC"
+     ],
+     [
+      "L",
+      "2-3 (H) v Hull City AFC"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -1325,11 +1755,11 @@
     {
      "market": "FT OU 3.25",
      "outcome": "O",
-     "odds": 2.13,
-     "model": 0.5992,
+     "odds": 2.11,
+     "model": 0.5997,
      "fair": null,
-     "blended": 0.5992,
-     "edge": 0.2764,
+     "blended": 0.5997,
+     "edge": 0.2653,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -1338,11 +1768,11 @@
     {
      "market": "FT OU 3",
      "outcome": "O",
-     "odds": 1.83,
-     "model": 0.6612,
+     "odds": 1.84,
+     "model": 0.6606,
      "fair": null,
-     "blended": 0.6612,
-     "edge": 0.21,
+     "blended": 0.6606,
+     "edge": 0.2155,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -1379,6 +1809,304 @@
    "odds_source": "reference: median of European bookmakers"
   },
   {
+   "id": 560666,
+   "match": "Aston Villa FC v Everton FC",
+   "league": "Premier League",
+   "kickoff": "2026-12-02T20:15:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "form": {
+    "home": [
+     [
+      "W",
+      "6-0 (H) v Fenerbah\u00e7e SK"
+     ],
+     [
+      "W",
+      "1-0 (A) v Newcastle United FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v Viking FK"
+     ],
+     [
+      "W",
+      "2-1 (H) v Manchester City FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Fulham FC"
+     ],
+     [
+      "L",
+      "0-3 (A) v FC Barcelona"
+     ],
+     [
+      "D",
+      "4-4 (A) v Manchester United FC"
+     ],
+     [
+      "D",
+      "0-0 (H) v Sunderland AFC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Galatasaray SK"
+     ],
+     [
+      "D",
+      "2-2 (A) v Ipswich Town FC"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "2-2 (H) v Manchester United FC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Tottenham Hotspur FC"
+     ],
+     [
+      "W",
+      "1-0 (H) v Ipswich Town FC"
+     ],
+     [
+      "D",
+      "2-2 (A) v Hull City AFC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Chelsea FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Arsenal FC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Newcastle United FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v Coventry City FC"
+     ],
+     [
+      "L",
+      "0-4 (A) v Brentford FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Liverpool FC"
+     ]
+    ]
+   },
+   "h2h_games": 5,
+   "injuries_entered": true,
+   "data_ok": true,
+   "news": {
+    "checked": true,
+    "source": "Fantasy Premier League feed",
+    "home": [
+     {
+      "name": "Digne",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Paris Saint-Germain permanently",
+      "key": false
+     },
+     {
+      "name": "A.Garc\u00eda",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Getafe on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Nedeljkovic",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Rangers on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Bailey",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Olympiakos permanently",
+      "key": false
+     },
+     {
+      "name": "Onana",
+      "status": "out",
+      "chance": null,
+      "note": "Knee injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Iling Jr",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Bolton Wanderers on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Watkins",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Al Hilal permanently",
+      "key": false
+     },
+     {
+      "name": "Ruggeri",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Expected back 2 Jan",
+      "key": false
+     },
+     {
+      "name": "Lynch",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Oxford United on loan until January",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "N\u00f8rgaard",
+      "status": "out",
+      "chance": null,
+      "note": "Achilles injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Tarkowski",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 13 Dec",
+      "key": true
+     },
+     {
+      "name": "Patterson",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Torino permanently",
+      "key": false
+     },
+     {
+      "name": "Aznou",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Malaga on loan for the rest of the season",
+      "key": false
+     },
+     {
+      "name": "Beto",
+      "status": "unavailable",
+      "chance": null,
+      "note": "Has joined Fiorentina permanently",
+      "key": false
+     }
+    ]
+   },
+   "xg": [
+    1.74,
+    1.12
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.906,
+     "fair_odds": 1.1,
+     "min_odds": 1.15
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.839,
+     "fair_odds": 1.19,
+     "min_odds": 1.23
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.787,
+     "fair_odds": 1.27,
+     "min_odds": 1.31
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.762,
+     "fair_odds": 1.31,
+     "min_odds": 1.35
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.756,
+     "fair_odds": 1.32,
+     "min_odds": 1.36,
+     "ref_odds": 1.28,
+     "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.756,
+     "fair_odds": 1.32,
+     "min_odds": 1.36
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.748,
+     "fair_odds": 1.34,
+     "min_odds": 1.38,
+     "ref_odds": 1.27,
+     "ref_books": 24
+    },
+    {
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.715,
+     "fair_odds": 1.4,
+     "min_odds": 1.44
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.672,
+     "fair_odds": 1.49,
+     "min_odds": 1.53
+    },
+    {
+     "name": "Away team under 1.5",
+     "market": "FT TTA 1.5",
+     "outcome": "U",
+     "chance": 0.662,
+     "fair_odds": 1.51,
+     "min_odds": 1.56
+    }
+   ],
+   "picks": [],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
    "id": 560671,
    "match": "AFC Bournemouth v Brighton & Hove Albion FC",
    "league": "Premier League",
@@ -1387,6 +2115,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "2-2 (A) v Newcastle United FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Brentford FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Liverpool FC"
+     ],
+     [
+      "L",
+      "1-5 (A) v Chelsea FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Sunderland AFC"
+     ],
+     [
+      "W",
+      "3-0 (A) v Manchester United FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Leeds United FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v Ipswich Town FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Nottingham Forest FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v Fulham FC"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "1-1 (H) v Leeds United FC"
+     ],
+     [
+      "W",
+      "5-0 (A) v Coventry City FC"
+     ],
+     [
+      "W",
+      "3-0 (H) v Arsenal FC"
+     ],
+     [
+      "W",
+      "2-0 (A) v Sunderland AFC"
+     ],
+     [
+      "W",
+      "5-0 (H) v Crystal Palace FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Liverpool FC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Manchester City FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Brentford FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Hull City AFC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Newcastle United FC"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -1656,14 +2470,100 @@
    "odds_source": "reference: median of European bookmakers"
   },
   {
-   "id": 560666,
-   "match": "Aston Villa FC v Everton FC",
+   "id": 560667,
+   "match": "Brentford FC v Arsenal FC",
    "league": "Premier League",
    "kickoff": "2026-12-02T20:15:00Z",
    "form_games": [
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "1-1 (H) v Sunderland AFC"
+     ],
+     [
+      "D",
+      "2-2 (A) v AFC Bournemouth"
+     ],
+     [
+      "W",
+      "3-0 (H) v Chelsea FC"
+     ],
+     [
+      "D",
+      "2-2 (A) v Aston Villa FC"
+     ],
+     [
+      "L",
+      "1-2 (H) v Liverpool FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Hull City AFC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Nottingham Forest FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Brighton & Hove Albion FC"
+     ],
+     [
+      "W",
+      "4-0 (H) v Everton FC"
+     ],
+     [
+      "W",
+      "4-0 (A) v Manchester United FC"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "3-0 (H) v Lille OSC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Nottingham Forest FC"
+     ],
+     [
+      "D",
+      "2-2 (A) v FC Bayern M\u00fcnchen"
+     ],
+     [
+      "W",
+      "2-0 (H) v Everton FC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Liverpool FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v SK Slavia Praha"
+     ],
+     [
+      "W",
+      "1-0 (H) v Hull City AFC"
+     ],
+     [
+      "D",
+      "2-2 (A) v Newcastle United FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Borussia Dortmund"
+     ],
+     [
+      "D",
+      "2-2 (H) v Manchester City FC"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -1672,198 +2572,241 @@
     "source": "Fantasy Premier League feed",
     "home": [
      {
-      "name": "Digne",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Paris Saint-Germain permanently",
-      "key": false
-     },
-     {
-      "name": "A.Garc\u00eda",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Getafe on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Nedeljkovic",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Rangers on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "Bailey",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Olympiakos permanently",
-      "key": false
-     },
-     {
-      "name": "Onana",
+      "name": "Collins",
       "status": "out",
       "chance": null,
-      "note": "Knee injury - Unknown return date",
+      "note": "Knee injury - Expected back 2 Dec",
       "key": false
      },
      {
-      "name": "Iling Jr",
-      "status": "unavailable",
+      "name": "Henry",
+      "status": "out",
       "chance": null,
-      "note": "Has joined Bolton Wanderers on loan for the rest of the season",
+      "note": "Hip injury - Unknown return date",
       "key": false
      },
      {
-      "name": "Watkins",
+      "name": "Hickey",
+      "status": "out",
+      "chance": null,
+      "note": "Hamstring injury - Expected back 2 Dec",
+      "key": false
+     },
+     {
+      "name": "Milambo",
+      "status": "out",
+      "chance": null,
+      "note": "Lack of match fitness - Expected back 5 Dec",
+      "key": false
+     },
+     {
+      "name": "Yarmoliuk",
+      "status": "doubtful",
+      "chance": 0.75,
+      "note": "Knock - 75% chance of playing",
+      "key": false
+     },
+     {
+      "name": "Thiago",
+      "status": "suspended",
+      "chance": null,
+      "note": "Suspended until 5 Dec",
+      "key": true
+     },
+     {
+      "name": "Furo",
+      "status": "out",
+      "chance": null,
+      "note": "Unspecified injury - Unknown return date",
+      "key": false
+     },
+     {
+      "name": "Wilson",
+      "status": "out",
+      "chance": null,
+      "note": "Ankle injury - Expected back 5 Dec",
+      "key": false
+     }
+    ],
+    "away": [
+     {
+      "name": "Saka",
+      "status": "out",
+      "chance": null,
+      "note": "Thigh injury - Expected back 20 Dec",
+      "key": true
+     },
+     {
+      "name": "Rice",
+      "status": "doubtful",
+      "chance": 0.75,
+      "note": "Leg injury - 75% chance of playing",
+      "key": true
+     },
+     {
+      "name": "Martinelli",
       "status": "unavailable",
       "chance": null,
       "note": "Has joined Al Hilal permanently",
       "key": false
      },
      {
-      "name": "Ruggeri",
+      "name": "Zubimendi",
       "status": "out",
       "chance": null,
-      "note": "Hamstring injury - Expected back 2 Jan",
+      "note": "Hamstring injury - Unknown return date",
       "key": false
      },
      {
-      "name": "Lynch",
+      "name": "Nwaneri",
       "status": "unavailable",
       "chance": null,
-      "note": "Has joined Oxford United on loan until January",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "N\u00f8rgaard",
-      "status": "out",
-      "chance": null,
-      "note": "Achilles injury - Unknown return date",
+      "note": "Has joined Borussia Dortmund on loan for the rest of the season",
       "key": false
      },
      {
-      "name": "Tarkowski",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 13 Dec",
-      "key": true
-     },
-     {
-      "name": "Patterson",
+      "name": "F\u00e1bio Vieira",
       "status": "unavailable",
       "chance": null,
-      "note": "Has joined Torino permanently",
+      "note": "Has joined Hamburger SV permanently",
       "key": false
      },
      {
-      "name": "Aznou",
+      "name": "Nelson",
       "status": "unavailable",
       "chance": null,
-      "note": "Has joined Malaga on loan for the rest of the season",
+      "note": "has departed the club as a free agent.",
       "key": false
      },
      {
-      "name": "Beto",
+      "name": "G.Jesus",
       "status": "unavailable",
       "chance": null,
-      "note": "Has joined Fiorentina permanently",
+      "note": "Has joined FC Barcelona permanently",
       "key": false
      }
     ]
    },
    "xg": [
-    1.74,
-    1.12
+    1.49,
+    1.14
    ],
    "shortlist": [
     {
      "name": "Asian handicap Home +1.5",
      "market": "FT AH 1.5",
      "outcome": "H",
-     "chance": 0.906,
-     "fair_odds": 1.1,
-     "min_odds": 1.15
+     "chance": 0.885,
+     "fair_odds": 1.13,
+     "min_odds": 1.16
     },
     {
      "name": "Under 4.5",
      "market": "FT OU 4.5",
      "outcome": "U",
-     "chance": 0.839,
-     "fair_odds": 1.19,
-     "min_odds": 1.23
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.787,
-     "fair_odds": 1.27,
-     "min_odds": 1.31
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.762,
-     "fair_odds": 1.31,
-     "min_odds": 1.35
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.756,
-     "fair_odds": 1.32,
-     "min_odds": 1.36,
-     "ref_odds": 1.29,
-     "ref_books": 24
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.756,
-     "fair_odds": 1.32,
-     "min_odds": 1.36
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.748,
-     "fair_odds": 1.34,
-     "min_odds": 1.38,
-     "ref_odds": 1.27,
-     "ref_books": 24
+     "chance": 0.873,
+     "fair_odds": 1.15,
+     "min_odds": 1.18
     },
     {
      "name": "Asian handicap Away +1.5",
      "market": "FT AH -1.5",
      "outcome": "A",
-     "chance": 0.715,
-     "fair_odds": 1.4,
-     "min_odds": 1.44
+     "chance": 0.775,
+     "fair_odds": 1.29,
+     "min_odds": 1.33
     },
     {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
      "outcome": "O",
-     "chance": 0.672,
+     "chance": 0.741,
+     "fair_odds": 1.35,
+     "min_odds": 1.39
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.735,
+     "fair_odds": 1.36,
+     "min_odds": 1.4,
+     "ref_odds": 1.29,
+     "ref_books": 24
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.724,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
+    },
+    {
+     "name": "Asian handicap Home +0.5",
+     "market": "FT AH 0.5",
+     "outcome": "H",
+     "chance": 0.711,
+     "fair_odds": 1.41,
+     "min_odds": 1.45,
+     "ref_odds": 1.9,
+     "ref_books": 5
+    },
+    {
+     "name": "Home or Draw",
+     "market": "FT DC",
+     "outcome": "1X",
+     "chance": 0.704,
+     "fair_odds": 1.42,
+     "min_odds": 1.46,
+     "ref_odds": 1.86,
+     "ref_books": 24
+    },
+    {
+     "name": "Under 3.5",
+     "market": "FT OU 3.5",
+     "outcome": "U",
+     "chance": 0.671,
      "fair_odds": 1.49,
-     "min_odds": 1.53
+     "min_odds": 1.54
     },
     {
      "name": "Away team under 1.5",
      "market": "FT TTA 1.5",
      "outcome": "U",
-     "chance": 0.662,
-     "fair_odds": 1.51,
-     "min_odds": 1.56
+     "chance": 0.654,
+     "fair_odds": 1.53,
+     "min_odds": 1.57
     }
    ],
-   "picks": [],
+   "picks": [
+    {
+     "market": "FT AH 0.25",
+     "outcome": "H",
+     "odds": 2.2,
+     "model": 0.6412,
+     "fair": null,
+     "blended": 0.6412,
+     "edge": 0.4106,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home +0.25"
+    },
+    {
+     "market": "FT AH 1",
+     "outcome": "H",
+     "odds": 1.46,
+     "model": 0.8306,
+     "fair": null,
+     "blended": 0.8306,
+     "edge": 0.2126,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home +1"
+    }
+   ],
    "odds_checked": true,
    "odds_source": "reference: median of European bookmakers"
   },
@@ -1876,6 +2819,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "2-2 (H) v AFC Bournemouth"
+     ],
+     [
+      "L",
+      "1-4 (A) v Leeds United FC"
+     ],
+     [
+      "W",
+      "2-1 (H) v Hull City AFC"
+     ],
+     [
+      "L",
+      "1-4 (A) v Coventry City FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Aston Villa FC"
+     ],
+     [
+      "W",
+      "2-0 (A) v Crystal Palace FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Everton FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Fulham FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Arsenal FC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Brighton & Hove Albion FC"
+     ]
+    ],
+    "away": [
+     [
+      "L",
+      "0-2 (A) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "D",
+      "1-1 (A) v Leeds United FC"
+     ],
+     [
+      "L",
+      "1-4 (A) v Como 1907"
+     ],
+     [
+      "L",
+      "0-3 (H) v AFC Bournemouth"
+     ],
+     [
+      "L",
+      "0-2 (A) v Chelsea FC"
+     ],
+     [
+      "W",
+      "3-2 (H) v AS Roma"
+     ],
+     [
+      "D",
+      "4-4 (H) v Aston Villa FC"
+     ],
+     [
+      "L",
+      "0-4 (A) v Liverpool FC"
+     ],
+     [
+      "D",
+      "2-2 (A) v Sporting Clube de Portugal"
+     ],
+     [
+      "L",
+      "0-4 (H) v Brentford FC"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -2130,11 +3159,11 @@
     {
      "market": "FT AH 0",
      "outcome": "H",
-     "odds": 1.85,
-     "model": 0.7498,
+     "odds": 1.82,
+     "model": 0.7514,
      "fair": null,
-     "blended": 0.7498,
-     "edge": 0.3871,
+     "blended": 0.7514,
+     "edge": 0.3675,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -2158,261 +3187,6 @@
    "odds_source": "reference: median of European bookmakers"
   },
   {
-   "id": 560667,
-   "match": "Brentford FC v Arsenal FC",
-   "league": "Premier League",
-   "kickoff": "2026-12-02T20:15:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "h2h_games": 5,
-   "injuries_entered": true,
-   "data_ok": true,
-   "news": {
-    "checked": true,
-    "source": "Fantasy Premier League feed",
-    "home": [
-     {
-      "name": "Collins",
-      "status": "out",
-      "chance": null,
-      "note": "Knee injury - Expected back 2 Dec",
-      "key": false
-     },
-     {
-      "name": "Henry",
-      "status": "out",
-      "chance": null,
-      "note": "Hip injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Hickey",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Expected back 2 Dec",
-      "key": false
-     },
-     {
-      "name": "Milambo",
-      "status": "out",
-      "chance": null,
-      "note": "Lack of match fitness - Expected back 5 Dec",
-      "key": false
-     },
-     {
-      "name": "Yarmoliuk",
-      "status": "doubtful",
-      "chance": 0.75,
-      "note": "Knock - 75% chance of playing",
-      "key": false
-     },
-     {
-      "name": "Thiago",
-      "status": "suspended",
-      "chance": null,
-      "note": "Suspended until 5 Dec",
-      "key": true
-     },
-     {
-      "name": "Furo",
-      "status": "out",
-      "chance": null,
-      "note": "Unspecified injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Wilson",
-      "status": "out",
-      "chance": null,
-      "note": "Ankle injury - Expected back 5 Dec",
-      "key": false
-     }
-    ],
-    "away": [
-     {
-      "name": "Saka",
-      "status": "out",
-      "chance": null,
-      "note": "Thigh injury - Expected back 20 Dec",
-      "key": true
-     },
-     {
-      "name": "Rice",
-      "status": "doubtful",
-      "chance": 0.75,
-      "note": "Leg injury - 75% chance of playing",
-      "key": true
-     },
-     {
-      "name": "Martinelli",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Al Hilal permanently",
-      "key": false
-     },
-     {
-      "name": "Zubimendi",
-      "status": "out",
-      "chance": null,
-      "note": "Hamstring injury - Unknown return date",
-      "key": false
-     },
-     {
-      "name": "Nwaneri",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Borussia Dortmund on loan for the rest of the season",
-      "key": false
-     },
-     {
-      "name": "F\u00e1bio Vieira",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined Hamburger SV permanently",
-      "key": false
-     },
-     {
-      "name": "Nelson",
-      "status": "unavailable",
-      "chance": null,
-      "note": "has departed the club as a free agent.",
-      "key": false
-     },
-     {
-      "name": "G.Jesus",
-      "status": "unavailable",
-      "chance": null,
-      "note": "Has joined FC Barcelona permanently",
-      "key": false
-     }
-    ]
-   },
-   "xg": [
-    1.49,
-    1.14
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.885,
-     "fair_odds": 1.13,
-     "min_odds": 1.16
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.873,
-     "fair_odds": 1.15,
-     "min_odds": 1.18
-    },
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.775,
-     "fair_odds": 1.29,
-     "min_odds": 1.33
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.741,
-     "fair_odds": 1.35,
-     "min_odds": 1.39
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.735,
-     "fair_odds": 1.36,
-     "min_odds": 1.4,
-     "ref_odds": 1.29,
-     "ref_books": 24
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.724,
-     "fair_odds": 1.38,
-     "min_odds": 1.42
-    },
-    {
-     "name": "Asian handicap Home +0.5",
-     "market": "FT AH 0.5",
-     "outcome": "H",
-     "chance": 0.711,
-     "fair_odds": 1.41,
-     "min_odds": 1.45,
-     "ref_odds": 1.89,
-     "ref_books": 5
-    },
-    {
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "chance": 0.704,
-     "fair_odds": 1.42,
-     "min_odds": 1.46,
-     "ref_odds": 1.86,
-     "ref_books": 24
-    },
-    {
-     "name": "Under 3.5",
-     "market": "FT OU 3.5",
-     "outcome": "U",
-     "chance": 0.671,
-     "fair_odds": 1.49,
-     "min_odds": 1.54
-    },
-    {
-     "name": "Away team under 1.5",
-     "market": "FT TTA 1.5",
-     "outcome": "U",
-     "chance": 0.654,
-     "fair_odds": 1.53,
-     "min_odds": 1.57
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT AH 0.25",
-     "outcome": "H",
-     "odds": 2.2,
-     "model": 0.6412,
-     "fair": null,
-     "blended": 0.6412,
-     "edge": 0.4106,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Home +0.25"
-    },
-    {
-     "market": "FT AH 1",
-     "outcome": "H",
-     "odds": 1.46,
-     "model": 0.8306,
-     "fair": null,
-     "blended": 0.8306,
-     "edge": 0.2126,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Home +1"
-    }
-   ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
    "id": 564857,
    "match": "FC Barcelona v Club Atl\u00e9tico de Madrid",
    "league": "La Liga",
@@ -2421,6 +3195,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "W",
+      "4-1 (A) v Galatasaray SK"
+     ],
+     [
+      "W",
+      "5-2 (A) v Real Betis Balompi\u00e9"
+     ],
+     [
+      "L",
+      "2-4 (A) v Paris Saint-Germain FC"
+     ],
+     [
+      "L",
+      "1-2 (H) v Real Madrid CF"
+     ],
+     [
+      "W",
+      "6-1 (H) v Deportivo Alav\u00e9s"
+     ],
+     [
+      "W",
+      "3-0 (H) v Aston Villa FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "W",
+      "3-2 (H) v Villarreal CF"
+     ],
+     [
+      "W",
+      "4-1 (A) v Sabah FK"
+     ],
+     [
+      "W",
+      "5-1 (A) v RC Deportivo La Coru\u00f1a"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "2-0 (H) v Manchester United FC"
+     ],
+     [
+      "W",
+      "1-0 (A) v RCD Espanyol de Barcelona"
+     ],
+     [
+      "D",
+      "1-1 (A) v VfB Stuttgart"
+     ],
+     [
+      "W",
+      "1-0 (H) v RC Deportivo La Coru\u00f1a"
+     ],
+     [
+      "W",
+      "2-0 (A) v Levante UD"
+     ],
+     [
+      "L",
+      "0-2 (H) v FC Bayern M\u00fcnchen"
+     ],
+     [
+      "L",
+      "1-2 (H) v FC Barcelona"
+     ],
+     [
+      "W",
+      "3-0 (A) v Getafe CF"
+     ],
+     [
+      "W",
+      "2-0 (H) v Viking FK"
+     ],
+     [
+      "W",
+      "3-2 (A) v Elche CF"
+     ]
+    ]
+   },
    "h2h_games": 4,
    "injuries_entered": false,
    "data_ok": true,
@@ -2526,6 +3386,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "0-0 (A) v Nottingham Forest FC"
+     ],
+     [
+      "D",
+      "0-0 (H) v Everton FC"
+     ],
+     [
+      "L",
+      "2-3 (H) v Aston Villa FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Manchester United FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v Coventry City FC"
+     ],
+     [
+      "W",
+      "2-0 (A) v Chelsea FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Crystal Palace FC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Leeds United FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Ipswich Town FC"
+     ],
+     [
+      "W",
+      "2-0 (A) v Sunderland AFC"
+     ]
+    ],
+    "away": [
+     [
+      "L",
+      "2-3 (H) v Crystal Palace FC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Liverpool FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Manchester United FC"
+     ],
+     [
+      "L",
+      "1-2 (A) v Ipswich Town FC"
+     ],
+     [
+      "W",
+      "1-0 (H) v Hull City AFC"
+     ],
+     [
+      "W",
+      "1-0 (A) v Coventry City FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Aston Villa FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Newcastle United FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Manchester City FC"
+     ],
+     [
+      "L",
+      "1-2 (H) v AFC Bournemouth"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": true,
    "data_ok": true,
@@ -2679,7 +3625,7 @@
       "name": "Bobb",
       "status": "out",
       "chance": null,
-      "note": "Groin injury - Unknown return date",
+      "note": "Groin injury - Expected back 16 Jan",
       "key": true
      },
      {
@@ -2771,7 +3717,7 @@
      "chance": 0.723,
      "fair_odds": 1.38,
      "min_odds": 1.42,
-     "ref_odds": 1.28,
+     "ref_odds": 1.27,
      "ref_books": 24
     },
     {
@@ -2849,6 +3795,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "0-1 (A) v FC Twente '65"
+     ],
+     [
+      "D",
+      "0-0 (A) v SC Heerenveen"
+     ],
+     [
+      "L",
+      "0-1 (A) v AZ"
+     ],
+     [
+      "D",
+      "2-2 (H) v ADO Den Haag"
+     ],
+     [
+      "L",
+      "3-4 (H) v Feyenoord Rotterdam"
+     ],
+     [
+      "L",
+      "2-3 (A) v Go Ahead Eagles"
+     ],
+     [
+      "W",
+      "4-2 (H) v FC Utrecht"
+     ],
+     [
+      "D",
+      "2-2 (A) v Fortuna Sittard"
+     ],
+     [
+      "L",
+      "1-3 (H) v PEC Zwolle"
+     ],
+     [
+      "L",
+      "0-1 (A) v SBV Excelsior"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "2-2 (H) v FC Twente '65"
+     ],
+     [
+      "D",
+      "1-1 (A) v Go Ahead Eagles"
+     ],
+     [
+      "W",
+      "3-0 (H) v PEC Zwolle"
+     ],
+     [
+      "W",
+      "5-1 (A) v SBV Excelsior"
+     ],
+     [
+      "L",
+      "2-5 (H) v AFC Ajax"
+     ],
+     [
+      "D",
+      "2-2 (A) v NEC"
+     ],
+     [
+      "L",
+      "2-3 (H) v Sparta Rotterdam"
+     ],
+     [
+      "L",
+      "3-4 (A) v AZ"
+     ],
+     [
+      "L",
+      "1-3 (H) v SC Heerenveen"
+     ],
+     [
+      "D",
+      "1-1 (H) v Willem II Tilburg"
+     ]
+    ]
+   },
    "h2h_games": 2,
    "injuries_entered": false,
    "data_ok": true,
@@ -2954,6 +3986,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "3-3 (A) v Viking FK"
+     ],
+     [
+      "W",
+      "6-1 (H) v RB Leipzig"
+     ],
+     [
+      "D",
+      "2-2 (H) v Arsenal FC"
+     ],
+     [
+      "W",
+      "3-1 (A) v SC Freiburg"
+     ],
+     [
+      "D",
+      "2-2 (H) v Borussia Dortmund"
+     ],
+     [
+      "W",
+      "2-0 (A) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "W",
+      "2-1 (A) v 1. FSV Mainz 05"
+     ],
+     [
+      "D",
+      "1-1 (H) v 1. FC K\u00f6ln"
+     ],
+     [
+      "L",
+      "1-2 (A) v Lille OSC"
+     ],
+     [
+      "D",
+      "0-0 (A) v Hamburger SV"
+     ]
+    ],
+    "away": [
+     [
+      "L",
+      "0-1 (H) v SC Freiburg"
+     ],
+     [
+      "L",
+      "0-3 (A) v Borussia Dortmund"
+     ],
+     [
+      "W",
+      "3-1 (H) v TSG 1899 Hoffenheim"
+     ],
+     [
+      "L",
+      "0-2 (H) v VfB Stuttgart"
+     ],
+     [
+      "D",
+      "2-2 (A) v SV Werder Bremen"
+     ],
+     [
+      "W",
+      "1-0 (H) v Hamburger SV"
+     ],
+     [
+      "D",
+      "0-0 (A) v Borussia M\u00f6nchengladbach"
+     ],
+     [
+      "D",
+      "2-2 (H) v Eintracht Frankfurt"
+     ],
+     [
+      "L",
+      "0-4 (A) v Bayer 04 Leverkusen"
+     ],
+     [
+      "W",
+      "8-1 (H) v FC Schalke 04"
+     ]
+    ]
+   },
    "h2h_games": 1,
    "injuries_entered": false,
    "data_ok": true,
@@ -3059,6 +4177,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "0-1 (H) v Lille OSC"
+     ],
+     [
+      "D",
+      "2-2 (A) v FC Lorient"
+     ],
+     [
+      "W",
+      "3-2 (H) v Le Havre AC"
+     ],
+     [
+      "D",
+      "2-2 (A) v AS Monaco FC"
+     ],
+     [
+      "W",
+      "3-0 (A) v Le Mans FC"
+     ],
+     [
+      "D",
+      "0-0 (H) v ES Troyes AC"
+     ],
+     [
+      "L",
+      "0-2 (A) v Olympique de Marseille"
+     ],
+     [
+      "W",
+      "3-1 (H) v RC Strasbourg Alsace"
+     ],
+     [
+      "D",
+      "1-1 (A) v Racing Club de Lens"
+     ],
+     [
+      "W",
+      "3-2 (H) v Stade Rennais FC 1901"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "4-2 (A) v Manchester City FC"
+     ],
+     [
+      "W",
+      "3-1 (A) v RC Strasbourg Alsace"
+     ],
+     [
+      "W",
+      "4-2 (H) v FC Barcelona"
+     ],
+     [
+      "W",
+      "2-0 (H) v Olympique Lyonnais"
+     ],
+     [
+      "W",
+      "5-1 (A) v Le Havre AC"
+     ],
+     [
+      "W",
+      "6-0 (A) v Villarreal CF"
+     ],
+     [
+      "W",
+      "1-0 (H) v ES Troyes AC"
+     ],
+     [
+      "W",
+      "3-2 (A) v OGC Nice"
+     ],
+     [
+      "D",
+      "2-2 (H) v AS Roma"
+     ],
+     [
+      "W",
+      "2-0 (H) v FC Lorient"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": false,
    "data_ok": true,
@@ -3156,6 +4360,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "0-1 (A) v SSC Napoli"
+     ],
+     [
+      "D",
+      "1-1 (H) v Torino FC"
+     ],
+     [
+      "W",
+      "2-1 (A) v US Lecce"
+     ],
+     [
+      "L",
+      "1-3 (H) v FC Internazionale Milano"
+     ],
+     [
+      "W",
+      "2-0 (A) v Cagliari Calcio"
+     ],
+     [
+      "W",
+      "4-2 (A) v AC Milan"
+     ],
+     [
+      "W",
+      "2-1 (H) v AC Monza"
+     ],
+     [
+      "W",
+      "2-1 (A) v Parma Calcio 1913"
+     ],
+     [
+      "D",
+      "1-1 (H) v Udinese Calcio"
+     ],
+     [
+      "D",
+      "0-0 (A) v Venezia FC"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "2-0 (H) v Genoa CFC"
+     ],
+     [
+      "W",
+      "4-0 (H) v \u0160K Slovan Bratislava"
+     ],
+     [
+      "D",
+      "3-3 (A) v SSC Napoli"
+     ],
+     [
+      "W",
+      "4-2 (H) v Cagliari Calcio"
+     ],
+     [
+      "W",
+      "5-2 (A) v Udinese Calcio"
+     ],
+     [
+      "L",
+      "2-3 (A) v Manchester United FC"
+     ],
+     [
+      "W",
+      "3-0 (H) v US Sassuolo Calcio"
+     ],
+     [
+      "W",
+      "5-1 (A) v Parma Calcio 1913"
+     ],
+     [
+      "D",
+      "2-2 (A) v Paris Saint-Germain FC"
+     ],
+     [
+      "W",
+      "4-0 (H) v AC Monza"
+     ]
+    ]
+   },
    "h2h_games": 3,
    "injuries_entered": false,
    "data_ok": true,
@@ -3240,7 +4530,7 @@
      "chance": 0.717,
      "fair_odds": 1.39,
      "min_odds": 1.44,
-     "ref_odds": 1.19,
+     "ref_odds": 1.18,
      "ref_books": 25
     },
     {
@@ -3294,6 +4584,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "1-2 (A) v Real Racing Club de Santander"
+     ],
+     [
+      "L",
+      "0-1 (H) v Valencia CF"
+     ],
+     [
+      "D",
+      "0-0 (A) v Athletic Club"
+     ],
+     [
+      "L",
+      "1-2 (H) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "L",
+      "1-2 (A) v RC Celta de Vigo"
+     ],
+     [
+      "D",
+      "1-1 (H) v M\u00e1laga CF"
+     ],
+     [
+      "L",
+      "1-6 (A) v FC Barcelona"
+     ],
+     [
+      "D",
+      "0-0 (A) v Sevilla FC"
+     ],
+     [
+      "W",
+      "3-1 (H) v RC Deportivo La Coru\u00f1a"
+     ],
+     [
+      "W",
+      "2-1 (A) v Real Madrid CF"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "2-0 (A) v CA Osasuna"
+     ],
+     [
+      "L",
+      "1-2 (A) v Rayo Vallecano de Madrid"
+     ],
+     [
+      "L",
+      "1-3 (H) v Elche CF"
+     ],
+     [
+      "D",
+      "1-1 (A) v M\u00e1laga CF"
+     ],
+     [
+      "L",
+      "0-1 (H) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "L",
+      "1-2 (A) v Real Racing Club de Santander"
+     ],
+     [
+      "W",
+      "1-0 (A) v Villarreal CF"
+     ],
+     [
+      "D",
+      "0-0 (H) v RC Deportivo La Coru\u00f1a"
+     ],
+     [
+      "W",
+      "1-0 (A) v Athletic Club"
+     ],
+     [
+      "D",
+      "0-0 (H) v Getafe CF"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": false,
    "data_ok": true,
@@ -3368,7 +4744,7 @@
      "chance": 0.714,
      "fair_odds": 1.4,
      "min_odds": 1.44,
-     "ref_odds": 1.25,
+     "ref_odds": 1.24,
      "ref_books": 21
     },
     {
@@ -3378,7 +4754,7 @@
      "chance": 0.697,
      "fair_odds": 1.43,
      "min_odds": 1.48,
-     "ref_odds": 1.32,
+     "ref_odds": 1.31,
      "ref_books": 21
     },
     {
@@ -3417,6 +4793,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "D",
+      "2-2 (H) v FC Arouca"
+     ],
+     [
+      "W",
+      "3-1 (A) v Sporting Clube de Braga"
+     ],
+     [
+      "W",
+      "2-0 (A) v Racing Club de Lens"
+     ],
+     [
+      "L",
+      "2-3 (H) v LASK Linz"
+     ],
+     [
+      "L",
+      "1-2 (H) v Acad\u00e9mico de Viseu FC"
+     ],
+     [
+      "W",
+      "2-0 (A) v Casa Pia AC"
+     ],
+     [
+      "W",
+      "1-0 (A) v FK Shakhtar Donetsk"
+     ],
+     [
+      "W",
+      "1-0 (H) v Moreirense FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Manchester United FC"
+     ],
+     [
+      "L",
+      "0-2 (A) v FC Porto"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "2-1 (A) v FC Famalic\u00e3o"
+     ],
+     [
+      "D",
+      "2-2 (H) v Acad\u00e9mico de Viseu FC"
+     ],
+     [
+      "L",
+      "1-2 (A) v FC Arouca"
+     ],
+     [
+      "L",
+      "0-3 (H) v Sport Lisboa e Benfica"
+     ],
+     [
+      "L",
+      "1-3 (A) v Moreirense FC"
+     ],
+     [
+      "D",
+      "1-1 (A) v Gil Vicente FC"
+     ],
+     [
+      "L",
+      "1-2 (H) v FC Porto"
+     ],
+     [
+      "L",
+      "0-5 (A) v Vit\u00f3ria SC"
+     ],
+     [
+      "L",
+      "0-2 (H) v CD Santa Clara"
+     ],
+     [
+      "L",
+      "1-2 (H) v CD Nacional"
+     ]
+    ]
+   },
    "h2h_games": 5,
    "injuries_entered": false,
    "data_ok": true,
@@ -3530,6 +4992,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "1-2 (A) v Arsenal FC"
+     ],
+     [
+      "D",
+      "2-2 (H) v Hull City AFC"
+     ],
+     [
+      "L",
+      "0-3 (A) v Brentford FC"
+     ],
+     [
+      "W",
+      "5-1 (H) v AFC Bournemouth"
+     ],
+     [
+      "W",
+      "2-0 (A) v Everton FC"
+     ],
+     [
+      "L",
+      "0-2 (H) v Tottenham Hotspur FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v Manchester United FC"
+     ],
+     [
+      "L",
+      "0-1 (A) v Sunderland AFC"
+     ],
+     [
+      "L",
+      "1-4 (H) v Leeds United FC"
+     ],
+     [
+      "L",
+      "2-3 (A) v Nottingham Forest FC"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "6-3 (A) v LASK Linz"
+     ],
+     [
+      "W",
+      "2-1 (A) v Brentford FC"
+     ],
+     [
+      "W",
+      "4-3 (H) v Villarreal CF"
+     ],
+     [
+      "W",
+      "2-0 (H) v Brighton & Hove Albion FC"
+     ],
+     [
+      "L",
+      "0-1 (H) v Arsenal FC"
+     ],
+     [
+      "L",
+      "2-3 (A) v Fenerbah\u00e7e SK"
+     ],
+     [
+      "W",
+      "3-1 (A) v Crystal Palace FC"
+     ],
+     [
+      "W",
+      "4-0 (H) v Manchester United FC"
+     ],
+     [
+      "W",
+      "3-0 (A) v Club Brugge KV"
+     ],
+     [
+      "D",
+      "1-1 (A) v Everton FC"
+     ]
+    ]
+   },
    "h2h_games": 4,
    "injuries_entered": true,
    "data_ok": true,
@@ -3839,6 +5387,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "W",
+      "2-1 (H) v Deportivo Alav\u00e9s"
+     ],
+     [
+      "L",
+      "2-7 (A) v FC Barcelona"
+     ],
+     [
+      "L",
+      "0-5 (A) v RC Celta de Vigo"
+     ],
+     [
+      "D",
+      "2-2 (H) v Valencia CF"
+     ],
+     [
+      "L",
+      "0-2 (A) v CA Osasuna"
+     ],
+     [
+      "W",
+      "2-1 (H) v RCD Espanyol de Barcelona"
+     ],
+     [
+      "L",
+      "0-3 (H) v Real Madrid CF"
+     ],
+     [
+      "W",
+      "2-1 (A) v M\u00e1laga CF"
+     ],
+     [
+      "W",
+      "3-2 (H) v Real Sociedad de F\u00fatbol"
+     ],
+     [
+      "W",
+      "3-1 (A) v Levante UD"
+     ]
+    ],
+    "away": [
+     [
+      "D",
+      "1-1 (A) v Getafe CF"
+     ],
+     [
+      "L",
+      "0-1 (H) v Sevilla FC"
+     ],
+     [
+      "D",
+      "1-1 (H) v Real Betis Balompi\u00e9"
+     ],
+     [
+      "L",
+      "2-3 (A) v Real Sociedad de F\u00fatbol"
+     ],
+     [
+      "D",
+      "1-1 (H) v Levante UD"
+     ],
+     [
+      "L",
+      "0-1 (A) v Club Atl\u00e9tico de Madrid"
+     ],
+     [
+      "W",
+      "2-1 (H) v CA Osasuna"
+     ],
+     [
+      "D",
+      "0-0 (A) v RCD Espanyol de Barcelona"
+     ],
+     [
+      "L",
+      "1-3 (A) v Deportivo Alav\u00e9s"
+     ],
+     [
+      "L",
+      "1-5 (H) v FC Barcelona"
+     ]
+    ]
+   },
    "h2h_games": 0,
    "injuries_entered": false,
    "data_ok": true,
@@ -3962,6 +5596,92 @@
     8,
     8
    ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "2-3 (A) v US Lecce"
+     ],
+     [
+      "W",
+      "2-1 (H) v US Sassuolo Calcio"
+     ],
+     [
+      "L",
+      "1-3 (A) v SS Lazio"
+     ],
+     [
+      "W",
+      "4-0 (H) v Cagliari Calcio"
+     ],
+     [
+      "L",
+      "2-3 (A) v Torino FC"
+     ],
+     [
+      "L",
+      "1-4 (H) v SSC Napoli"
+     ],
+     [
+      "L",
+      "1-2 (A) v Bologna FC 1909"
+     ],
+     [
+      "L",
+      "0-1 (H) v Atalanta BC"
+     ],
+     [
+      "W",
+      "3-0 (H) v ACF Fiorentina"
+     ],
+     [
+      "L",
+      "0-4 (A) v AS Roma"
+     ]
+    ],
+    "away": [
+     [
+      "W",
+      "3-1 (A) v ACF Fiorentina"
+     ],
+     [
+      "W",
+      "4-1 (H) v Manchester United FC"
+     ],
+     [
+      "W",
+      "2-0 (H) v US Sassuolo Calcio"
+     ],
+     [
+      "W",
+      "3-1 (A) v Torino FC"
+     ],
+     [
+      "W",
+      "1-0 (H) v Venezia FC"
+     ],
+     [
+      "W",
+      "9-1 (A) v Racing Club de Lens"
+     ],
+     [
+      "L",
+      "0-2 (A) v FC Internazionale Milano"
+     ],
+     [
+      "W",
+      "2-0 (H) v Cagliari Calcio"
+     ],
+     [
+      "W",
+      "1-0 (H) v PAE AEK"
+     ],
+     [
+      "W",
+      "3-0 (H) v Juventus FC"
+     ]
+    ]
+   },
    "h2h_games": 2,
    "injuries_entered": false,
    "data_ok": true,
