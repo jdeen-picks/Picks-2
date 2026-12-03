@@ -6,7 +6,7 @@ What it does: 1 call for the upcoming fixtures, 1 call per competition for the s
 Writes docs/data/fd_picks.json. Injuries and bookmaker prices are NOT on the free tier: put them in
 data/manual.json (see README_fd.md) and the runner will use them."""
 import json, os, sys, time, datetime, urllib.request, urllib.parse, urllib.error
-import model as M, extras2 as X, news as N, odds as O
+import model as M, extras2 as X, news as N, odds as O, longbet as LB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs", "data")
@@ -278,7 +278,7 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     try: prev = json.load(open(os.path.join(OUT, "fd_picks.json"))).get("slip_history", [])
     except Exception: prev = []
-    try: hist = update_history(prev, results, api, today, now)
+        try: hist = update_history(prev, [r for r in results if r["id"] not in LB.long_ids(OUT)], api, today, now)
     except Exception as ex: print("history skipped:", ex); hist = prev
     out = dict(slip_history=hist, generated=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
                source="football-data.org (free tier)", api_calls=api.calls, matches=results,
