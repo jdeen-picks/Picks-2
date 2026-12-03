@@ -22,4 +22,5 @@
     var s=document.createElement('strong');s.textContent='For 18+ only. Model estimates are not guarantees and any bet can lose. Never stake money you cannot afford to lose.';
     foot.appendChild(s);
   });
+  (function(){var ls=document.createElement('script');ls.src='long.js';document.body.appendChild(ls);})();
 })();
