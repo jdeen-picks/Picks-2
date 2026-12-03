@@ -273,6 +273,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       else if(m.data_ok){c.appendChild(el('p','note','No market reaches the 65% shortlist line for this game. Skip it.'));}
             c.setAttribute('data-lg',m.league||'');out.appendChild(c);
     });
+        leagueBar(ms);
     buildShort();slipBuild();
   }
   fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
