@@ -1,6 +1,12 @@
 (function(){
-  var out=document.getElementById('out');
-  if(!out||!document.getElementById('slip'))return;           // only on the Today page
+  var tries=0;
+  function boot(){
+    var o=document.getElementById('out');
+    if(o&&document.getElementById('slip')){init(o);return;}
+    if(++tries<50)setTimeout(boot,100);                       // page still loading, try again
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+function init(out){
   var data=null,byName={};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function pct(x){return Math.round(x*100)+'%';}
@@ -137,4 +143,5 @@
     decorate();
     new MutationObserver(decorate).observe(out,{childList:true});
   }).catch(function(){});
+}
 })();
