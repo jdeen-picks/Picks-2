@@ -238,6 +238,19 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       row.appendChild(fx);w.appendChild(row);});
     return w;
   }
+    function leagueBar(ms){
+    var lg=[];ms.forEach(function(m){if(m.league&&lg.indexOf(m.league)<0)lg.push(m.league);});
+    if(lg.length<2)return;
+    var bar=el('div','lgbar'),cur='All';
+    try{var sv=localStorage.getItem('jp_league');if(sv&&lg.indexOf(sv)>=0)cur=sv;}catch(e){}
+    function apply(){
+      Array.prototype.forEach.call(bar.children,function(b){b.className='chip'+(b.getAttribute('data-l')===cur?' on':'');});
+      Array.prototype.forEach.call(out.querySelectorAll('[data-lg]'),function(c){c.style.display=(cur==='All'||c.getAttribute('data-lg')===cur)?'':'none';});
+      try{localStorage.setItem('jp_league',cur);}catch(e){}
+    }
+    ['All'].concat(lg).forEach(function(n){var b=el('button','chip',n==='All'?'All games ('+ms.length+')':n+' ('+ms.filter(function(m){return m.league===n;}).length+')');b.setAttribute('data-l',n);b.addEventListener('click',function(){cur=n;apply();});bar.appendChild(b);});
+    out.parentNode.insertBefore(bar,out);apply();
+  }
   function render(d){
     sub.textContent='Updated '+fmt(d.generated)+' (Ghana time)';
     var ms=d.matches||[];
