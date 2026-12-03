@@ -278,13 +278,13 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     try: prev = json.load(open(os.path.join(OUT, "fd_picks.json"))).get("slip_history", [])
     except Exception: prev = []
-        try: hist = update_history(prev, [r for r in results if r["id"] not in LB.long_ids(OUT)], api, today, now)
+    try: hist = update_history(prev, [r for r in results if r["id"] not in LB.long_ids(OUT)], api, today, now)
     except Exception as ex: print("history skipped:", ex); hist = prev
     out = dict(slip_history=hist, generated=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
                source="football-data.org (free tier)", api_calls=api.calls, matches=results,
                note="Injuries and Sportybet prices are not on the free tier: add them in data/manual.json. 'min_odds' is the lowest price at which a shortlisted market is worth taking.")
-out["long_history"] = LB.load_long(OUT)
-json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
+    out["long_history"] = LB.load_long(OUT)
+    json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
     print(f"{today}: {len(fixtures)} fixtures, {sum(1 for r in results if r['data_ok'])} priced, calls={api.calls}")
     for r in results:
         print(f"\n{r['match']} ({r['league']}) xG {r['xg']}  form games {r['form_games']} h2h {r['h2h_games']}")
