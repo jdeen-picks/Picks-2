@@ -85,7 +85,7 @@
    ]
   }
  ],
- "generated": "2026-12-03T07:14:35Z",
+ "generated": "2026-12-03T09:43:14Z",
  "source": "football-data.org (free tier)",
  "api_calls": 29,
  "matches": [
@@ -458,11 +458,11 @@
     {
      "market": "FT AH -0.75",
      "outcome": "A",
-     "odds": 1.88,
-     "model": 0.5549,
+     "odds": 1.9,
+     "model": 0.5542,
      "fair": null,
-     "blended": 0.5549,
-     "edge": 0.0433,
+     "blended": 0.5542,
+     "edge": 0.053,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -471,11 +471,11 @@
     {
      "market": "FT AH -1",
      "outcome": "A",
-     "odds": 1.61,
-     "model": 0.6463,
+     "odds": 1.6,
+     "model": 0.6473,
      "fair": null,
-     "blended": 0.6463,
-     "edge": 0.0405,
+     "blended": 0.6473,
+     "edge": 0.0356,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -1229,7 +1229,7 @@
      "chance": 0.717,
      "fair_odds": 1.39,
      "min_odds": 1.44,
-     "ref_odds": 1.19,
+     "ref_odds": 1.18,
      "ref_books": 25
     },
     {
@@ -1239,8 +1239,8 @@
      "chance": 0.701,
      "fair_odds": 1.43,
      "min_odds": 1.47,
-     "ref_odds": 1.51,
-     "ref_books": 1
+     "ref_odds": 1.48,
+     "ref_books": 2
     }
    ],
    "picks": [
@@ -1992,8 +1992,8 @@
      "chance": 0.776,
      "fair_odds": 1.29,
      "min_odds": 1.33,
-     "ref_odds": 1.25,
-     "ref_books": 23
+     "ref_odds": 1.26,
+     "ref_books": 24
     },
     {
      "name": "Home team over 0.5",
@@ -2043,7 +2043,7 @@
      "fair_odds": 1.49,
      "min_odds": 1.53,
      "ref_odds": 1.33,
-     "ref_books": 23
+     "ref_books": 24
     }
    ],
    "picks": [],
@@ -2460,19 +2460,6 @@
    ],
    "picks": [
     {
-     "market": "FT AH 1.25",
-     "outcome": "A",
-     "odds": 1.9,
-     "model": 0.5645,
-     "fair": null,
-     "blended": 0.5645,
-     "edge": 0.0726,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Away -1.25"
-    },
-    {
      "market": "FT AH 1",
      "outcome": "A",
      "odds": 1.67,
@@ -2484,6 +2471,256 @@
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Away -1"
+    },
+    {
+     "market": "FT AH 1.25",
+     "outcome": "A",
+     "odds": 1.88,
+     "model": 0.5651,
+     "fair": null,
+     "blended": 0.5651,
+     "edge": 0.0624,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Away -1.25"
+    }
+   ],
+   "odds_checked": true,
+   "odds_source": "reference: median of European bookmakers"
+  },
+  {
+   "id": 565875,
+   "match": "1. FC Union Berlin v Hamburger SV",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00Z",
+   "form_games": [
+    8,
+    8
+   ],
+   "form": {
+    "home": [
+     [
+      "L",
+      "0-4 (A) v Bayer 04 Leverkusen"
+     ],
+     [
+      "L",
+      "1-3 (H) v FC Schalke 04"
+     ],
+     [
+      "L",
+      "0-7 (A) v FC Bayern M\u00fcnchen"
+     ],
+     [
+      "W",
+      "1-0 (H) v SV 07 Elversberg"
+     ],
+     [
+      "D",
+      "0-0 (H) v Borussia Dortmund"
+     ],
+     [
+      "D",
+      "1-1 (A) v FC Augsburg"
+     ],
+     [
+      "D",
+      "1-1 (H) v 1. FC K\u00f6ln"
+     ],
+     [
+      "L",
+      "0-2 (A) v SC Freiburg"
+     ],
+     [
+      "L",
+      "1-5 (H) v RB Leipzig"
+     ],
+     [
+      "L",
+      "1-2 (A) v 1. FSV Mainz 05"
+     ]
+    ],
+    "away": [
+     [
+      "L",
+      "0-5 (H) v 1. FSV Mainz 05"
+     ],
+     [
+      "L",
+      "0-5 (A) v RB Leipzig"
+     ],
+     [
+      "W",
+      "2-1 (H) v 1. FC K\u00f6ln"
+     ],
+     [
+      "W",
+      "3-2 (A) v TSG 1899 Hoffenheim"
+     ],
+     [
+      "W",
+      "1-0 (H) v VfB Stuttgart"
+     ],
+     [
+      "L",
+      "0-1 (A) v SC Paderborn 07"
+     ],
+     [
+      "L",
+      "1-3 (A) v Eintracht Frankfurt"
+     ],
+     [
+      "W",
+      "3-1 (H) v Borussia M\u00f6nchengladbach"
+     ],
+     [
+      "L",
+      "0-4 (A) v SV Werder Bremen"
+     ],
+     [
+      "D",
+      "0-0 (H) v FC Bayern M\u00fcnchen"
+     ]
+    ]
+   },
+   "h2h_games": 2,
+   "injuries_entered": false,
+   "data_ok": true,
+   "news": {
+    "checked": false
+   },
+   "xg": [
+    1.43,
+    1.78
+   ],
+   "shortlist": [
+    {
+     "name": "Asian handicap Away +1.5",
+     "market": "FT AH -1.5",
+     "outcome": "A",
+     "chance": 0.86,
+     "fair_odds": 1.16,
+     "min_odds": 1.2
+    },
+    {
+     "name": "Over 1.5",
+     "market": "FT OU 1.5",
+     "outcome": "O",
+     "chance": 0.814,
+     "fair_odds": 1.23,
+     "min_odds": 1.27
+    },
+    {
+     "name": "Away team over 0.5",
+     "market": "FT TTA 0.5",
+     "outcome": "O",
+     "chance": 0.795,
+     "fair_odds": 1.26,
+     "min_odds": 1.3
+    },
+    {
+     "name": "Under 4.5",
+     "market": "FT OU 4.5",
+     "outcome": "U",
+     "chance": 0.779,
+     "fair_odds": 1.28,
+     "min_odds": 1.32
+    },
+    {
+     "name": "Home or Away",
+     "market": "FT DC",
+     "outcome": "12",
+     "chance": 0.762,
+     "fair_odds": 1.31,
+     "min_odds": 1.35,
+     "ref_odds": 1.31,
+     "ref_books": 23
+    },
+    {
+     "name": "Asian handicap Home +1.5",
+     "market": "FT AH 1.5",
+     "outcome": "H",
+     "chance": 0.751,
+     "fair_odds": 1.33,
+     "min_odds": 1.37
+    },
+    {
+     "name": "Home team over 0.5",
+     "market": "FT TTH 0.5",
+     "outcome": "O",
+     "chance": 0.726,
+     "fair_odds": 1.38,
+     "min_odds": 1.42
+    },
+    {
+     "name": "1st half Over 0.5",
+     "market": "1H OU 0.5",
+     "outcome": "O",
+     "chance": 0.711,
+     "fair_odds": 1.41,
+     "min_odds": 1.45
+    },
+    {
+     "name": "Asian handicap Away +0.5",
+     "market": "FT AH -0.5",
+     "outcome": "A",
+     "chance": 0.69,
+     "fair_odds": 1.45,
+     "min_odds": 1.49,
+     "ref_odds": 1.58,
+     "ref_books": 1
+    },
+    {
+     "name": "Draw or Away",
+     "market": "FT DC",
+     "outcome": "X2",
+     "chance": 0.684,
+     "fair_odds": 1.46,
+     "min_odds": 1.51,
+     "ref_odds": 1.57,
+     "ref_books": 23
+    }
+   ],
+   "picks": [
+    {
+     "market": "FT AH -0.25",
+     "outcome": "A",
+     "odds": 1.8,
+     "model": 0.6394,
+     "fair": null,
+     "blended": 0.6394,
+     "edge": 0.1508,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Away +0.25"
+    },
+    {
+     "market": "FT AH -1",
+     "outcome": "A",
+     "odds": 1.27,
+     "model": 0.8239,
+     "fair": null,
+     "blended": 0.8239,
+     "edge": 0.0463,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Away +1"
+    },
+    {
+     "market": "FT AH -0.5",
+     "outcome": "A",
+     "odds": 1.58,
+     "model": 0.6905,
+     "fair": 0.602,
+     "blended": 0.6551,
+     "edge": 0.035,
+     "gap": 0.0885,
+     "status": "PICK",
+     "note": "",
+     "name": "Asian handicap Away +0.5"
     }
    ],
    "odds_checked": true,
@@ -2678,7 +2915,7 @@
      "chance": 0.672,
      "fair_odds": 1.49,
      "min_odds": 1.53,
-     "ref_odds": 1.85,
+     "ref_odds": 1.86,
      "ref_books": 4
     }
    ],
@@ -2699,11 +2936,11 @@
     {
      "market": "FT OU 3",
      "outcome": "O",
-     "odds": 1.78,
-     "model": 0.6579,
+     "odds": 1.8,
+     "model": 0.6567,
      "fair": null,
-     "blended": 0.6579,
-     "edge": 0.1711,
+     "blended": 0.6567,
+     "edge": 0.182,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3070,7 +3307,7 @@
      "chance": 0.788,
      "fair_odds": 1.27,
      "min_odds": 1.31,
-     "ref_odds": 1.24,
+     "ref_odds": 1.25,
      "ref_books": 23
     },
     {
@@ -3104,7 +3341,7 @@
      "chance": 0.676,
      "fair_odds": 1.48,
      "min_odds": 1.52,
-     "ref_odds": 1.32,
+     "ref_odds": 1.34,
      "ref_books": 23
     }
    ],
@@ -3263,7 +3500,7 @@
      "chance": 0.871,
      "fair_odds": 1.15,
      "min_odds": 1.18,
-     "ref_odds": 1.17,
+     "ref_odds": 1.18,
      "ref_books": 23
     },
     {
@@ -3297,7 +3534,7 @@
      "chance": 0.856,
      "fair_odds": 1.17,
      "min_odds": 1.2,
-     "ref_odds": 1.14,
+     "ref_odds": 1.15,
      "ref_books": 23
     },
     {
@@ -3345,6 +3582,19 @@
    ],
    "picks": [
     {
+     "market": "FT AH -1.25",
+     "outcome": "H",
+     "odds": 2.06,
+     "model": 0.6241,
+     "fair": null,
+     "blended": 0.6241,
+     "edge": 0.2856,
+     "gap": 0.0,
+     "status": "PICK",
+     "note": "model only",
+     "name": "Asian handicap Home -1.25"
+    },
+    {
      "market": "FT AH -1",
      "outcome": "H",
      "odds": 1.81,
@@ -3356,243 +3606,6 @@
      "status": "PICK",
      "note": "model only",
      "name": "Asian handicap Home -1"
-    }
-   ],
-   "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
-  },
-  {
-   "id": 565875,
-   "match": "1. FC Union Berlin v Hamburger SV",
-   "league": "Bundesliga",
-   "kickoff": "2026-12-05T14:30:00Z",
-   "form_games": [
-    8,
-    8
-   ],
-   "form": {
-    "home": [
-     [
-      "L",
-      "0-4 (A) v Bayer 04 Leverkusen"
-     ],
-     [
-      "L",
-      "1-3 (H) v FC Schalke 04"
-     ],
-     [
-      "L",
-      "0-7 (A) v FC Bayern M\u00fcnchen"
-     ],
-     [
-      "W",
-      "1-0 (H) v SV 07 Elversberg"
-     ],
-     [
-      "D",
-      "0-0 (H) v Borussia Dortmund"
-     ],
-     [
-      "D",
-      "1-1 (A) v FC Augsburg"
-     ],
-     [
-      "D",
-      "1-1 (H) v 1. FC K\u00f6ln"
-     ],
-     [
-      "L",
-      "0-2 (A) v SC Freiburg"
-     ],
-     [
-      "L",
-      "1-5 (H) v RB Leipzig"
-     ],
-     [
-      "L",
-      "1-2 (A) v 1. FSV Mainz 05"
-     ]
-    ],
-    "away": [
-     [
-      "L",
-      "0-5 (H) v 1. FSV Mainz 05"
-     ],
-     [
-      "L",
-      "0-5 (A) v RB Leipzig"
-     ],
-     [
-      "W",
-      "2-1 (H) v 1. FC K\u00f6ln"
-     ],
-     [
-      "W",
-      "3-2 (A) v TSG 1899 Hoffenheim"
-     ],
-     [
-      "W",
-      "1-0 (H) v VfB Stuttgart"
-     ],
-     [
-      "L",
-      "0-1 (A) v SC Paderborn 07"
-     ],
-     [
-      "L",
-      "1-3 (A) v Eintracht Frankfurt"
-     ],
-     [
-      "W",
-      "3-1 (H) v Borussia M\u00f6nchengladbach"
-     ],
-     [
-      "L",
-      "0-4 (A) v SV Werder Bremen"
-     ],
-     [
-      "D",
-      "0-0 (H) v FC Bayern M\u00fcnchen"
-     ]
-    ]
-   },
-   "h2h_games": 2,
-   "injuries_entered": false,
-   "data_ok": true,
-   "news": {
-    "checked": false
-   },
-   "xg": [
-    1.43,
-    1.78
-   ],
-   "shortlist": [
-    {
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "chance": 0.86,
-     "fair_odds": 1.16,
-     "min_odds": 1.2
-    },
-    {
-     "name": "Over 1.5",
-     "market": "FT OU 1.5",
-     "outcome": "O",
-     "chance": 0.814,
-     "fair_odds": 1.23,
-     "min_odds": 1.27
-    },
-    {
-     "name": "Away team over 0.5",
-     "market": "FT TTA 0.5",
-     "outcome": "O",
-     "chance": 0.795,
-     "fair_odds": 1.26,
-     "min_odds": 1.3
-    },
-    {
-     "name": "Under 4.5",
-     "market": "FT OU 4.5",
-     "outcome": "U",
-     "chance": 0.779,
-     "fair_odds": 1.28,
-     "min_odds": 1.32
-    },
-    {
-     "name": "Home or Away",
-     "market": "FT DC",
-     "outcome": "12",
-     "chance": 0.762,
-     "fair_odds": 1.31,
-     "min_odds": 1.35,
-     "ref_odds": 1.3,
-     "ref_books": 23
-    },
-    {
-     "name": "Asian handicap Home +1.5",
-     "market": "FT AH 1.5",
-     "outcome": "H",
-     "chance": 0.751,
-     "fair_odds": 1.33,
-     "min_odds": 1.37
-    },
-    {
-     "name": "Home team over 0.5",
-     "market": "FT TTH 0.5",
-     "outcome": "O",
-     "chance": 0.726,
-     "fair_odds": 1.38,
-     "min_odds": 1.42
-    },
-    {
-     "name": "1st half Over 0.5",
-     "market": "1H OU 0.5",
-     "outcome": "O",
-     "chance": 0.711,
-     "fair_odds": 1.41,
-     "min_odds": 1.45
-    },
-    {
-     "name": "Asian handicap Away +0.5",
-     "market": "FT AH -0.5",
-     "outcome": "A",
-     "chance": 0.69,
-     "fair_odds": 1.45,
-     "min_odds": 1.49,
-     "ref_odds": 1.58,
-     "ref_books": 1
-    },
-    {
-     "name": "Draw or Away",
-     "market": "FT DC",
-     "outcome": "X2",
-     "chance": 0.684,
-     "fair_odds": 1.46,
-     "min_odds": 1.51,
-     "ref_odds": 1.55,
-     "ref_books": 23
-    }
-   ],
-   "picks": [
-    {
-     "market": "FT AH 0",
-     "outcome": "A",
-     "odds": 2.08,
-     "model": 0.571,
-     "fair": null,
-     "blended": 0.571,
-     "edge": 0.1878,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Draw no bet: Away"
-    },
-    {
-     "market": "FT AH -1",
-     "outcome": "A",
-     "odds": 1.26,
-     "model": 0.8249,
-     "fair": null,
-     "blended": 0.8249,
-     "edge": 0.0394,
-     "gap": 0.0,
-     "status": "PICK",
-     "note": "model only",
-     "name": "Asian handicap Away +1"
-    },
-    {
-     "market": "FT AH -0.5",
-     "outcome": "A",
-     "odds": 1.58,
-     "model": 0.6905,
-     "fair": 0.602,
-     "blended": 0.6551,
-     "edge": 0.035,
-     "gap": 0.0885,
-     "status": "PICK",
-     "note": "",
-     "name": "Asian handicap Away +0.5"
     }
    ],
    "odds_checked": true,
@@ -3886,7 +3899,7 @@
      "chance": 0.816,
      "fair_odds": 1.23,
      "min_odds": 1.26,
-     "ref_odds": 1.64,
+     "ref_odds": 1.62,
      "ref_books": 3
     },
     {
@@ -3904,8 +3917,8 @@
      "chance": 0.784,
      "fair_odds": 1.28,
      "min_odds": 1.31,
-     "ref_odds": 1.17,
-     "ref_books": 23
+     "ref_odds": 1.18,
+     "ref_books": 24
     },
     {
      "name": "1st half Over 0.5",
@@ -3928,11 +3941,11 @@
     {
      "market": "FT AH -1",
      "outcome": "A",
-     "odds": 2.06,
-     "model": 0.7286,
+     "odds": 2.07,
+     "model": 0.7282,
      "fair": null,
-     "blended": 0.7286,
-     "edge": 0.5009,
+     "blended": 0.7282,
+     "edge": 0.5073,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3941,11 +3954,11 @@
     {
      "market": "FT AH -1.25",
      "outcome": "A",
-     "odds": 1.82,
-     "model": 0.7775,
+     "odds": 1.84,
+     "model": 0.777,
      "fair": null,
-     "blended": 0.7775,
-     "edge": 0.4151,
+     "blended": 0.777,
+     "edge": 0.4297,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3954,11 +3967,11 @@
     {
      "market": "FT OU 3.25",
      "outcome": "O",
-     "odds": 2.01,
-     "model": 0.603,
+     "odds": 2.0,
+     "model": 0.6033,
      "fair": null,
-     "blended": 0.603,
-     "edge": 0.2121,
+     "blended": 0.6033,
+     "edge": 0.2065,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -3967,11 +3980,11 @@
     {
      "market": "FT OU 3",
      "outcome": "O",
-     "odds": 1.73,
-     "model": 0.6684,
+     "odds": 1.75,
+     "model": 0.6671,
      "fair": null,
-     "blended": 0.6684,
-     "edge": 0.1563,
+     "blended": 0.6671,
+     "edge": 0.1674,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -4296,7 +4309,7 @@
      "fair_odds": 1.35,
      "min_odds": 1.39,
      "ref_odds": 1.08,
-     "ref_books": 23
+     "ref_books": 24
     },
     {
      "name": "Home or Away",
@@ -4306,7 +4319,7 @@
      "fair_odds": 1.36,
      "min_odds": 1.4,
      "ref_odds": 1.17,
-     "ref_books": 23
+     "ref_books": 24
     },
     {
      "name": "Away team under 1.5",
@@ -4345,11 +4358,11 @@
     {
      "market": "FT AH -1.25",
      "outcome": "A",
-     "odds": 2.04,
-     "model": 0.6899,
+     "odds": 2.02,
+     "model": 0.6905,
      "fair": null,
-     "blended": 0.6899,
-     "edge": 0.4074,
+     "blended": 0.6905,
+     "edge": 0.3948,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -4358,11 +4371,11 @@
     {
      "market": "FT OU 3",
      "outcome": "U",
-     "odds": 1.88,
-     "model": 0.6543,
+     "odds": 1.86,
+     "model": 0.6555,
      "fair": null,
-     "blended": 0.6543,
-     "edge": 0.2301,
+     "blended": 0.6555,
+     "edge": 0.2193,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
@@ -4620,7 +4633,7 @@
      "fair_odds": 1.2,
      "min_odds": 1.24,
      "ref_odds": 1.1,
-     "ref_books": 23
+     "ref_books": 24
     },
     {
      "name": "Under 4.5",
@@ -4646,7 +4659,7 @@
      "fair_odds": 1.26,
      "min_odds": 1.3,
      "ref_odds": 1.19,
-     "ref_books": 23
+     "ref_books": 24
     },
     {
      "name": "Away team under 1.5",
@@ -4953,7 +4966,7 @@
      "fair_odds": 1.23,
      "min_odds": 1.26,
      "ref_odds": 1.18,
-     "ref_books": 23
+     "ref_books": 24
     },
     {
      "name": "Home or Away",
@@ -4962,8 +4975,8 @@
      "chance": 0.813,
      "fair_odds": 1.23,
      "min_odds": 1.27,
-     "ref_odds": 1.22,
-     "ref_books": 23
+     "ref_odds": 1.23,
+     "ref_books": 24
     },
     {
      "name": "1st half Over 0.5",
@@ -5002,11 +5015,11 @@
     {
      "market": "FT OU 3",
      "outcome": "O",
-     "odds": 1.99,
-     "model": 0.6234,
+     "odds": 1.95,
+     "model": 0.6255,
      "fair": null,
-     "blended": 0.6234,
-     "edge": 0.2405,
+     "blended": 0.6255,
+     "edge": 0.2197,
      "gap": 0.0,
      "status": "PICK",
      "note": "model only",
