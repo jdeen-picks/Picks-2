@@ -271,7 +271,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       if(m.shortlist&&m.shortlist.length){c.appendChild(el('h2',null,'Shortlist: type the price you see'));
         m.shortlist.slice(0,10).forEach(function(s){c.appendChild(shortRow(s,m.match,m.kickoff));});}
       else if(m.data_ok){c.appendChild(el('p','note','No market reaches the 65% shortlist line for this game. Skip it.'));}
-      out.appendChild(c);
+            c.setAttribute('data-lg',m.league||'');out.appendChild(c);
     });
     buildShort();slipBuild();
   }
