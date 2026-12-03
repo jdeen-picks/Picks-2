@@ -90,6 +90,25 @@ h3{font:600 20px 'Playfair Display',Georgia,serif;margin:0 0 10px}
     if(!slips.length)S.appendChild(el('p','hint','No finished slips yet.'));
     else row(S,'All slips','Model said '+Math.round(100*ss/slips.length)+'%, actually won '+Math.round(100*sw/slips.length)+'%',gap(ss/slips.length,sw/slips.length),sw/slips.length>=ss/slips.length?'up':'dn');
   }
+    function btRender(t){
+    var box=$('bt'),i3=t.indexOf('=== 3.'),i2=t.indexOf('=== 2.');
+    var sec=i3>=0?t.slice(i3):(i2>=0?t.slice(i2):'');
+    var label=i3>=0?'Fair test: the model only used last season to learn, then was checked on this season.':'Checked on past games with the live rules applied.';
+    var re=/^(\d+)-(\d+)%\s+(\d+)\s+([\d.]+)%\s+([\d.]+)%/gm,m,rows=[];
+    while((m=re.exec(sec))){rows.push({lo:m[1],hi:m[2],n:+m[3],said:+m[4],won:+m[5]});}
+    if(!rows.length){box.appendChild(el('p','hint','The past-games test has no numbers yet.'));return;}
+    var tot=0,ws=0,ww=0;rows.forEach(function(r){tot+=r.n;ws+=r.said*r.n;ww+=r.won*r.n;});
+    box.appendChild(el('p','hint',label+' '+tot+' past picks in all: the model said '+(ws/tot).toFixed(0)+'%, and '+(ww/tot).toFixed(0)+'% really won.'));
+    var c=el('div','bt');
+    rows.forEach(function(r){var b=el('div','b'),h=el('div','bl'),a=el('span',null,'Model chance '+r.lo+'-'+r.hi+'%');a.appendChild(el('small',null,' · '+r.n+' picks'));
+      var g=Math.round(r.won-r.said);h.appendChild(a);h.appendChild(el('b',g>=-2?'up':'dn',(g>=0?'+':'')+g+' pts'));b.appendChild(h);
+      var x=el('div','bar s'),xi=el('i');xi.style.width=Math.max(0,(r.said-50)*2)+'%';x.appendChild(xi);b.appendChild(x);
+      var y=el('div','bar w'),yi=el('i');yi.style.width=Math.max(0,(r.won-50)*2)+'%';y.appendChild(yi);b.appendChild(y);
+      b.appendChild(el('div','lg','Grey: what the model said ('+r.said.toFixed(0)+'%). Colour: what really won ('+r.won.toFixed(0)+'%).'));c.appendChild(b);});
+    box.appendChild(c);box.appendChild(el('p','hint','Bars start at 50% so the gaps are easy to see. Bars that match mean the model is honest. Colour much shorter than grey means it was too confident.'));
+  }
+  fetch('backtest.txt?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text();}).then(btRender)
+    .catch(function(){$('bt').appendChild(el('p','hint','The past-games test has not been run yet. In GitHub go to Actions, pick backtest, and press Run workflow.'));});
   fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(render)
     .catch(function(){$('sum').appendChild(el('p','hint','Could not load the data. Try again in a minute.'));});
 })();
