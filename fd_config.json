@@ -2,7 +2,7 @@
   "base": "https://api.football-data.org/v4",
   "days_ahead": 7,
   "form_games": 8,
-  "max_matches": 20,
+  "max_matches": 40,
   "h2h_limit": 5,
   "list_min_chance": 0.65,
   "competitions": {
