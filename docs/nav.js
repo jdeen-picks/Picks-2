@@ -23,4 +23,5 @@
     foot.appendChild(s);
   });
   (function(){var ls=document.createElement('script');ls.src='long.js';document.body.appendChild(ls);})();
+    (function(){var ls=document.createElement('script');ls.src='final.js';document.body.appendChild(ls);})();
 })();
