@@ -55,34 +55,6 @@
     560669
    ],
    "notified": true
-  },
-  {
-   "date": "2026-12-03",
-   "skipped": false,
-   "odds": 2.07,
-   "chance": 0.679,
-   "legs": [
-    {
-     "id": 565881,
-     "match": "SC Freiburg v TSG 1899 Hoffenheim",
-     "kickoff": "2026-12-05T14:30:00Z",
-     "name": "Home or Draw",
-     "market": "FT DC",
-     "outcome": "1X",
-     "odds": 1.26,
-     "chance": 0.832
-    },
-    {
-     "id": 560673,
-     "match": "Manchester United FC v Coventry City FC",
-     "kickoff": "2026-12-05T15:00:00Z",
-     "name": "Asian handicap Away +1.5",
-     "market": "FT AH -1.5",
-     "outcome": "A",
-     "odds": 1.64,
-     "chance": 0.816
-    }
-   ]
   }
  ],
  "generated": "2026-12-03T12:26:01Z",
