@@ -24,4 +24,5 @@
   });
   (function(){var ls=document.createElement('script');ls.src='long.js';document.body.appendChild(ls);})();
     (function(){var ls=document.createElement('script');ls.src='final.js';document.body.appendChild(ls);})();
+    ['auth-config.js','auth.js'].forEach(function(f){var s=document.createElement('script');s.src=f;s.async=false;document.body.appendChild(s);});
 })();
