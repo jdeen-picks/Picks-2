@@ -26,6 +26,8 @@
   (function(){var ls=document.createElement('script');ls.src='final.js';document.body.appendChild(ls);})();
   (function(){var ls=document.createElement('script');ls.src='detail.js';document.body.appendChild(ls);})();
   (function(){var ls=document.createElement('script');ls.src='modern.js';document.body.appendChild(ls);})();
+  (function(){var ls=document.createElement('script');ls.src='gate.js';document.body.appendChild(ls);})();
+(function(){if(/\/(index\.html)?$/.test(location.pathname)){var s=document.createElement('style');s.id='jpg0';s.textContent='.wrap{visibility:hidden}';document.head.appendChild(s);setTimeout(function(){var x=document.getElementById('jpg0');if(x)x.remove();},12000);}})();
   (function(){var ls=document.createElement('script');ls.src='theme.js';document.body.appendChild(ls);})();
   ['auth-config.js','auth.js'].forEach(function(f){var s=document.createElement('script');s.src=f;s.async=false;document.body.appendChild(s);});
 })();
