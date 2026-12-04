@@ -1,4 +1,34 @@
 (function(){
+  /* Picks data comes from Supabase: signed-in users get everything, signed-out visitors only finished results. */
+  var RF=window.fetch;if(!RF||window.__jpFetch)return;window.__jpFetch=1;var cache=null;
+  function load(){
+    if(cache)return cache;
+    cache=new Promise(function(res){
+      var n=0;
+      (function w(){
+        var sb=window.JP_SB;
+        if(sb&&sb.auth){
+          sb.auth.getSession().then(function(r){
+            var s=r&&r.data&&r.data.session;
+            return sb.from('picks').select('data').eq('id',s?'current':'public').maybeSingle().then(function(q){res(q&&q.data&&q.data.data?q.data.data:null);});
+          }).catch(function(){res(null);});
+          return;
+        }
+        if(++n<80)setTimeout(w,100);else res(null);
+      })();
+    });
+    return cache;
+  }
+  window.fetch=function(u){
+    var url=typeof u==='string'?u:(u&&u.url)||'',self=this,args=arguments;
+    if(url.indexOf('data/fd_picks.json')<0)return RF.apply(self,args);
+    return load().then(function(d){
+      if(d)return new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}});
+      return RF.apply(self,args);
+    });
+  };
+})();
+(function(){
   var host=document.getElementById('nav');if(!host)return;
   var LOGO='<svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true"><defs><clipPath id="jc"><circle cx="24" cy="24" r="21.5"/></clipPath></defs><circle cx="24" cy="24" r="21.5" fill="#fff6f0"/><g clip-path="url(#jc)"><polygon points="33.8,10.6 31.4,3.2 37.6,-1.4 43.9,3.2 41.5,10.6" fill="#4a0a1f"/><polygon points="39.8,29.1 46.1,24.6 52.3,29.1 49.9,36.5 42.2,36.5" fill="#4a0a1f"/><polygon points="24,40.6 30.3,45.2 27.9,52.5 20.1,52.5 17.7,45.2" fill="#4a0a1f"/><polygon points="8.2,29.1 5.8,36.5 -1.9,36.5 -4.3,29.1 1.9,24.6" fill="#4a0a1f"/><polygon points="14.2,10.6 6.5,10.6 4.1,3.2 10.4,-1.4 16.6,3.2" fill="#4a0a1f"/></g><path d="M24 17.6L24 10.4M30.1 22L36.9 19.8M27.8 29.2L32 35M20.2 29.2L16 35M17.9 22L11.1 19.8" fill="none" stroke="#4a0a1f" stroke-width="1.5" stroke-linecap="round"/><polygon points="24,17.6 30.1,22 27.8,29.2 20.2,29.2 17.9,22" fill="#4a0a1f" stroke="#4a0a1f" stroke-width="1" stroke-linejoin="round"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#f0c674" stroke-width="2.6"/></svg>';
   var st=document.createElement('style');
