@@ -55,7 +55,21 @@
   +'.xb i:first-child{background:linear-gradient(90deg,#FC563C,#FF8A70)!important}.xb i:last-child{background:#6E7575!important}'
   +'.st.live{background:#FC563C!important}'
   +'.frm{color:var(--mute)!important}'
+  +'.brand:before,.brand:after{display:none!important}'
   +'.ring b{color:var(--ink)}';
 
   var st=document.createElement('style');st.id='jp-theme';st.textContent=css;document.head.appendChild(st);
+
+  /* remove the ball logo beside the site name (the name text stays) */
+  var tries=0;
+  function dropLogo(){
+    var b=document.querySelector('.brand');
+    if(!b){if(++tries<40)setTimeout(dropLogo,100);return;}
+    Array.prototype.slice.call(b.querySelectorAll('img,svg,canvas,picture')).forEach(function(n){n.style.display='none';});
+    Array.prototype.slice.call(b.children).forEach(function(n){
+      if(!(n.textContent||'').trim()&&n.tagName!=='BR')n.style.display='none';
+    });
+    if(++tries<40)setTimeout(dropLogo,100);   // keep checking briefly in case nav.js draws it late
+  }
+  dropLogo();
 })();
