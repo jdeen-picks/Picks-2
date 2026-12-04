@@ -1,12 +1,72 @@
 {
- "generated": "2026-12-03T10:30:13Z",
- "date": "2026-12-03",
+ "generated": "2026-12-04T08:59:57Z",
+ "date": "2026-12-04",
  "matches": [
   {
-   "fixture_id": 1557496,
-   "match": "Tottenham v Fulham",
-   "league": "Premier League",
-   "kickoff": "2026-12-03T20:00:00+00:00",
+   "fixture_id": 1584488,
+   "match": "Galatasaray v Rizespor",
+   "league": "Super Lig",
+   "kickoff": "2026-12-04T17:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1552250,
+   "match": "Telstar v Groningen",
+   "league": "Eredivisie",
+   "kickoff": "2026-12-04T19:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575239,
+   "match": "Bayern M\u00fcnchen v SC Paderborn 07",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-04T19:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1550218,
+   "match": "Bologna v AS Roma",
+   "league": "Serie A",
+   "kickoff": "2026-12-04T19:45:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1552844,
+   "match": "Toulouse v Paris Saint Germain",
+   "league": "Ligue 1",
+   "kickoff": "2026-12-04T19:45:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1570473,
+   "match": "Alaves v Espanyol",
+   "league": "La Liga",
+   "kickoff": "2026-12-04T20:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575562,
+   "match": "Sporting CP v Maritimo",
+   "league": "Primeira Liga",
+   "kickoff": "2026-12-04T20:15:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
@@ -21,6 +81,6 @@
   "profit": 0.0,
   "settled": 0
  },
- "api_calls": 6,
- "requests_remaining": "98"
+ "api_calls": 36,
+ "requests_remaining": "83"
 }
