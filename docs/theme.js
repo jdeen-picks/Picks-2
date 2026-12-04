@@ -73,18 +73,28 @@
   }
   dropLogo();
 
-  /* remove the 'A 10 cedi stake would return...' note from the 2.0 slip */
-  var tries2=0;
-  function cleanSlip(){
-    var sl=document.getElementById('slip');
-    if(!sl){if(++tries2<40)setTimeout(cleanSlip,100);return;}
-    function strip(){
-      Array.prototype.slice.call(sl.querySelectorAll('p')).forEach(function(p){
+  /* remove the stake notes (10-15 cedis wording, and 'A N cedi stake would return...') */
+  var busy=false,tm=null;
+  function tidy(){
+    if(busy)return;busy=true;
+    try{
+      Array.prototype.slice.call(document.querySelectorAll('#slip p')).forEach(function(p){
         if(/^A 10 cedi stake would return/i.test((p.textContent||'').trim()))p.parentNode.removeChild(p);
       });
-    }
-    strip();
-    new MutationObserver(strip).observe(sl,{childList:true,subtree:true});
+      var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+      while((n=w.nextNode())){
+        var pn=n.parentNode&&n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;
+        if(/stake 10 to 15 cedis|cedi stake would return/i.test(n.nodeValue))list.push(n);
+      }
+      list.forEach(function(t){
+        t.nodeValue=t.nodeValue
+          .replace(/\s*\u00b7\s*stake 10 to 15 cedis/gi,'')
+          .replace(/A \d+ cedi stake would return about \d+ cedis\.\s*/gi,'');
+      });
+    }catch(e){}
+    busy=false;
   }
-  cleanSlip();
+  function later(){clearTimeout(tm);tm=setTimeout(tidy,40);}
+  function startTidy(){tidy();new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(document.body)startTidy();else document.addEventListener('DOMContentLoaded',startTidy);
 })();
