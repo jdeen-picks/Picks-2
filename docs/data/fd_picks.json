@@ -455,7 +455,54 @@
     }
    ],
    "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
+   "odds_source": "reference: median of European bookmakers",
+   "final": {
+    "status": "FINISHED",
+    "home": 1,
+    "away": 1,
+    "rows": [
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     },
+     {
+      "name": "Under 4.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Home +0.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Draw",
+      "res": 1
+     },
+     {
+      "name": "Away team under 1.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 1
+     },
+     {
+      "name": "Under 3.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 0
+     },
+     {
+      "name": "1st half Under 1.5",
+      "res": 1
+     }
+    ]
+   }
   },
   {
    "id": 558812,
