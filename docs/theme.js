@@ -72,4 +72,19 @@
     if(++tries<40)setTimeout(dropLogo,100);   // keep checking briefly in case nav.js draws it late
   }
   dropLogo();
+
+  /* remove the 'A 10 cedi stake would return...' note from the 2.0 slip */
+  var tries2=0;
+  function cleanSlip(){
+    var sl=document.getElementById('slip');
+    if(!sl){if(++tries2<40)setTimeout(cleanSlip,100);return;}
+    function strip(){
+      Array.prototype.slice.call(sl.querySelectorAll('p')).forEach(function(p){
+        if(/^A 10 cedi stake would return/i.test((p.textContent||'').trim()))p.parentNode.removeChild(p);
+      });
+    }
+    strip();
+    new MutationObserver(strip).observe(sl,{childList:true,subtree:true});
+  }
+  cleanSlip();
 })();
