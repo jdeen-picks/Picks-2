@@ -250,7 +250,54 @@
    ],
    "picks": [],
    "odds_checked": false,
-   "odds_source": null
+   "odds_source": null,
+   "final": {
+    "status": "FINISHED",
+    "home": 1,
+    "away": 1,
+    "rows": [
+     {
+      "name": "Over 1.5",
+      "res": 1
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 1
+     },
+     {
+      "name": "Away team over 1.5",
+      "res": 0
+     },
+     {
+      "name": "Over 3.5",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 1.5",
+      "res": 0
+     }
+    ]
+   }
   },
   {
    "id": 565882,
@@ -441,7 +488,54 @@
    ],
    "picks": [],
    "odds_checked": false,
-   "odds_source": null
+   "odds_source": null,
+   "final": {
+    "status": "FINISHED",
+    "home": 1,
+    "away": 0,
+    "rows": [
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Over 1.5",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Home +0.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Draw",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 1.5",
+      "res": 0
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Home -0.5",
+      "res": 1
+     }
+    ]
+   }
   },
   {
    "id": 558502,
@@ -638,7 +732,54 @@
    ],
    "picks": [],
    "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
+   "odds_source": "reference: median of European bookmakers",
+   "final": {
+    "status": "FINISHED",
+    "home": 1,
+    "away": 0,
+    "rows": [
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 1
+     },
+     {
+      "name": "Over 1.5",
+      "res": 0
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 0
+     },
+     {
+      "name": "Home or Away",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Under 4.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +0.5",
+      "res": 0
+     },
+     {
+      "name": "Draw or Away",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     }
+    ]
+   }
   },
   {
    "id": 559609,
@@ -821,7 +962,50 @@
    ],
    "picks": [],
    "odds_checked": false,
-   "odds_source": null
+   "odds_source": null,
+   "final": {
+    "status": "FINISHED",
+    "home": 0,
+    "away": 2,
+    "rows": [
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 1
+     },
+     {
+      "name": "Over 1.5",
+      "res": 1
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +0.5",
+      "res": 1
+     },
+     {
+      "name": "Draw or Away",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 0
+     },
+     {
+      "name": "Under 4.5",
+      "res": 1
+     }
+    ]
+   }
   },
   {
    "id": 564770,
@@ -1030,7 +1214,54 @@
     }
    ],
    "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
+   "odds_source": "reference: median of European bookmakers",
+   "final": {
+    "status": "FINISHED",
+    "home": 2,
+    "away": 2,
+    "rows": [
+     {
+      "name": "Under 4.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 1
+     },
+     {
+      "name": "Under 3.5",
+      "res": 0
+     },
+     {
+      "name": "Away team under 1.5",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Home +0.5",
+      "res": 1
+     },
+     {
+      "name": "1st half Under 1.5",
+      "res": 0
+     },
+     {
+      "name": "Home or Draw",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 0
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     }
+    ]
+   }
   },
   {
    "id": 567365,
