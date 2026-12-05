@@ -1,72 +1,142 @@
 {
- "generated": "2026-12-04T08:59:57Z",
- "date": "2026-12-04",
+ "generated": "2026-12-05T08:48:50Z",
+ "date": "2026-12-05",
  "matches": [
   {
-   "fixture_id": 1584488,
-   "match": "Galatasaray v Rizespor",
+   "fixture_id": 1584491,
+   "match": "Konyaspor v Gaziantep FK",
    "league": "Super Lig",
-   "kickoff": "2026-12-04T17:00:00+00:00",
+   "kickoff": "2026-12-05T10:30:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1552250,
-   "match": "Telstar v Groningen",
-   "league": "Eredivisie",
-   "kickoff": "2026-12-04T19:00:00+00:00",
+   "fixture_id": 1557500,
+   "match": "Chelsea v Liverpool",
+   "league": "Premier League",
+   "kickoff": "2026-12-05T12:30:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1575239,
-   "match": "Bayern M\u00fcnchen v SC Paderborn 07",
-   "league": "Bundesliga",
-   "kickoff": "2026-12-04T19:30:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1550218,
-   "match": "Bologna v AS Roma",
-   "league": "Serie A",
-   "kickoff": "2026-12-04T19:45:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1552844,
-   "match": "Toulouse v Paris Saint Germain",
-   "league": "Ligue 1",
-   "kickoff": "2026-12-04T19:45:00+00:00",
-   "status": "Missing data",
-   "xg": null,
-   "pick": null,
-   "markets": []
-  },
-  {
-   "fixture_id": 1570473,
-   "match": "Alaves v Espanyol",
+   "fixture_id": 1570479,
+   "match": "Racing Santander v Deportivo La Coruna",
    "league": "La Liga",
-   "kickoff": "2026-12-04T20:00:00+00:00",
+   "kickoff": "2026-12-05T13:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
    "markets": []
   },
   {
-   "fixture_id": 1575562,
-   "match": "Sporting CP v Maritimo",
-   "league": "Primeira Liga",
-   "kickoff": "2026-12-04T20:15:00+00:00",
+   "fixture_id": 1584484,
+   "match": "Amed v Alanyaspor",
+   "league": "Super Lig",
+   "kickoff": "2026-12-05T13:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1550224,
+   "match": "Monza v Como",
+   "league": "Serie A",
+   "kickoff": "2026-12-05T14:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575240,
+   "match": "RB Leipzig v FSV Mainz 05",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575241,
+   "match": "Bayer Leverkusen v Borussia M\u00f6nchengladbach",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575242,
+   "match": "SC Freiburg v 1899 Hoffenheim",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575244,
+   "match": "FC Augsburg v 1. FC K\u00f6ln",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1575245,
+   "match": "Union Berlin v Hamburger SV",
+   "league": "Bundesliga",
+   "kickoff": "2026-12-05T14:30:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1556724,
+   "match": "Aberdeen v Dundee Utd",
+   "league": "Scottish Premiership",
+   "kickoff": "2026-12-05T15:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1556725,
+   "match": "Celtic v ST Johnstone",
+   "league": "Scottish Premiership",
+   "kickoff": "2026-12-05T15:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1556726,
+   "match": "Dundee v Falkirk",
+   "league": "Scottish Premiership",
+   "kickoff": "2026-12-05T15:00:00+00:00",
+   "status": "Missing data",
+   "xg": null,
+   "pick": null,
+   "markets": []
+  },
+  {
+   "fixture_id": 1556728,
+   "match": "Motherwell v Kilmarnock",
+   "league": "Scottish Premiership",
+   "kickoff": "2026-12-05T15:00:00+00:00",
    "status": "Missing data",
    "xg": null,
    "pick": null,
@@ -81,6 +151,6 @@
   "profit": 0.0,
   "settled": 0
  },
- "api_calls": 36,
- "requests_remaining": "83"
+ "api_calls": 71,
+ "requests_remaining": "57"
 }
