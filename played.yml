@@ -1,0 +1,31 @@
+name: final-scores
+on:
+  schedule:
+    - cron: "50 13,15,17,19,21,23 * * *"
+    - cron: "50 1 * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: picks-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load the picks data from Supabase
+        run: python sb_sync.py pull
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: Check finished games
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+        run: python played.py
+      - name: Save the picks data to Supabase
+        run: python sb_sync.py push
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

@@ -1,0 +1,33 @@
+name: weekly-long-bet
+on:
+  schedule:
+    - cron: "30 7 * * *"                 # builds the week's long bet after the 07:00 update
+    - cron: "40 1,15,17,19,21,23 * * *"  # settles finished legs and sends Telegram when decided
+  workflow_dispatch: {}
+concurrency:
+  group: picks-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load the picks data from Supabase
+        run: python sb_sync.py pull
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: Build and settle the long bet
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python longbet.py
+      - name: Save the picks data to Supabase
+        run: python sb_sync.py push
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
