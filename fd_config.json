@@ -42,7 +42,7 @@
   },
   "news": {
     "fpl": true,
-    "apifootball_max_calls": 40,
+    "apifootball_max_calls": 0,
     "apifootball_ids": {
       "PD": 140,
       "BL1": 78,
