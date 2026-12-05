@@ -7,11 +7,16 @@ Needs two environment variables (set as GitHub secrets, never written in code):
   SUPABASE_URL          e.g. https://xxxx.supabase.co
   SUPABASE_SECRET_KEY   the project's secret key
 """
-import json, os, sys, datetime, urllib.request, urllib.error
+import json, os, sys, hashlib, datetime, urllib.request, urllib.error
 
 URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 KEY = os.environ.get("SUPABASE_SECRET_KEY", "")
 PATH = os.environ.get("PICKS_FILE", "docs/data/fd_picks.json")
+MARK = PATH + ".sha"                  # remembers what was pulled, so unchanged data is not uploaded again
+
+
+def digest():
+    return hashlib.sha256(open(PATH, "rb").read()).hexdigest()
 
 
 def call(method, path, body=None, extra=None):
@@ -53,6 +58,7 @@ def pull():
         return
     os.makedirs(os.path.dirname(PATH) or ".", exist_ok=True)
     json.dump(rows[0]["data"], open(PATH, "w"), indent=1)
+    open(MARK, "w").write(digest())
     print("Pulled data from Supabase.")
 
 
@@ -60,6 +66,9 @@ def push():
     d = json.load(open(PATH))
     if not isinstance(d, dict) or "slip_history" not in d:
         sys.exit("The data file looks wrong, not uploading it.")
+    if os.path.exists(MARK) and open(MARK).read().strip() == digest():
+        print("No changes, nothing to upload.")
+        return
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     rows = [{"id": "current", "data": d, "updated_at": now},
             {"id": "public", "data": public_copy(d), "updated_at": now}]
