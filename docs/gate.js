@@ -2,12 +2,13 @@
   var tries=0,WAIT=(window.JP_GATE_WAIT||10000)/100;
   function boot(){
     var o=document.getElementById('out'),w=document.querySelector('.wrap');
-    if(o&&w&&document.getElementById('slip')){init(w);return;}
+    if(w&&((o&&document.getElementById('slip'))||(document.getElementById('g')&&document.getElementById('forms')))){init(w);return;}   /* Today, or Team News */
     if(++tries<50)setTimeout(boot,100);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
 function init(wrap){
+  var NEWS=!!document.getElementById('forms'),WHAT=NEWS?'team news':'today\u2019s picks';
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   var st=document.createElement('style');
   st.textContent=
@@ -49,16 +50,16 @@ function init(wrap){
     if(!session||!session.user){
       document.body.classList.add('jpgate');
       if(!card.parentNode)wrap.insertBefore(card,wrap.firstChild);
-      say('Sign in to see today’s picks','Picks are for members. Sign in with your Google account to continue.',true);return;
+      say('Sign in to see '+WHAT,'Picks are for members. Sign in with your Google account to continue.',true);return;
     }
     try{
       sb.from('members').select('status,expires_at').eq('id',session.user.id).maybeSingle().then(function(r){
         if(r&&r.error){say('Could not check your membership','Refresh the page in a moment.',false);return;}
         var d=r&&r.data,st=d&&d.status,exp=d&&d.expires_at,live=!exp||Date.parse(exp)>Date.now();
-        if(st==='blocked'){say('Access paused','This account cannot view picks right now.',false);return;}
+        if(st==='blocked'){say('Access paused','This account cannot view this page right now.',false);return;}
         if(st==='active'&&live){open();return;}
         if(st==='expired'||st==='active'){say('Membership ended','Your membership has ended. Ask the site owner to renew it.',false);return;}
-        say('Picks are for members','You are signed in, but this account is not a member yet. Ask the site owner for access.',false);
+        say((NEWS?'Team news is':'Picks are')+' for members','You are signed in, but this account is not a member yet. Ask the site owner for access.',false);
       },function(){say('Could not check your membership','Refresh the page in a moment.',false);});
     }catch(e){say('Could not check your membership','Refresh the page in a moment.',false);}
   }
