@@ -31,6 +31,7 @@ function init(wrap){
   reveal();
 
   function say(h,t,showBtn){
+    document.body.classList.add('jpgate');if(!card.parentNode)wrap.insertBefore(card,wrap.firstChild);
     card.firstChild.textContent=h;msg.textContent=t;
     btn.style.display=showBtn?'':'none';note.style.display=showBtn?'':'none';
   }
@@ -48,15 +49,18 @@ function init(wrap){
     if(!session||!session.user){
       document.body.classList.add('jpgate');
       if(!card.parentNode)wrap.insertBefore(card,wrap.firstChild);
-      say('Sign in to see today’s picks','Picks are free for signed-in users. It takes a few seconds with your Google account.',true);return;
+      say('Sign in to see today’s picks','Picks are for members. Sign in with your Google account to continue.',true);return;
     }
     try{
-      sb.from('members').select('status').eq('id',session.user.id).maybeSingle().then(function(r){
-        var d=r&&r.data;
-        if(d&&d.status==='blocked'){say('Access paused','This account cannot view picks right now.',false);return;}
-        open();
-      },function(){open();});
-    }catch(e){open();}
+      sb.from('members').select('status,expires_at').eq('id',session.user.id).maybeSingle().then(function(r){
+        if(r&&r.error){say('Could not check your membership','Refresh the page in a moment.',false);return;}
+        var d=r&&r.data,st=d&&d.status,exp=d&&d.expires_at,live=!exp||Date.parse(exp)>Date.now();
+        if(st==='blocked'){say('Access paused','This account cannot view picks right now.',false);return;}
+        if(st==='active'&&live){open();return;}
+        if(st==='expired'||st==='active'){say('Membership ended','Your membership has ended. Ask the site owner to renew it.',false);return;}
+        say('Picks are for members','You are signed in, but this account is not a member yet. Ask the site owner for access.',false);
+      },function(){say('Could not check your membership','Refresh the page in a moment.',false);});
+    }catch(e){say('Could not check your membership','Refresh the page in a moment.',false);}
   }
 
   var n=0;

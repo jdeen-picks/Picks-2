@@ -8,10 +8,11 @@
       (function w(){
         var sb=window.JP_SB;
         if(sb&&sb.auth){
+          function row(id){return sb.from('picks').select('data').eq('id',id).maybeSingle().then(function(q){return q&&q.data&&q.data.data?q.data.data:null;});}
           sb.auth.getSession().then(function(r){
             var s=r&&r.data&&r.data.session;
-            return sb.from('picks').select('data').eq('id',s?'current':'public').maybeSingle().then(function(q){res(q&&q.data&&q.data.data?q.data.data:null);});
-          }).catch(function(){res(null);});
+            return (s?row('current'):Promise.resolve(null)).then(function(d){return d||row('public');});   /* members get everything, others only finished results */
+          }).then(res).catch(function(){res(null);});
           return;
         }
         if(++n<80)setTimeout(w,100);else res(null);
