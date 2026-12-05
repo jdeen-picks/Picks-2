@@ -83,6 +83,14 @@ def cal(key):
         if key.startswith(k): return f
     return 0.93
 
+def adj(key, w):
+    """Calibrated chance. On top of the market factor, handicaps (AH) get a flat haircut, bigger when the model is very sure:
+    the fair test (learn on last season, test this season) showed AH said 85-90% but won 3.5 points less, and 90%+ won 4.4 less."""
+    w = w * cal(key)
+    if key.startswith("FT AH"):
+        w -= 0.044 if w >= 0.90 else 0.035 if w >= 0.85 else 0.02
+    return w
+
 def label(key, o):
     """Plain-English name for a market line, as it appears on Sportybet."""
     t = key.split(" ", 1)[1] if " " in key else key; half = "1st half " if key.startswith("1H") else ""
@@ -104,7 +112,7 @@ def shortlist(lam, S, min_chance):
         if blocked(key): continue
         for o, (w, p, l) in P.get(key, {}).items():
             if p > 1e-9: continue
-            w = w * cal(key)
+            w = adj(key, w)
             if w >= min_chance:
                 out.append(dict(name=label(key, o), market=key, outcome=o, chance=round(w, 3), fair_odds=round(1 / w, 2),
                                 min_odds=round(max(S["minO"], (1 + S["minE"]) / w), 2)))
@@ -272,7 +280,7 @@ def main():
             if book:
                 try: r = X.scan(lam[0], lam[1], book, S["minP"], S["minE"], S["minO"], S["gap"])
                 except Exception as ex: print("scan skipped:", ex); r = []
-                e["picks"] = [dict({k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()}, name=label(x["market"], x["outcome"])) for x in r if x["status"] == "PICK" and not blocked(x["market"]) and x["blended"] * cal(x["market"]) * x["odds"] - 1 >= S["minE"] and x["blended"] * cal(x["market"]) >= S["minP"]][:8]
+                e["picks"] = [dict({k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()}, name=label(x["market"], x["outcome"])) for x in r if x["status"] == "PICK" and not blocked(x["market"]) and adj(x["market"], x["blended"]) * x["odds"] - 1 >= S["minE"] and adj(x["market"], x["blended"]) >= S["minP"]][:8]
         results.append(e)
     os.makedirs(OUT, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
