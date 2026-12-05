@@ -42,7 +42,7 @@ def public_copy(d):
     """Only finished slips and long bets, so no pending pick is ever public."""
     slips = [x for x in (d.get("slip_history") or []) if x.get("skipped") or settled(x)]
     ll = d.get("long_history")
-    longs = [x for x in ll if settled(x)] if isinstance(ll, list) else []
+    longs = [x for x in ll if x.get("skipped") or settled(x)] if isinstance(ll, list) else []
     return {"generated": d.get("generated"), "matches": [], "slip_history": slips, "long_history": longs}
 
 
