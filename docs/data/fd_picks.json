@@ -420,7 +420,54 @@
    ],
    "picks": [],
    "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
+   "odds_source": "reference: median of European bookmakers",
+   "final": {
+    "status": "FINISHED",
+    "home": 3,
+    "away": 0,
+    "rows": [
+     {
+      "name": "Over 1.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 0
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 0
+     },
+     {
+      "name": "Home or Away",
+      "res": 1
+     },
+     {
+      "name": "Home team over 0.5",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Home +1.5",
+      "res": 1
+     },
+     {
+      "name": "Under 4.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away +0.5",
+      "res": 0
+     },
+     {
+      "name": "Draw or Away",
+      "res": 0
+     }
+    ]
+   }
   },
   {
    "id": 564772,
@@ -859,7 +906,58 @@
     }
    ],
    "odds_checked": true,
-   "odds_source": "reference: median of European bookmakers"
+   "odds_source": "reference: median of European bookmakers",
+   "final": {
+    "status": "FINISHED",
+    "home": 2,
+    "away": 0,
+    "rows": [
+     {
+      "name": "Asian handicap Away +1.5",
+      "res": 0
+     },
+     {
+      "name": "Away team over 0.5",
+      "res": 0
+     },
+     {
+      "name": "Asian handicap Away +0.5",
+      "res": 0
+     },
+     {
+      "name": "Draw or Away",
+      "res": 0
+     },
+     {
+      "name": "Over 1.5",
+      "res": 1
+     },
+     {
+      "name": "Home or Away",
+      "res": 1
+     },
+     {
+      "name": "1st half Over 0.5",
+      "res": 1
+     },
+     {
+      "name": "Asian handicap Away -0.5",
+      "res": 0
+     },
+     {
+      "name": "Under 4.5",
+      "res": 1
+     },
+     {
+      "name": "Home team under 1.5",
+      "res": 0
+     },
+     {
+      "name": "Away team over 1.5",
+      "res": 0
+     }
+    ]
+   }
   },
   {
    "id": 565883,
