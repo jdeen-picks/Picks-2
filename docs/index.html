@@ -184,7 +184,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       tick();if(window.__cdt)clearInterval(window.__cdt);window.__cdt=setInterval(tick,30000);
     }).catch(function(){});
         var tn=new Date(),twd=(tn.getUTCDay()+6)%7,wend=new Date(Date.UTC(tn.getUTCFullYear(),tn.getUTCMonth(),tn.getUTCDate()+((twd>=2&&twd<=5)?5-twd:(1-twd+7)%7))).toISOString().slice(0,10);
-    var c=rows.filter(function(r){return r.odds>=r.min&&(!r.ko||r.ko.slice(0,10)<=wend);}),best=null,i,j,k;
+    var c=rows.filter(function(r){return r.odds>=r.min&&!(r.chance-1/r.odds/1.05>0.15)&&(!r.ko||r.ko.slice(0,10)<=wend);}),best=null,i,j,k;
     function tryit(legs){var o=1,p=1,ms={},ok=true;legs.forEach(function(l){o*=l.odds;p*=l.chance;if(ms[l.match])ok=false;ms[l.match]=1;});
       if(!ok||o<1.9||o>2.3)return;if(!best||p>best.p+1e-9||(Math.abs(p-best.p)<1e-9&&legs.length<best.legs.length))best={legs:legs,o:o,p:p};}
     for(i=0;i<c.length;i++){tryit([c[i]]);for(j=i+1;j<c.length;j++){tryit([c[i],c[j]]);for(k=j+1;k<c.length;k++)tryit([c[i],c[j],c[k]]);}}
