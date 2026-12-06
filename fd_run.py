@@ -151,7 +151,7 @@ def build_slip(results, lo=1.90, hi=2.30, until=None, skip=()):
         if e.get("id") in skip: continue
         if until and e["kickoff"][:10] > until: continue
         for r in e.get("shortlist", []):
-            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"]:
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and not LB.too_far(r["chance"], r["ref_odds"]):
                 c.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                               outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
     best = None

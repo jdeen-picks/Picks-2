@@ -11,6 +11,13 @@ PATH = os.path.join(HERE, "docs", "data", "fd_picks.json")
 SITE = "https://jdeen-picks.github.io/Picks-2/"
 LO, HI, MAXLEGS = 10.0, 20.0, 6
 
+GAP, GAP_LONG, MARGIN = 0.15, 0.16, 1.05
+
+def too_far(chance, odds, gap=GAP):
+    """True when the model's chance is more than `gap` above what the bookmaker price implies (price with ~5% margin removed).
+    Such a big disagreement is more often the model's mistake than a bargain, so the leg is left out."""
+    return chance - 1 / odds / MARGIN > gap
+
 def week_start(d): return d - datetime.timedelta(days=d.weekday())
 
 def load_long(out_dir):
@@ -31,7 +38,7 @@ def candidates(matches, skip, until, after):
         if e["kickoff"][:10] > until or e["kickoff"] <= after: continue
         rows = []
         for r in e.get("shortlist", []):
-            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] > 1.05:
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] > 1.05 and not too_far(r["chance"], r["ref_odds"], GAP_LONG):
                 rows.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                                  outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
         rows.sort(key=lambda x: -x["chance"]); c += rows[:3]       # at most 3 ideas per game, best chance first
