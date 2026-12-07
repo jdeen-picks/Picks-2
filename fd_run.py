@@ -76,7 +76,7 @@ CORE = [("FT 1X2", None), ("FT DC", None), ("FT OU 1.5", None), ("FT OU 2.5", No
 
 # From the 3,364-match backtest: markets the model badly overrates are blocked; the rest are shrunk to what really won.
 BLOCK = ("FT OU 2.5", "FT BTTS", "FT 1X2", "FT DC&T")
-CAL = {"FT AH": 1.0, "FT DC": 0.99, "FT OU 4.5": 1.0, "FT OU 1.5": 0.98, "FT OU 3.5": 0.92, "FT TT": 0.955, "1H": 0.94}
+CAL = {"FT AH": 1.0, "FT DC": 0.99, "FT OU 4.5": 0.98, "FT OU 1.5": 0.98, "FT OU 3.5": 0.92, "FT TT": 0.955, "1H": 0.94}
 def blocked(key): return any(key.startswith(b) for b in BLOCK)
 def cal(key):
     for k, f in CAL.items():
@@ -145,13 +145,15 @@ def window_end(d):
     wd = d.weekday()
     return d + datetime.timedelta(days=(5 - wd) if wd in (2, 3, 4, 5) else (1 - wd) % 7)
 
+MIN_LEG = 1.20   # legs priced below this need ~87%+ to break even, so a 2-3 point model error turns them into losers
+
 def build_slip(results, lo=1.90, hi=2.30, until=None, skip=()):
     c = []
     for e in results:
         if e.get("id") in skip: continue
         if until and e["kickoff"][:10] > until: continue
         for r in e.get("shortlist", []):
-            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and not LB.too_far(r["chance"], r["ref_odds"]):
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= MIN_LEG and not LB.too_far(r["chance"], r["ref_odds"]):
                 c.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                               outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
     best = None
