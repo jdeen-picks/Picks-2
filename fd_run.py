@@ -69,6 +69,18 @@ def h2h_stats(matches, home_id):
         n += 1; tot += hg + ag; w += hg > ag; l += hg < ag
     return dict(h2h_n=n, h2h_tot=(tot / n if n else None), h2h_w=w, h2h_l=l)
 
+def h2h_list(matches, home_id, hn, an):
+    """Past meetings for the Match details page, newest first, with scores shown as this game's home v away."""
+    out = []
+    for m in matches or []:
+        hg, ag = goals(m)
+        if hg is None or ag is None: continue
+        flip = m["homeTeam"]["id"] != home_id
+        out.append(dict(date=(m.get("utcDate") or "")[:10], home=an if flip else hn, away=hn if flip else an,
+                        hg=hg, ag=ag, hw=(ag > hg) if flip else (hg > ag), aw=(hg > ag) if flip else (ag > hg)))
+    out.sort(key=lambda r: r["date"], reverse=True)
+    return out
+
 CORE = [("FT 1X2", None), ("FT DC", None), ("FT OU 1.5", None), ("FT OU 2.5", None), ("FT OU 3.5", None), ("FT OU 4.5", None),
         ("FT BTTS", None), ("FT AH -0.5", None), ("FT AH 0.5", None), ("FT AH -1.5", None), ("FT AH 1.5", None),
         ("FT TTH 0.5", None), ("FT TTH 1.5", None), ("FT TTA 0.5", None), ("FT TTA 1.5", None),
@@ -267,7 +279,7 @@ def main():
         m.update(man.get("inj", {}))
         lam = M.lambdas(m, S)
         e = dict(id=f["id"], match=f"{h['name']} v {a['name']}", league=comp["name"], kickoff=f["utcDate"], form_games=[hn, an], form=dict(home=team_form(uniq, h["id"]), away=team_form(uniq, a["id"])),
-                 h2h_games=m["h2h_n"], injuries_entered=bool(man.get("inj")) or checked, data_ok=bool(lam),
+                 h2h_games=m["h2h_n"], h2h=h2h_list(hh.get("matches"), h["id"], h["name"], a["name"]), injuries_entered=bool(man.get("inj")) or checked, data_ok=bool(lam),
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
         if lam:
