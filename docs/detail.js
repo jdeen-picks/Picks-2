@@ -63,6 +63,21 @@ function init(out){
     });
   }
 
+  function h2hSection(m,pan,h,a2){
+    var L=m.h2h;if(!L||!L.length)return;
+    var hw=0,dr=0,aw=0;L.forEach(function(g){if(g.hw)hw++;else if(g.aw)aw++;else dr++;});
+    pan.appendChild(el('div','dh','Head to head'));
+    var bx=el('div','dbx'),x1=el('div'),x2=el('div'),x3=el('div');
+    x1.appendChild(el('b',null,String(hw)));x1.appendChild(el('small',null,h+' wins'));
+    x2.appendChild(el('b',null,String(dr)));x2.appendChild(el('small',null,'Draws'));
+    x3.appendChild(el('b',null,String(aw)));x3.appendChild(el('small',null,a2+' wins'));
+    bx.appendChild(x1);bx.appendChild(x2);bx.appendChild(x3);pan.appendChild(bx);
+    L.forEach(function(g){
+      var row=el('div','dli'),t=el('span',null,(g.date?g.date+' \u00b7 ':'')+g.home+' v '+g.away);
+      row.appendChild(t);row.appendChild(el('b',null,g.hg+'-'+g.ag));pan.appendChild(row);});
+    pan.appendChild(el('p','dsn','Last '+L.length+' meetings found. Older meetings and different venues can change the picture.'));
+  }
+
   function open(m){
     close();
     var ov=el('div','dov');ov.id='dov';
@@ -97,6 +112,7 @@ function init(out){
     }
 
     formSection(m,pan);
+    h2hSection(m,pan,h,a2);
 
     var fg=m.form_games||[0,0];
     pan.appendChild(el('p','dsn','Based on the last '+fg[0]+' / '+fg[1]+' games and '+(m.h2h_games||0)+' head-to-head games.'));
