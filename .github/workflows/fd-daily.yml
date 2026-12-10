@@ -1,7 +1,10 @@
 name: fd-daily-picks
 on:
   schedule:
-    - cron: "3 5 * * *"      # 05:03 UTC = 05:03 Ghana time, every day (off the busy :00 mark so GitHub is less likely to drop it)
+    - cron: "3 5 * * *"      # 05:03 UTC = 05:03 Ghana time: the main run (off the busy :00 mark)
+    - cron: "23 6 * * *"     # catch-up runs: they do nothing if today's picks are already built,
+    - cron: "47 7 * * *"     # so a late or dropped GitHub run still ends up with picks in the morning
+    - cron: "11 9 * * *"
   workflow_dispatch: {}
 concurrency:
   group: picks-data
@@ -19,18 +22,31 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: Skip if today's picks are already built
+        id: chk
+        if: github.event_name == 'schedule'
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          try: g = str(json.load(open("docs/data/fd_picks.json")).get("generated", ""))[:10]
+          except Exception: g = ""
+          print("skip=true" if g == datetime.datetime.now(datetime.timezone.utc).date().isoformat() else "skip=false")
+          PY
       - name: Build the shortlist
+        if: steps.chk.outputs.skip != 'true'
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python fd_run.py
       - name: Send Telegram message
+        if: steps.chk.outputs.skip != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python notify.py
       - name: Save the picks data to Supabase
+        if: steps.chk.outputs.skip != 'true'
         run: python sb_sync.py push
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
