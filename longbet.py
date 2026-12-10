@@ -96,6 +96,15 @@ def build_if_needed(d, today, now):
     skip |= {l.get("id") for x in hist if x is not cur for l in x.get("legs", []) if l.get("id")}
     until = (week_start(today) + datetime.timedelta(days=6)).isoformat()
     b = build_long(d.get("matches", []), skip, until, now.isoformat(timespec="seconds"))
+    if not b:
+        ms = d.get("matches", [])
+        left = [e for e in ms if e.get("id") not in skip and now.isoformat(timespec="seconds") < e["kickoff"] <= until + "T99"]
+        cand = candidates(ms, set(skip), until, now.isoformat(timespec="seconds"))
+        top = sorted({c["match"]: c["odds"] for c in sorted(cand, key=lambda x: x["odds"])}.values(), reverse=True)[:6]
+        mx = 1.0
+        for o in top: mx *= o
+        print(f"Why nothing: {len(ms)} games on the page, {len(left)} still to play this week and not used by your slips, "
+              f"{len(cand)} usable legs from {len({c['match'] for c in cand})} games; the best 6 prices multiply to {mx:.1f} (need 10+).")
     entry = dict(week=ws, date=today.isoformat(), skipped=False, odds=round(b[2], 2), chance=round(b[1], 4), legs=b[0]) if b else \
             dict(week=ws, date=today.isoformat(), skipped=True, legs=[])
     if cur: hist.remove(cur)
