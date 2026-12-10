@@ -42,7 +42,10 @@ def candidates(matches, skip, until, after):
             if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= MIN_LEG_LONG and not too_far(r["chance"], r["ref_odds"], GAP_LONG):
                 rows.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                                  outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
-        rows.sort(key=lambda x: -x["chance"]); c += rows[:3]       # at most 3 ideas per game, best chance first
+        rows.sort(key=lambda x: -x["chance"])
+        pick = rows[:2]                                              # the two safest ideas for this game ...
+        pick += [r for r in rows if r["odds"] >= 1.65 and r not in pick][:2]   # ... plus two with a bigger price, or 10+ odds is out of reach
+        c += pick
     return c
 
 def build_long(matches, skip=(), until=None, after="", lo=LO, hi=HI, maxlegs=MAXLEGS):
