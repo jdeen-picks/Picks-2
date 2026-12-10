@@ -1,7 +1,7 @@
 name: fd-daily-picks
 on:
   schedule:
-    - cron: "0 7 * * *"      # 07:00 UTC = 07:00 Ghana time, every day
+    - cron: "3 5 * * *"      # 05:03 UTC = 05:03 Ghana time, every day (off the busy :00 mark so GitHub is less likely to drop it)
   workflow_dispatch: {}
 concurrency:
   group: picks-data

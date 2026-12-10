@@ -1,7 +1,7 @@
 name: weekly-long-bet
 on:
   schedule:
-    - cron: "30 7 * * *"                 # builds the week's long bet after the 07:00 update
+    - cron: "40 5 * * *"                 # builds the week's long bet after the 05:03 update
     - cron: "40 1,15,17,19,21,23 * * *"  # settles finished legs and sends Telegram when decided
   workflow_dispatch: {}
 concurrency:
