@@ -157,7 +157,7 @@ def main():
         if not dry: send(t)
         return
     changed = False
-    if now.hour < 12: changed |= build_if_needed(d, today, now)       # only the morning run builds
+    changed |= build_if_needed(d, today, now)       # any run can build it (a late or manual run too); it only builds from a shortlist made today
     hist = d.get("long_history", [])
     def due(l):
         return l.get("res") is None and l.get("id") and now >= datetime.datetime.fromisoformat(l["kickoff"].replace("Z", "")) + datetime.timedelta(hours=2, minutes=30)
