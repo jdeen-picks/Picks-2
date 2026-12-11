@@ -13,7 +13,8 @@
     var x=el('div','r'),s=l.res===1?el('b','w','Won'):l.res===0?el('b','l','Lost'):el('b',null,'');x.appendChild(s);if(l.score)x.appendChild(el('small',null,'Score '+l.score));r.appendChild(a);r.appendChild(x);box.appendChild(r);}
   function weekBlock(box,x,full){
     var wk=el('div','wk'),h=el('div','wh');h.appendChild(el('span',null,weekLabel(x.week)));var s=state(x);h.appendChild(el('span','tag '+s,NAME[s]+(s==='skip'?'':' · @'+Number(x.odds).toFixed(2))));wk.appendChild(h);
-    if(s==='skip'){wk.appendChild(el('p','sm','No mix of 10 to 20 odds passed the rules this week.'));box.appendChild(wk);return;}
+    if(s==='skip'){wk.appendChild(el('p','sm','No mix of 10 to 20 odds, or about 5 odds, passed the rules this week.'));box.appendChild(wk);return;}
+    if(x.kind==='five')wk.appendChild(el('p','sm','Fallback slip of about 5 odds: no mix of 10 to 20 odds passed this week.'));
     if(full)wk.appendChild(el('p','sm',x.legs.length+' legs · model chance about '+Math.round(x.chance*100)+'%'));
     x.legs.forEach(function(l){legRow(wk,l);});box.appendChild(wk);}
   function render(d){
@@ -23,13 +24,14 @@
     if(!today&&!results)return;
     if(today){
       card.appendChild(el('h3',null,'Weekly long bet'));
-      card.appendChild(el('p','sm','Monday to Sunday · one slip of 10 to 20 odds · at most 6 legs · games kept apart from your 2.0 slips'));
+      card.appendChild(el('p','sm','Monday to Sunday · one slip of 10 to 20 odds (or about 5 odds if none passes) · games kept apart from your 2.0 slips'));
       var cur=H.filter(function(x){return x.week===monday();})[0];
-      if(!cur){card.appendChild(el('p','sm','No long bet for this week yet. It is built after the 07:00 update, on the first day a mix of 10 to 20 odds passes.'));}
-      else if(cur.skipped){card.appendChild(el('p','sm','Nothing has passed the rules so far this week. It will try again after each morning update.'));}
+      if(!cur){card.appendChild(el('p','sm','No long bet for this week yet. It is built after the morning update, on the first day a mix of 10 to 20 odds (or about 5 odds) passes.'));}
+      else if(cur.skipped){card.appendChild(el('p','sm','Nothing has passed the rules so far this week, not even the 5-odds fallback. It will try again after each update.'));}
       else{
         var w=el('div');card.appendChild(w);weekBlock(w,cur,true);
         var t=el('div','tt');t.appendChild(el('span',null,'Total odds · model chance about '+Math.round(cur.chance*100)+'%'));t.appendChild(el('b',null,Number(cur.odds).toFixed(2)));card.appendChild(t);
+        if(cur.kind==='five')card.appendChild(el('p','sm','No mix of 10 to 20 odds passed, so this is your weekly slip of about 5 odds. It is replaced by a 10 to 20 slip if one passes before its games start.'));
         card.appendChild(el('p','sm','A 5 cedi stake would return about '+(5*cur.odds).toFixed(0)+' cedis. Long bets lose most weeks, so keep the stake small. Prices are reference averages: confirm each one on your bookmaker.'));
       }
       var s=document.getElementById('slip');s.parentNode.insertBefore(card,s.nextSibling);
