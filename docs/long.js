@@ -31,7 +31,7 @@
       else{
         var w=el('div');card.appendChild(w);weekBlock(w,cur,true);
         var t=el('div','tt');t.appendChild(el('span',null,'Total odds · model chance about '+Math.round(cur.chance*100)+'%'));t.appendChild(el('b',null,Number(cur.odds).toFixed(2)));card.appendChild(t);
-        if(cur.kind==='five')card.appendChild(el('p','sm','No mix of 10 to 20 odds passed, so this is your weekly slip of about 5 odds. It is replaced by a 10 to 20 slip if one passes before its games start.'));
+        if(cur.kind==='five')card.appendChild(el('p','sm','No mix of 10 to 20 odds passed, so this is your weekly slip of about 5 odds. It is replaced by a 10 to 20 slip if one passes before its games start.'+(cur.gap&&cur.gap>0.16?' To find one, the rule on how far the model may sit above the bookmaker price was relaxed to '+Math.round(cur.gap*100)+' points, so treat it with extra care.':'')));
         card.appendChild(el('p','sm','A 5 cedi stake would return about '+(5*cur.odds).toFixed(0)+' cedis. Long bets lose most weeks, so keep the stake small. Prices are reference averages: confirm each one on your bookmaker.'));
       }
       var s=document.getElementById('slip');s.parentNode.insertBefore(card,s.nextSibling);
