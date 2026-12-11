@@ -10,7 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "docs", "data", "fd_picks.json")
 SITE = "https://jdeen-picks.github.io/Picks-2/"
 LO, HI, MAXLEGS = 10.0, 20.0, 6
-FIVE_LO, FIVE_HI, FIVE_LEGS, FIVE_MINLEG = 4.5, 6.0, 5, 1.25   # fallback: a weekly slip of about 5 odds when no 10-20 mix passes
+FIVE_LO, FIVE_HI, FIVE_LEGS, FIVE_MINLEG = 4.5, 6.0, 5, 1.25
+FIVE_GAPS = (0.16, 0.22, 0.28)   # fallback: a weekly slip of about 5 odds when no 10-20 mix passes
 
 GAP, GAP_LONG, MARGIN = 0.15, 0.16, 1.05
 MIN_LEG_LONG = 1.40   # a 10-20 odds slip of at most 6 legs needs mid-priced legs; very short prices only dilute it
@@ -33,7 +34,8 @@ def long_ids(out_dir):
     except Exception: return set()
     return {l.get("id") for x in d.get("long_history", []) for l in x.get("legs", []) if l.get("id")}
 
-def candidates(matches, skip, until, after, minleg=None):
+def candidates(matches, skip, until, after, minleg=None, gap=None):
+    gap = GAP_LONG if gap is None else gap
     minleg = MIN_LEG_LONG if minleg is None else minleg
     c = []
     for e in matches:
@@ -41,7 +43,7 @@ def candidates(matches, skip, until, after, minleg=None):
         if e["kickoff"][:10] > until or e["kickoff"] <= after: continue
         rows = []
         for r in e.get("shortlist", []):
-            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= minleg and not too_far(r["chance"], r["ref_odds"], GAP_LONG):
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= minleg and not too_far(r["chance"], r["ref_odds"], gap):
                 rows.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                                  outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
         rows.sort(key=lambda x: -x["chance"])
@@ -50,9 +52,9 @@ def candidates(matches, skip, until, after, minleg=None):
         c += pick
     return c
 
-def build_long(matches, skip=(), until=None, after="", lo=LO, hi=HI, maxlegs=MAXLEGS, minleg=None):
+def build_long(matches, skip=(), until=None, after="", lo=LO, hi=HI, maxlegs=MAXLEGS, minleg=None, gap=None):
     """Mix of up to `maxlegs` legs from different games, total odds between lo and hi, with the best model chance."""
-    c = sorted(candidates(matches, set(skip), until or "9999-12-31", after, minleg), key=lambda x: -x["odds"])
+    c = sorted(candidates(matches, set(skip), until or "9999-12-31", after, minleg, gap), key=lambda x: -x["odds"])
     n = len(c); best = [None]
     def go(i, legs, o, p, used):
         if lo <= o <= hi and legs:
@@ -100,11 +102,13 @@ def build_if_needed(d, today, now):
     until = (week_start(today) + datetime.timedelta(days=6)).isoformat()
     after = now.isoformat(timespec="seconds")
     b = build_long(d.get("matches", []), skip, until, after)
-    kind = "long"
+    kind = "long"; gap_used = GAP_LONG
     if not b:
         if cur and cur.get("kind") == "five": return False                 # keep the 5-odds slip already built
-        b = build_long(d.get("matches", []), skip, until, after, lo=FIVE_LO, hi=FIVE_HI, maxlegs=FIVE_LEGS, minleg=FIVE_MINLEG)
         kind = "five"
+        for g in FIVE_GAPS:                                                # loosen the model-vs-market gap step by step, only as far as needed
+            b = build_long(d.get("matches", []), skip, until, after, lo=FIVE_LO, hi=FIVE_HI, maxlegs=FIVE_LEGS, minleg=FIVE_MINLEG, gap=g)
+            if b: gap_used = g; break
     if not b:
         ms = d.get("matches", [])
         left = [e for e in ms if e.get("id") not in skip and after < e["kickoff"] <= until + "T99"]
@@ -114,7 +118,7 @@ def build_if_needed(d, today, now):
         for o in top: mx *= o
         print(f"Why nothing: {len(ms)} games on the page, {len(left)} still to play this week and not used by your slips, "
               f"{len(cand)} usable legs from {len({c['match'] for c in cand})} games; the best 6 prices multiply to {mx:.1f} (need 10+).")
-    entry = dict(week=ws, date=today.isoformat(), skipped=False, kind=kind, odds=round(b[2], 2), chance=round(b[1], 4), legs=b[0]) if b else \
+    entry = dict(week=ws, date=today.isoformat(), skipped=False, kind=kind, gap=gap_used, odds=round(b[2], 2), chance=round(b[1], 4), legs=b[0]) if b else \
             dict(week=ws, date=today.isoformat(), skipped=True, legs=[])
     if cur: hist.remove(cur)
     hist.append(entry); hist.sort(key=lambda x: x["week"]); del hist[:-10]
