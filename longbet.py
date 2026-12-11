@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "docs", "data", "fd_picks.json")
 SITE = "https://jdeen-picks.github.io/Picks-2/"
 LO, HI, MAXLEGS = 10.0, 20.0, 6
+FIVE_LO, FIVE_HI, FIVE_LEGS, FIVE_MINLEG = 4.5, 6.0, 5, 1.25   # fallback: a weekly slip of about 5 odds when no 10-20 mix passes
 
 GAP, GAP_LONG, MARGIN = 0.15, 0.16, 1.05
 MIN_LEG_LONG = 1.40   # a 10-20 odds slip of at most 6 legs needs mid-priced legs; very short prices only dilute it
@@ -32,14 +33,15 @@ def long_ids(out_dir):
     except Exception: return set()
     return {l.get("id") for x in d.get("long_history", []) for l in x.get("legs", []) if l.get("id")}
 
-def candidates(matches, skip, until, after):
+def candidates(matches, skip, until, after, minleg=None):
+    minleg = MIN_LEG_LONG if minleg is None else minleg
     c = []
     for e in matches:
         if e.get("id") in skip: continue
         if e["kickoff"][:10] > until or e["kickoff"] <= after: continue
         rows = []
         for r in e.get("shortlist", []):
-            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= MIN_LEG_LONG and not too_far(r["chance"], r["ref_odds"], GAP_LONG):
+            if r.get("ref_odds") and r["ref_odds"] >= r["min_odds"] and r["ref_odds"] >= minleg and not too_far(r["chance"], r["ref_odds"], GAP_LONG):
                 rows.append(dict(id=e.get("id"), match=e["match"], kickoff=e["kickoff"], name=r["name"], market=r["market"],
                                  outcome=r["outcome"], odds=r["ref_odds"], chance=r["chance"]))
         rows.sort(key=lambda x: -x["chance"])
@@ -48,9 +50,9 @@ def candidates(matches, skip, until, after):
         c += pick
     return c
 
-def build_long(matches, skip=(), until=None, after="", lo=LO, hi=HI, maxlegs=MAXLEGS):
+def build_long(matches, skip=(), until=None, after="", lo=LO, hi=HI, maxlegs=MAXLEGS, minleg=None):
     """Mix of up to `maxlegs` legs from different games, total odds between lo and hi, with the best model chance."""
-    c = sorted(candidates(matches, set(skip), until or "9999-12-31", after), key=lambda x: -x["odds"])
+    c = sorted(candidates(matches, set(skip), until or "9999-12-31", after, minleg), key=lambda x: -x["odds"])
     n = len(c); best = [None]
     def go(i, legs, o, p, used):
         if lo <= o <= hi and legs:
@@ -90,26 +92,33 @@ def build_if_needed(d, today, now):
     hist = d.setdefault("long_history", [])
     ws = week_start(today).isoformat()
     cur = next((x for x in hist if x.get("week") == ws), None)
-    if cur and not cur.get("skipped"): return False                      # this week already has its slip
+    if cur and not cur.get("skipped") and cur.get("kind") != "five": return False      # this week already has its 10-20 slip
+    if cur and cur.get("kind") == "five" and any(l.get("res") is not None for l in cur.get("legs", [])): return False  # the 5-odds slip has started, keep it
     if str(d.get("generated", ""))[:10] != today.isoformat(): print("Shortlist is not from today, not building."); return False
     skip = {l.get("id") for x in d.get("slip_history", []) for l in x.get("legs", []) if l.get("id")}
     skip |= {l.get("id") for x in hist if x is not cur for l in x.get("legs", []) if l.get("id")}
     until = (week_start(today) + datetime.timedelta(days=6)).isoformat()
-    b = build_long(d.get("matches", []), skip, until, now.isoformat(timespec="seconds"))
+    after = now.isoformat(timespec="seconds")
+    b = build_long(d.get("matches", []), skip, until, after)
+    kind = "long"
+    if not b:
+        if cur and cur.get("kind") == "five": return False                 # keep the 5-odds slip already built
+        b = build_long(d.get("matches", []), skip, until, after, lo=FIVE_LO, hi=FIVE_HI, maxlegs=FIVE_LEGS, minleg=FIVE_MINLEG)
+        kind = "five"
     if not b:
         ms = d.get("matches", [])
-        left = [e for e in ms if e.get("id") not in skip and now.isoformat(timespec="seconds") < e["kickoff"] <= until + "T99"]
-        cand = candidates(ms, set(skip), until, now.isoformat(timespec="seconds"))
+        left = [e for e in ms if e.get("id") not in skip and after < e["kickoff"] <= until + "T99"]
+        cand = candidates(ms, set(skip), until, after)
         top = sorted({c["match"]: c["odds"] for c in sorted(cand, key=lambda x: x["odds"])}.values(), reverse=True)[:6]
         mx = 1.0
         for o in top: mx *= o
         print(f"Why nothing: {len(ms)} games on the page, {len(left)} still to play this week and not used by your slips, "
               f"{len(cand)} usable legs from {len({c['match'] for c in cand})} games; the best 6 prices multiply to {mx:.1f} (need 10+).")
-    entry = dict(week=ws, date=today.isoformat(), skipped=False, odds=round(b[2], 2), chance=round(b[1], 4), legs=b[0]) if b else \
+    entry = dict(week=ws, date=today.isoformat(), skipped=False, kind=kind, odds=round(b[2], 2), chance=round(b[1], 4), legs=b[0]) if b else \
             dict(week=ws, date=today.isoformat(), skipped=True, legs=[])
     if cur: hist.remove(cur)
     hist.append(entry); hist.sort(key=lambda x: x["week"]); del hist[:-10]
-    print("Built long bet:", f"{entry['odds']} at {entry['chance']:.1%}, {len(entry['legs'])} legs" if b else "nothing passed this week so far")
+    print("Built weekly slip:", f"{entry['odds']} at {entry['chance']:.1%}, {len(entry['legs'])} legs ({'about 5 odds fallback' if kind == 'five' else 'long bet'})" if b else "nothing passed this week so far")
     return True
 
 def settle_legs(d, now, api):
@@ -130,8 +139,9 @@ def settle_legs(d, now, api):
 
 def text(x, state):
     n = len(x["legs"]); won = sum(1 for l in x["legs"] if l.get("res") == 1)
-    head = f"Your weekly long bet ({x['week']}) WON at {x['odds']:.2f}. 5 cedis would return about {5 * x['odds']:.0f}." if state == "won" else \
-           f"Your weekly long bet ({x['week']}) lost: a leg did not come in ({won} of {n} legs won so far)."
+    nm = "weekly 5-odds slip" if x.get("kind") == "five" else "weekly long bet"
+    head = f"Your {nm} ({x['week']}) WON at {x['odds']:.2f}. 5 cedis would return about {5 * x['odds']:.0f}." if state == "won" else \
+           f"Your {nm} ({x['week']}) lost: a leg did not come in ({won} of {n} legs won so far)."
     L = [head]
     for g in x["legs"]:
         r = {1: "won", 0: "LOST", None: "still to play"}[g.get("res")]
