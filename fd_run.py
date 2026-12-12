@@ -88,19 +88,22 @@ CORE = [("FT 1X2", None), ("FT DC", None), ("FT OU 1.5", None), ("FT OU 2.5", No
 
 # From the 3,364-match backtest: markets the model badly overrates are blocked; the rest are shrunk to what really won.
 BLOCK = ("FT OU 2.5", "FT BTTS", "FT 1X2", "FT DC&T")
-CAL = {"FT AH": 1.0, "FT DC": 0.99, "FT OU 4.5": 0.98, "FT OU 1.5": 0.98, "FT OU 3.5": 0.92, "FT TT": 0.955, "1H": 0.94}
+CAL = {"FT AH": 1.0, "FT DC": 0.99, "FT OU 4.5": 1.0, "FT OU 1.5": 0.98, "FT OU 3.5": 0.92, "FT TT": 0.955, "1H": 0.94}
 def blocked(key): return any(key.startswith(b) for b in BLOCK)
 def cal(key):
     for k, f in CAL.items():
         if key.startswith(k): return f
     return 0.93
 
-def adj(key, w):
-    """Calibrated chance. On top of the market factor, handicaps (AH) get a flat haircut, bigger when the model is very sure:
-    the fair test (learn on last season, test this season) showed AH said 85-90% but won 3.5 points less, and 90%+ won 4.4 less."""
+def adj(key, w, league=None):
+    """Calibrated chance. Market factor first, then two small data-backed corrections (backtest of 8,400 matches):
+    - handicaps rated 85%+ by the model won 2 to 3 points less in the latest season, so they lose 2 (85-90%) or 3 (90%+) points;
+    - in Serie A the goals markets (overs, team goals, both teams to score) said 76% but won 72%, so they are cut by 5%."""
     w = w * cal(key)
-    if key.startswith("FT AH"):
-        w -= 0.044 if w >= 0.90 else 0.035 if w >= 0.85 else 0.02
+    if key.startswith("FT AH") and w >= 0.85:
+        w -= 0.03 if w >= 0.90 else 0.02
+    if league == "Italy" and key.startswith(("FT OU", "FT TT", "FT BTTS", "1H")):
+        w *= 0.95
     return w
 
 def label(key, o):
@@ -117,14 +120,14 @@ def label(key, o):
     if t.startswith("DC&T"): return f"Double chance {o.split('&')[0]} & {'Over' if o.endswith('O') else 'Under'} {t[4:]}"
     return f"{key} {o}"
 
-def shortlist(lam, S, min_chance):
+def shortlist(lam, S, min_chance, league=None):
     """No prices needed: markets the model rates >= min_chance, with the minimum Sportybet odds that would make each worth taking."""
     P = X.price_book(lam[0], lam[1], deep=False); out = []
     for key, _ in CORE:
         if blocked(key): continue
         for o, (w, p, l) in P.get(key, {}).items():
             if p > 1e-9: continue
-            w = adj(key, w)
+            w = adj(key, w, league)
             if w >= min_chance:
                 out.append(dict(name=label(key, o), market=key, outcome=o, chance=round(w, 3), fair_odds=round(1 / w, 2),
                                 min_odds=round(max(S["minO"], (1 + S["minE"]) / w), 2)))
@@ -283,7 +286,7 @@ def main():
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
         if lam:
-            e["shortlist"] = shortlist(lam, S, cfg["list_min_chance"])
+            e["shortlist"] = shortlist(lam, S, cfg["list_min_chance"], key)
             ev = O.find_event(oevents.get(code), h["name"], a["name"]); obook = O.event_book(ev) if ev else {}
             e["odds_checked"] = bool(obook)
             for r in e["shortlist"]:
@@ -294,7 +297,7 @@ def main():
             if book:
                 try: r = X.scan(lam[0], lam[1], book, S["minP"], S["minE"], S["minO"], S["gap"])
                 except Exception as ex: print("scan skipped:", ex); r = []
-                e["picks"] = [dict({k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()}, name=label(x["market"], x["outcome"])) for x in r if x["status"] == "PICK" and not blocked(x["market"]) and adj(x["market"], x["blended"]) * x["odds"] - 1 >= S["minE"] and adj(x["market"], x["blended"]) >= S["minP"]][:8]
+                e["picks"] = [dict({k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()}, name=label(x["market"], x["outcome"])) for x in r if x["status"] == "PICK" and not blocked(x["market"]) and adj(x["market"], x["blended"], key) * x["odds"] - 1 >= S["minE"] and adj(x["market"], x["blended"], key) >= S["minP"]][:8]
         results.append(e)
     os.makedirs(OUT, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
