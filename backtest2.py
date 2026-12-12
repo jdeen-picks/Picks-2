@@ -36,6 +36,21 @@ def slips_line(rows):
     p = sum(r[0] for r in rows) / len(rows); a = sum(r[1] for r in rows) / len(rows)
     return f"Two-leg slip of such rows: model says {100*p*p:.0f}% to win, would really win about {100*a*a:.0f}%."
 
+def by_league(rows, cfg):
+    """Model says vs actually won, per league, split into result markets (double chance, handicap, 1X2) and goals markets."""
+    res = ("FT DC", "FT AH", "FT 1X2")
+    L = ["chance 65%+ rows after the live rules. 'Result' = double chance, handicap, 1X2. 'Goals' = overs/unders, team goals, BTTS, 1st half.",
+         "league               result rows  says   won    | goals rows  says   won"]
+    g = collections.defaultdict(list)
+    for r in rows:
+        if len(r) > 7: g[r[7]].append(r)
+    for code, b in sorted(g.items(), key=lambda kv: -len(kv[1])):
+        rr = [r for r in b if r[2].startswith(res) and "&" not in r[2]]; gg = [r for r in b if r not in rr]
+        f = lambda l: (f"{len(l):6d}  {100*sum(r[0] for r in l)/len(l):5.1f}% {100*sum(r[1] for r in l)/len(l):5.1f}%" if len(l) >= 30 else "   too few            ")
+        name = cfg["competitions"].get(code, {}).get("name", code)
+        L.append(f"{name[:20].ljust(20)} {f(rr)}  | {f(gg)}")
+    return "\n".join(L)
+
 def main():
     mock = "--mock" in sys.argv
     cfg = json.load(open(os.path.join(HERE, "fd_config.json"))); S = dict(M.DEFAULTS)
@@ -60,6 +75,7 @@ def main():
     txt = "=== 1. BEFORE any correction (raw model) ===\n" + report(rows, total)
     txt += "\n\n=== 2. AFTER the live rules (weak markets blocked, chances shrunk) ===\n" + report(corrected(rows), total)
     txt += "\n" + slips_line(corrected(rows))
+    txt += "\n\n=== BY LEAGUE (after the live rules) ===\n" + by_league(corrected(rows), cfg)
     if len(seasons) == 2 and seasons[0] in by and seasons[1] in by:
         fac = fit(by[seasons[1]])
         txt += "\n\n=== 3. FAIR TEST: factors learned on last season only, applied to this season ===\n"

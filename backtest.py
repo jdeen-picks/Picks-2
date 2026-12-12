@@ -51,7 +51,7 @@ def run_season(matches, cfg, S, n=8, min_games=5):
             if lam:
                 for r in shortlist(lam, S, cfg["list_min_chance"]):
                     w = settle(r["market"], r["outcome"], hg, ag, h1, a1)
-                    if w is not None: rows.append((r["chance"], w, r["market"], r["name"], m["utcDate"][:10], mm["home"] + " v " + mm["away"], r["min_odds"]))
+                    if w is not None: rows.append((r["chance"], w, r["market"], r["name"], m["utcDate"][:10], mm["home"] + " v " + mm["away"], r["min_odds"], code))
         hist[hid].append((hg, ag)); hist[aid].append((ag, hg))
     return rows
 
