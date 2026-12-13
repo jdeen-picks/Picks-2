@@ -1,8 +1,8 @@
 name: final-scores
 on:
   schedule:
-    - cron: "50 13,15,17,19,21,23 * * *"
-    - cron: "50 1 * * *"
+    - cron: "7,27,47 11-23 * * *"      # every 20 minutes while games are being played
+    - cron: "7,27,47 0-1 * * *"
   workflow_dispatch: {}
 concurrency:
   group: picks-data
