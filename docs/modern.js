@@ -92,7 +92,7 @@ function init(out){
       if(fs){s.className='st ft';s.textContent='FT '+fs;}
       else if(now<t){s.className='st';s.textContent='KO '+hhmm(t);}
       else if(now<t+105*6e4){s.className='st live';s.textContent='Live';}
-      else{s.className='st ft';s.textContent='Full time';}
+      else{s.className='st ft';s.textContent='FT · score soon';}
     });
   }
   function hhmm(ms){try{return new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'});}catch(e){return '';}}
@@ -107,6 +107,12 @@ function init(out){
   fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
     (d.matches||[]).forEach(function(m){byName[m.match]=m;var t=Date.parse(m.kickoff);if(t)kicks.push({t:t,m:m.match||''});});
     tickNext();paint();setInterval(function(){tickNext();paint();},30000);
+    setInterval(function(){          // every 5 minutes pick up new final scores without a page refresh
+      fetch('data/fd_picks.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d2){
+        (d2.matches||[]).forEach(function(x){if(x.match&&byName[x.match]&&x.final)byName[x.match].final=x.final;});
+        paint();
+      }).catch(function(){});
+    },300000);
   }).catch(function(){});
 
   function count(node,to){
