@@ -16,7 +16,7 @@ def main():
     for m in d.get("matches", []):
         if m.get("final") or not m.get("id"): continue
         ko = datetime.datetime.fromisoformat(m["kickoff"].replace("Z", ""))
-        if now >= ko + datetime.timedelta(hours=2, minutes=30): todo.append(m)
+        if now >= ko + datetime.timedelta(hours=1, minutes=55): todo.append(m)      # a game cannot finish sooner than this
     todo = todo[:MAX_PER_RUN]
     if not todo: print("Nothing to check."); return
     import fd_run as F
