@@ -15,9 +15,10 @@
           }).then(res).catch(function(){res(null);});
           return;
         }
-        if(++n<80)setTimeout(w,100);else res(null);
+        if(++n<250)setTimeout(w,100);else res(null);
       })();
     });
+    cache.then(function(d){if(!d)cache=null;});          /* a failed load is not remembered: the next request tries again */
     return cache;
   }
   window.fetch=function(u){

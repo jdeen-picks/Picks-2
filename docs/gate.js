@@ -1,5 +1,5 @@
 (function(){
-  var tries=0,WAIT=(window.JP_GATE_WAIT||10000)/100;
+  var tries=0,WAIT=(window.JP_GATE_WAIT||25000)/100;
   function boot(){
     var o=document.getElementById('out'),w=document.querySelector('.wrap');
     if(w&&((o&&document.getElementById('slip'))||(document.getElementById('g')&&document.getElementById('forms')))){init(w);return;}   /* Today, or Team News */
