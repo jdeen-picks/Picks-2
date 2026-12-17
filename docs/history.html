@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--gold:#f2c57c;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font-size:14px;color:#ffe3ec;margin:0 0 14px;max-width:26ch}
+.sub{color:#ffd3df;font-size:12px;margin:0}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.note{font-size:12.5px;color:var(--mute);margin:10px 0 10px 6px}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.sum b{display:block;font:800 26px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.sum span{font-size:12px;color:var(--mute)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dh h3{margin:0;font:600 20px 'Playfair Display',Georgia,serif}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.won{background:#dff5e6;color:#14663a}.pill.lost{background:var(--bad-bg);color:var(--bad)}.pill.pend{background:var(--accent-bg);color:var(--accent)}.pill.skip{background:var(--line);color:var(--mute)}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.rl small{display:block;color:var(--mute);font-size:12.5px}
+.rl .r{text-align:right;white-space:nowrap}
+.mk{font-weight:700}.mk.w{color:#14663a}.mk.l{color:var(--bad)}.mk.p{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pill.won{background:#12301d;color:#7be3a2}.mk.w{color:#7be3a2}}
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:2px 0 6px}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Outfit,system-ui,sans-serif;padding:8px 12px;border-radius:14px;cursor:pointer;text-align:center;min-width:64px}
+.day small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.day.on{background:var(--accent);color:#fff;border-color:var(--accent)}.day.on small{color:#ffe3ec}
+.flt{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.flt button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12px Outfit,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.flt button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.sc{font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent);white-space:nowrap}
+.lg{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.pk.w{background:#dff5e6;color:#14663a;border-color:#bfe8cd}.pk.l{background:var(--bad-bg);color:var(--bad);border-color:#f2c9c4}.pk.n{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pk.w{background:#12301d;color:#7be3a2;border-color:#1f5a35}.pk.l{border-color:#5a2a26}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav" id="nav" data-on="history"></div><script src="nav.js"></script>
+    <div class="copy">
+      <h1>Game <em>History</em></h1>
+      <p class="tag serif">Every game from the past 7 days: the model's picks and what really happened.</p>
+      <p class="sub" id="sub">Loading...</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="days" id="days"></div>
+  <div class="flt" id="flt">Show picks rated at least:</div>
+  <div id="out"></div>
+  <p class="foot">Each game lists every pick the model rated 65% or more, ticked when it came in. Games are saved here after they finish, so this fills up from the first update onward. Past results do not predict future ones. For 18+ only. Never stake money you cannot afford to lose.</p>
+</div>
+<script>
+(function(){
+  var out=document.getElementById('out'),sub=document.getElementById('sub'),sum=document.getElementById('sum'),daysEl=document.getElementById('days'),flt=document.getElementById('flt');
+  var G=[],sel=null,minc=0.65;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function dn(d,o){try{return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',o);}catch(e){return d;}}
+  function stat(v,t){var d=el('div');d.appendChild(el('b',null,v));d.appendChild(el('span',null,t));sum.appendChild(d);}
+  function rowsOf(g){return (g.rows||[]).filter(function(r){return r.chance>=minc&&(r.res===0||r.res===1);});}
+  function pct(a,b){return b?Math.round(100*a/b)+'%':'-';}
+  function draw(){
+    sum.textContent='';out.textContent='';
+    var all=G.filter(function(g){return g.kickoff.slice(0,10)>=cut;}),w=0,n=0;
+    all.forEach(function(g){rowsOf(g).forEach(function(r){n++;if(r.res===1)w++;});});
+    stat(all.length,'games');stat(w+' / '+n,'picks hit');stat(pct(w,n),'hit rate');
+    Array.prototype.forEach.call(daysEl.children,function(b){b.className='day'+(b.dataset.d===sel?' on':'');});
+    var list=G.filter(function(g){return g.kickoff.slice(0,10)===sel;});
+    if(!list.length){out.appendChild(el('div','card','No finished games saved for this day.'));return;}
+    list.sort(function(a,b){return a.kickoff<b.kickoff?-1:1;});
+    list.forEach(function(g){
+      var rows=rowsOf(g),h=0;rows.forEach(function(r){if(r.res===1)h++;});
+      var c=el('div','card'),top=el('div','dh'),l=el('div');
+      l.appendChild(el('h3',null,g.match));
+      l.appendChild(el('div','lg',(g.league||'')+' · '+new Date(g.kickoff).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})));
+      top.appendChild(l);top.appendChild(el('div','sc',g.home+' - '+g.away));c.appendChild(top);
+      c.appendChild(el('div','lg',rows.length?(h+' of '+rows.length+' picks came in'):'No picks at this level'));
+      var ch=el('div','chips');
+      rows.forEach(function(r){var p=el('span','pk '+(r.res===1?'w':'l'),(r.res===1?'\u2713 ':'\u2717 ')+r.name+' '+Math.round(r.chance*100)+'%');ch.appendChild(p);});
+      c.appendChild(ch);out.appendChild(c);
+    });
+  }
+  var cut=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+  [['65%+',0.65],['75%+',0.75],['80%+',0.80],['85%+',0.85]].forEach(function(o){var b=el('button',o[1]===minc?'on':'',o[0]);b.onclick=function(){minc=o[1];Array.prototype.forEach.call(flt.querySelectorAll('button'),function(x){x.className=x===b?'on':'';});draw();};flt.appendChild(b);});
+  function render(d){
+    G=d.game_history||[];
+    sub.textContent='Last 7 days \u00b7 updated '+new Date(d.generated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+' (Ghana time)';
+    var t=new Date(),ds=[];
+    for(var i=0;i<7;i++){var x=new Date(t.getTime()-i*864e5).toISOString().slice(0,10);ds.push(x);}
+    ds.forEach(function(x){var b=el('button','day',dn(x,{weekday:'short'}));b.dataset.d=x;b.appendChild(el('small',null,dn(x,{day:'numeric',month:'short'})));b.onclick=function(){sel=x;draw();};daysEl.appendChild(b);});
+    sel=(ds.filter(function(x){return G.some(function(g){return g.kickoff.slice(0,10)===x;});})[0])||ds[0];
+    draw();
+  }
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
+    .catch(function(e){sub.textContent='';out.appendChild(el('div','card','Could not load history ('+e.message+'). Try again in a minute.'));});
+})();
+</script>
+</body>
+</html>
