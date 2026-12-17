@@ -18,8 +18,11 @@ def main():
         ko = datetime.datetime.fromisoformat(m["kickoff"].replace("Z", ""))
         if now >= ko + datetime.timedelta(hours=1, minutes=55): todo.append(m)      # a game cannot finish sooner than this
     todo = todo[:MAX_PER_RUN]
-    if not todo: print("Nothing to check."); return
     import fd_run as F
+    if not todo:
+        before = len(d.get("game_history") or []); d["game_history"] = F.archive_games(d)
+        if len(d["game_history"]) != before and not dry: json.dump(d, open(PATH, "w"), indent=1)
+        print("Nothing to check."); return
     cfg = json.load(open(os.path.join(HERE, "fd_config.json")))
     if mock:
         from selftest.mock_fd import mock_get
@@ -45,7 +48,8 @@ def main():
         m["final"] = dict(status="FINISHED", home=ft["home"], away=ft["away"], rows=rows); changed += 1
         print(m["match"], f"{ft['home']}-{ft['away']}", f"{sum(1 for x in rows if x['res'] == 1)}/{len(rows)} ideas hit")
     print(f"Updated {changed} of {len(todo)} games checked.")
-    if changed and not dry: json.dump(d, open(PATH, "w"), indent=1)
+    d["game_history"] = F.archive_games(d)
+    if not dry: json.dump(d, open(PATH, "w"), indent=1)
 
 if __name__ == "__main__":
     main()

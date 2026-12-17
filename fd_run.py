@@ -209,6 +209,19 @@ def update_history(prev, results, api, today, now):
             if r is not None: l["res"] = r; l["score"] = f"{ft['home']}-{ft['away']}"
     return sorted(hist, key=lambda d: d["date"])
 
+def archive_games(d, keep_days=30):
+    """Moves every finished game on the page into d["game_history"] (once per game) so the History page can show past days."""
+    gh = {g["id"]: g for g in (d.get("game_history") or []) if g.get("id")}
+    for m in d.get("matches") or []:
+        f = m.get("final") or {}
+        if f.get("status") != "FINISHED" or not m.get("id") or m["id"] in gh: continue
+        rows = []
+        for s, r in zip(m.get("shortlist") or [], f.get("rows") or []):
+            rows.append(dict(name=s["name"], chance=s["chance"], res=r.get("res"), odds=s.get("ref_odds")))
+        gh[m["id"]] = dict(id=m["id"], match=m["match"], league=m.get("league"), kickoff=m["kickoff"], home=f.get("home"), away=f.get("away"), rows=rows)
+    cut = (datetime.date.today() - datetime.timedelta(days=keep_days)).isoformat()
+    return sorted([g for g in gh.values() if g["kickoff"][:10] >= cut], key=lambda g: g["kickoff"], reverse=True)
+
 def load_manual():
     p = os.path.join(HERE, "data", "manual.json")
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -301,14 +314,18 @@ def main():
         results.append(e)
     os.makedirs(OUT, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-    try: prev = json.load(open(os.path.join(OUT, "fd_picks.json"))).get("slip_history", [])
-    except Exception: prev = []
+    try: prev_d = json.load(open(os.path.join(OUT, "fd_picks.json")))
+    except Exception: prev_d = {}
+    prev = prev_d.get("slip_history", [])
+    try: games = archive_games(prev_d)          # finished games from the old page go into the history before the page is replaced
+    except Exception as ex: print("game history skipped:", ex); games = prev_d.get("game_history", [])
     try: hist = update_history(prev, [r for r in results if r["id"] not in LB.long_ids(OUT)], api, today, now)
     except Exception as ex: print("history skipped:", ex); hist = prev
     out = dict(slip_history=hist, generated=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
                source="football-data.org (free tier)", api_calls=api.calls, matches=results,
                note="Injuries and Sportybet prices are not on the free tier: add them in data/manual.json. 'min_odds' is the lowest price at which a shortlisted market is worth taking.")
     out["long_history"] = LB.load_long(OUT)
+    out["game_history"] = games
     json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
     print(f"{today}: {len(fixtures)} fixtures, {sum(1 for r in results if r['data_ok'])} priced, calls={api.calls}")
     for r in results:
