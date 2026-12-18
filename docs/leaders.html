@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top of table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--gold:#f2c57c;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font-size:14px;color:#ffe3ec;margin:0 0 14px;max-width:26ch}
+.sub{color:#ffd3df;font-size:12px;margin:0}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.note{font-size:12.5px;color:var(--mute);margin:10px 0 10px 6px}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.sum b{display:block;font:800 26px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.sum span{font-size:12px;color:var(--mute)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dh h3{margin:0;font:600 20px 'Playfair Display',Georgia,serif}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.won{background:#dff5e6;color:#14663a}.pill.lost{background:var(--bad-bg);color:var(--bad)}.pill.pend{background:var(--accent-bg);color:var(--accent)}.pill.skip{background:var(--line);color:var(--mute)}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.rl small{display:block;color:var(--mute);font-size:12.5px}
+.rl .r{text-align:right;white-space:nowrap}
+.mk{font-weight:700}.mk.w{color:#14663a}.mk.l{color:var(--bad)}.mk.p{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pill.won{background:#12301d;color:#7be3a2}.mk.w{color:#7be3a2}}
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:2px 0 6px}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Outfit,system-ui,sans-serif;padding:8px 12px;border-radius:14px;cursor:pointer;text-align:center;min-width:64px}
+.day small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.day.on{background:var(--accent);color:#fff;border-color:var(--accent)}.day.on small{color:#ffe3ec}
+.flt{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.flt button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12px Outfit,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.flt button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.sc{font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent);white-space:nowrap}
+.lg{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.pk.w{background:#dff5e6;color:#14663a;border-color:#bfe8cd}.pk.l{background:var(--bad-bg);color:var(--bad);border-color:#f2c9c4}.pk.n{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pk.w{background:#12301d;color:#7be3a2;border-color:#1f5a35}.pk.l{border-color:#5a2a26}}
+.bar{height:10px;border-radius:6px;overflow:hidden;display:flex;margin:10px 0 6px;background:var(--line)}
+.bar i{display:block;height:100%}.b1{background:#14a05a}.b2{background:#c9a24a}.b3{background:#d0455f}
+.vd{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.vd.g{background:#dff5e6;color:#14663a}.vd.m{background:var(--accent-bg);color:var(--accent)}.vd.r{background:var(--bad-bg);color:var(--bad)}.vd.n{background:var(--line);color:var(--mute)}
+@media (prefers-color-scheme:dark){.vd.g{background:#12301d;color:#7be3a2}}
+.pc{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}.pc b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav" id="nav" data-on="leaders"></div><script src="nav.js"></script>
+    <div class="copy">
+      <h1>Top of the <em>table</em></h1>
+      <p class="tag serif">The leader of each league and the model's chance that it wins its next game.</p>
+      <p class="sub" id="sub">Loading...</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div id="out"></div>
+  <p class="foot">Chances come from the same model as the Today page (recent form, home advantage, goals scored and conceded). A leader is not always the favourite: away games and weak recent form lower it. Past results do not predict future ones. For 18+ only. Never stake money you cannot afford to lose.</p>
+</div>
+<script>
+(function(){
+  var out=document.getElementById('out'),sub=document.getElementById('sub');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function P(v){return Math.round(v*100)+'%';}
+  function verdict(w){return w>=0.6?['g','Likely win']:(w>=0.45?['m','Slight favourite']:['r','Risky']);}
+  function render(d){
+    var L=d.leaders||[];
+    sub.textContent='Updated '+new Date(d.generated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+' (Ghana time)';
+    if(!L.length){out.appendChild(el('div','card','No league tables yet. They are added at the next morning update.'));return;}
+    L.sort(function(a,b){return ((b.game&&b.game.win)||-1)-((a.game&&a.game.win)||-1);});
+    L.forEach(function(x){
+      var c=el('div','card'),h=el('div','dh'),l=el('div');
+      l.appendChild(el('h3',null,x.team));
+      l.appendChild(el('div','lg',x.league+' \u00b7 1st \u00b7 '+x.points+' pts from '+x.played+' games'+(x.lead!=null?' \u00b7 '+x.lead+' ahead of '+x.second:'')));
+      h.appendChild(l);
+      var g=x.game;
+      if(g){var v=verdict(g.win);h.appendChild(el('span','vd '+v[0],v[1]+' \u00b7 '+P(g.win)));}
+      else h.appendChild(el('span','vd n','No game soon'));
+      c.appendChild(h);
+      if(g){
+        c.appendChild(el('div','lg',(g.home?'Home':'Away')+' v '+g.opponent+' \u00b7 '+new Date(g.kickoff).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})));
+        var b=el('div','bar');[['b1',g.win],['b2',g.draw],['b3',g.lose]].forEach(function(s){var i=el('i',s[0]);i.style.width=(s[1]*100)+'%';b.appendChild(i);});c.appendChild(b);
+        var p=el('div','pc');p.innerHTML='<span>Win <b>'+P(g.win)+'</b></span><span>Draw <b>'+P(g.draw)+'</b></span><span>Lose <b>'+P(g.lose)+'</b></span><span>Not lose <b>'+P(g.safe)+'</b></span>';c.appendChild(p);
+      }else c.appendChild(el('div','lg','No game in the next 7 days on the page.'));
+      if(x.form){var f=el('div','lg','Last 5: '+x.form.split(',').join(' '));f.style.marginTop='6px';c.appendChild(f);}
+      out.appendChild(c);
+    });
+  }
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
+    .catch(function(e){sub.textContent='';out.appendChild(el('div','card','Could not load ('+e.message+'). Try again in a minute.'));});
+})();
+</script>
+</body>
+</html>

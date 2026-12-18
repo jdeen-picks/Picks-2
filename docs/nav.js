@@ -39,7 +39,7 @@
   var ic=document.createElement('link');ic.rel='icon';ic.type='image/svg+xml';ic.href='data:image/svg+xml,'+encodeURIComponent(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));document.head.appendChild(ic);
   var b=document.createElement('a');b.className='brand';b.href='./#today';b.innerHTML=LOGO+'<span>Jdeen <i>Picks</i></span>';
   host.parentNode.insertBefore(b,host);
-  var items=[['today','Today','./#today'],['short','Shortlist','./#short'],['value','Value check','./#value'],['results','Results','results.html'],['history','History','history.html'],['mybets','My bets','mybets.html'],['news','Team news','news.html'],['score','Scorecard','scorecard.html']];
+  var items=[['today','Today','./#today'],['short','Shortlist','./#short'],['value','Value check','./#value'],['results','Results','results.html'],['history','History','history.html'],['leaders','Top of table','leaders.html'],['mybets','My bets','mybets.html'],['news','Team news','news.html'],['score','Scorecard','scorecard.html']];
   var on=host.getAttribute('data-on')||'';
   host.textContent='';
   items.forEach(function(it){
