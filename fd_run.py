@@ -222,6 +222,33 @@ def archive_games(d, keep_days=30):
     cut = (datetime.date.today() - datetime.timedelta(days=keep_days)).isoformat()
     return sorted([g for g in gh.values() if g["kickoff"][:10] >= cut], key=lambda g: g["kickoff"], reverse=True)
 
+def leaders_list(cfg, api, fixtures, results):
+    """The team top of each domestic league table, its next game inside the window, and the model's chance that it wins that game."""
+    byid = {r["id"]: r for r in results}; out = []
+    for code, comp in cfg["competitions"].items():
+        if comp.get("european"): continue
+        d = api.get(f"/competitions/{code}/standings") or {}
+        tab = next((s.get("table") for s in d.get("standings", []) if s.get("type") == "TOTAL"), None) or []
+        if not tab: continue
+        top = tab[0]; second = tab[1] if len(tab) > 1 else None; t = top["team"]
+        row = dict(league=comp["name"], team=t["name"], points=top.get("points"), played=top.get("playedGames"),
+                   gd=top.get("goalDifference"), form=top.get("form"), lead=(top["points"] - second["points"]) if second else None,
+                   second=second["team"]["name"] if second else None, game=None)
+        nxt = next((f for f in fixtures if f["competition"]["code"] == code and t["id"] in (f["homeTeam"]["id"], f["awayTeam"]["id"])), None)
+        e = byid.get(nxt["id"]) if nxt else None
+        if nxt and e and e.get("xg"):
+            home = nxt["homeTeam"]["id"] == t["id"]
+            P = X.price_book(e["xg"][0], e["xg"][1], deep=False).get("FT 1X2", {})
+            pr = {o: adj("FT 1X2", P[o][0], comp["key"]) for o in ("H", "D", "A") if o in P}
+            if len(pr) == 3:
+                tot = sum(pr.values()); pr = {o: v / tot for o, v in pr.items()}      # the three outcomes add up to 100%
+                win = pr["H"] if home else pr["A"]; lose = pr["A"] if home else pr["H"]
+                row["game"] = dict(id=nxt["id"], match=e["match"], kickoff=e["kickoff"], home=home,
+                                   opponent=(nxt["awayTeam"] if home else nxt["homeTeam"])["name"],
+                                   win=round(win, 3), draw=round(pr["D"], 3), lose=round(lose, 3), safe=round(1 - lose, 3))
+        out.append(row)
+    return out
+
 def load_manual():
     p = os.path.join(HERE, "data", "manual.json")
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -325,6 +352,8 @@ def main():
                source="football-data.org (free tier)", api_calls=api.calls, matches=results,
                note="Injuries and Sportybet prices are not on the free tier: add them in data/manual.json. 'min_odds' is the lowest price at which a shortlisted market is worth taking.")
     out["long_history"] = LB.load_long(OUT)
+    try: out["leaders"] = leaders_list(cfg, api, fixtures, results)
+    except Exception as ex: print("leaders skipped:", ex); out["leaders"] = prev_d.get("leaders", [])
     out["game_history"] = games
     json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
     print(f"{today}: {len(fixtures)} fixtures, {sum(1 for r in results if r['data_ok'])} priced, calls={api.calls}")
