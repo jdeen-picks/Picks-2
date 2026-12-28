@@ -65,6 +65,8 @@ h1 em{font-weight:600;color:var(--gold)}
 .min{color:var(--mute)}
 .rk{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px;white-space:nowrap}
 .rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}
+.o15{border-left:4px solid #c9a24a}.o15 h2{margin-top:0}.o15 .big{font:800 30px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.o15 .sm{font-size:13px;color:var(--mute);margin:4px 0}.o15 .alt{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
 .rkwhy{font-size:12px;color:var(--mute);margin:2px 0 4px}
 @media (prefers-color-scheme:dark){.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}}
 input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
@@ -110,6 +112,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
   </div>
 </header>
 <div class="wrap">
+  <div id="o15"></div>
   <div id="slip"></div>
   <div id="out"></div>
   <div id="shortV" class="card" style="display:none"></div>
@@ -258,8 +261,35 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     ['All'].concat(lg).forEach(function(n){var b=el('button','chip',n==='All'?'All games ('+ms.length+')':n+' ('+ms.filter(function(m){return m.league===n;}).length+')');b.setAttribute('data-l',n);b.addEventListener('click',function(){cur=n;apply();});bar.appendChild(b);});
     out.parentNode.insertBefore(bar,out);apply();
   }
+  function o15Build(d){
+    var box=document.getElementById('o15');if(!box)return;box.textContent='';
+    var now=new Date(),today=now.toISOString().slice(0,10),tom=new Date(now.getTime()+864e5).toISOString().slice(0,10);
+    function cands(day){var c=[];(d.matches||[]).forEach(function(m){
+      if(!m.kickoff||m.kickoff.slice(0,10)!==day||new Date(m.kickoff)<=now)return;
+      (m.shortlist||[]).forEach(function(s){if(s.market==='FT OU 1.5'&&s.outcome==='O')c.push({m:m,s:s,k:s.chance+Math.min.apply(null,(m.form_games||[0]))/1e4});});});
+      return c.sort(function(a,b){return b.k-a.k;});}
+    var day=today,list=cands(today),label='today';
+    if(!list.length){day=tom;list=cands(tom);label='tomorrow';}
+    var ids={};(d.game_history||[]).forEach(function(g){ids[g.id]=g;});
+    var w=0,n=0;(d.o15_daily||[]).forEach(function(x){var g=ids[x.id];if(!g)return;var r=(g.rows||[]).filter(function(z){return z.name==='Over 1.5';})[0];if(r&&(r.res===0||r.res===1)){n++;if(r.res===1)w++;}});
+    if(!list.length&&!n)return;
+    var c=el('div','card o15');c.appendChild(el('h2',null,'Best Over 1.5 '+(list.length?label:'(record)')));
+    if(list.length){var b=list[0],s=b.s;
+      var t=el('div');t.appendChild(el('div','big',pct(s.chance)));c.appendChild(t);
+      var nm=el('div','match',b.m.match);if(s.risk){var rk=el('span','rk rk-'+String(s.risk).toLowerCase(),s.risk+' risk');rk.title=(s.risk_why||[]).join('; ');nm.appendChild(rk);}c.appendChild(nm);
+      c.appendChild(el('div','sm',b.m.league+' \u00b7 kick-off '+fmt(b.m.kickoff)));
+      var pr=s.ref_odds>0?('Reference price about '+Number(s.ref_odds).toFixed(2)+(s.ref_odds>=s.min_odds?'. Worth it at that price.':'. Too low to be worth it (needs at least '+Number(s.min_odds).toFixed(2)+').')):('Take only if the odds are at least '+Number(s.min_odds).toFixed(2)+'.');
+      c.appendChild(el('div','sm',pr+' Confirm the price on your bookmaker.'));
+      if(s.risk_why&&s.risk_why.length)c.appendChild(el('div','rkwhy','Why not lowest risk: '+s.risk_why.join('; ')+'.'));
+      list.slice(1,3).forEach(function(a){var r=el('div','alt');r.appendChild(el('span',null,a.m.match));r.appendChild(el('b',null,pct(a.s.chance)));c.appendChild(r);});
+    }
+    if(n)c.appendChild(el('div','sm','Record of past best picks: '+w+' won out of '+n+'.'));
+    c.appendChild(el('div','sm','A high chance still loses about 1 time in 5. Odds this short pay little, so stake small.'));
+    box.appendChild(c);
+  }
   function render(d){
     sub.textContent='Updated '+fmt(d.generated)+' (Ghana time)';
+    try{o15Build(d);}catch(e){}
     var ms=d.matches||[];
     if(!ms.length){var em=el('div','card empty');em.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>';em.appendChild(el('div',null,'No upcoming games to price right now. The next update runs at 07:00 Ghana time.'));out.appendChild(em);slipBuild();return;}
     ms.forEach(function(m){
