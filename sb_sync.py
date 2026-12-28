@@ -43,7 +43,9 @@ def public_copy(d):
     slips = [x for x in (d.get("slip_history") or []) if x.get("skipped") or settled(x)]
     ll = d.get("long_history")
     longs = [x for x in ll if x.get("skipped") or settled(x)] if isinstance(ll, list) else []
-    return {"generated": d.get("generated"), "matches": [], "slip_history": slips, "long_history": longs, "game_history": d.get("game_history") or [], "league_stats": d.get("league_stats") or []}
+    done = {g.get("id") for g in (d.get("game_history") or [])}
+    o15 = [x for x in (d.get("o15_daily") or []) if x.get("id") in done]      # only picks whose game has finished
+    return {"generated": d.get("generated"), "o15_daily": o15, "matches": [], "slip_history": slips, "long_history": longs, "game_history": d.get("game_history") or [], "league_stats": d.get("league_stats") or []}
 
 
 def pull():

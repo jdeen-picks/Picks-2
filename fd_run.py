@@ -284,6 +284,23 @@ def league_stats(by_code, cfg, today):
         if s: out.append(dict(code=code, league=comp["name"], season=s, recent=agg([m for m in ms if m["utcDate"][:10] >= cut])))
     return out
 
+def o15_daily(prev, results, today):
+    """Remembers the model's best Over 1.5 game of each day (chosen once, on the day's first run) so its record can be shown."""
+    cut = (today - datetime.timedelta(days=30)).isoformat(); day = today.isoformat()
+    hist = [x for x in (prev or []) if x.get("date", "") >= cut]
+    if not any(x["date"] == day for x in hist):
+        best = None
+        for e in results:
+            if e["kickoff"][:10] != day: continue
+            for r in e.get("shortlist") or []:
+                if r["market"] == "FT OU 1.5" and r["outcome"] == "O":
+                    k = (r["chance"], min(e.get("form_games") or [0]))
+                    if best is None or k > best[0]: best = (k, e, r)
+        if best:
+            _, e, r = best
+            hist.append(dict(date=day, id=e["id"], match=e["match"], league=e["league"], chance=r["chance"], odds=r.get("ref_odds"), risk=r.get("risk")))
+    return sorted(hist, key=lambda x: x["date"])
+
 def load_manual():
     p = os.path.join(HERE, "data", "manual.json")
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -398,6 +415,8 @@ def main():
     try: out["leaders"] = leaders_list(cfg, api, fixtures, results)
     except Exception as ex: print("leaders skipped:", ex); out["leaders"] = prev_d.get("leaders", [])
     out["game_history"] = games
+    try: out["o15_daily"] = o15_daily(prev_d.get("o15_daily", []), results, today)
+    except Exception as ex: print("over 1.5 record skipped:", ex); out["o15_daily"] = prev_d.get("o15_daily", [])
     try: out["league_stats"] = league_stats(by_code, cfg, today) or prev_d.get("league_stats", [])
     except Exception as ex: print("league stats skipped:", ex); out["league_stats"] = prev_d.get("league_stats", [])
     json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
