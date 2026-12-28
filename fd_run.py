@@ -249,6 +249,41 @@ def leaders_list(cfg, api, fixtures, results):
         out.append(row)
     return out
 
+def risk_of(r, form_games, key):
+    """A plain Low / Medium / High label for one shortlist pick, with the reasons."""
+    pts, why = 0, []
+    c = r["chance"]
+    if c < 0.75: pts += 2; why.append("model chance is under 75%")
+    elif c < 0.85: pts += 1; why.append("model chance is 75-85%")
+    fewest = min(form_games or [0])
+    if fewest < 3: pts += 2; why.append("very few recent games for one team")
+    elif fewest < 6: pts += 1; why.append("little recent form data for one team")
+    ro = r.get("ref_odds")
+    if ro and c - 1 / ro / 1.05 > 0.10: pts += 1; why.append("model is well above the bookmaker price")
+    if r["market"].startswith("FT AH"): pts += 1; why.append("handicap lines lose to a draw or a one-goal margin")
+    return ("Low" if pts == 0 else "Medium" if pts <= 2 else "High"), why
+
+def league_stats(by_code, cfg, today):
+    """Season and last-30-days numbers for every league from its finished games."""
+    cut = (today - datetime.timedelta(days=30)).isoformat()
+    def agg(ms):
+        rows = []
+        for m in ms:
+            hg, ag = goals(m)
+            if hg is not None and ag is not None: rows.append((hg, ag))
+        n = len(rows)
+        if not n: return None
+        p = lambda k: round(sum(1 for x in rows if k(x)) / n, 3)
+        return dict(n=n, goals=round(sum(h + a for h, a in rows) / n, 2), home=p(lambda x: x[0] > x[1]), draw=p(lambda x: x[0] == x[1]),
+                    away=p(lambda x: x[0] < x[1]), o15=p(lambda x: sum(x) >= 2), o25=p(lambda x: sum(x) >= 3), o35=p(lambda x: sum(x) >= 4),
+                    btts=p(lambda x: x[0] > 0 and x[1] > 0))
+    out = []
+    for code, comp in cfg["competitions"].items():
+        ms = list((by_code.get(code) or {}).values())
+        s = agg(ms)
+        if s: out.append(dict(code=code, league=comp["name"], season=s, recent=agg([m for m in ms if m["utcDate"][:10] >= cut])))
+    return out
+
 def load_manual():
     p = os.path.join(HERE, "data", "manual.json")
     return json.load(open(p)) if os.path.exists(p) else {}
@@ -281,6 +316,13 @@ def main():
     for c in need:                                   # one call per competition: season results
         d = api.get(f"/competitions/{c}/matches", status="FINISHED") or {}
         finished += d.get("matches", [])
+    by_code = {}
+    for m in finished: by_code.setdefault(m["competition"]["code"], {})[m["id"]] = m
+    for c in cfg["competitions"]:                    # leagues with no game coming up still get season numbers
+        if c in need: continue
+        try:
+            for m in (api.get(f"/competitions/{c}/matches", status="FINISHED") or {}).get("matches", []): by_code.setdefault(c, {})[m["id"]] = m
+        except Exception as ex: print("league stats skipped for", c, ex)
     seen = set(); uniq = []
     for m in sorted(finished, key=lambda m: m["utcDate"], reverse=True):
         if m["id"] not in seen: seen.add(m["id"]); uniq.append(m)
@@ -332,6 +374,7 @@ def main():
             for r in e["shortlist"]:
                 v = obook.get(r["market"], {}).get(r["outcome"])
                 if v: r["ref_odds"], r["ref_books"] = v
+            for r in e["shortlist"]: r["risk"], r["risk_why"] = risk_of(r, e["form_games"], key)
             book = man.get("book") or (O.plain(obook) if obook else None)
             e["odds_source"] = "entered by hand" if man.get("book") else ("reference: median of European bookmakers" if obook else None)
             if book:
@@ -355,6 +398,8 @@ def main():
     try: out["leaders"] = leaders_list(cfg, api, fixtures, results)
     except Exception as ex: print("leaders skipped:", ex); out["leaders"] = prev_d.get("leaders", [])
     out["game_history"] = games
+    try: out["league_stats"] = league_stats(by_code, cfg, today) or prev_d.get("league_stats", [])
+    except Exception as ex: print("league stats skipped:", ex); out["league_stats"] = prev_d.get("league_stats", [])
     json.dump(out, open(os.path.join(OUT, "fd_picks.json"), "w"), indent=1)
     print(f"{today}: {len(fixtures)} fixtures, {sum(1 for r in results if r['data_ok'])} priced, calls={api.calls}")
     for r in results:
