@@ -21,6 +21,7 @@ function init(out){
   +'.dhd h3{font:800 21px/1.2 "Playfair Display",Georgia,serif;margin:0}'
   +'.dx{border:0;background:var(--accent-bg);color:var(--accent);width:34px;height:34px;border-radius:50%;font:700 18px Outfit,sans-serif;cursor:pointer;flex:none}'
   +'.dsub{color:var(--mute);font-size:13px;margin:4px 0 12px}'
+  +'.rk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:7px;white-space:nowrap}.rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}'
   +'.dh{font:italic 600 16px "Playfair Display",serif;color:var(--accent);margin:16px 0 6px}'
   +'.dbx{display:flex;justify-content:space-between;gap:10px;background:var(--accent-bg);border-radius:14px;padding:10px 14px}'
   +'.dbx div{text-align:center;flex:1}.dbx b{display:block;font:800 22px "Playfair Display",serif;color:var(--accent)}.dbx small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}'
@@ -121,6 +122,7 @@ function init(out){
       pan.appendChild(el('div','dh','Shortlist ideas for this game'));
       m.shortlist.slice(0,10).forEach(function(s){
         var row=el('div','dli'),t=el('span',null,s.name||s.market);
+        if(s.risk){var rk=el('span','rk rk-'+String(s.risk).toLowerCase(),s.risk+' risk');rk.title=(s.risk_why||[]).join('; ');t.appendChild(rk);}
         var rt=el('b',null,pct(s.chance)+' \u00b7 min '+Number(s.min_odds).toFixed(2));
         row.appendChild(t);row.appendChild(rt);pan.appendChild(row);});
     }else if(m.data_ok){

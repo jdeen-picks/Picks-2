@@ -63,6 +63,10 @@ h1 em{font-weight:600;color:var(--gold)}
 @keyframes grow{from{width:0!important}}
 .line2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
 .min{color:var(--mute)}
+.rk{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px;white-space:nowrap}
+.rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}
+.rkwhy{font-size:12px;color:var(--mute);margin:2px 0 4px}
+@media (prefers-color-scheme:dark){.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}}
 input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
 input:focus{outline:2px solid var(--accent);border-color:transparent}
 .v{font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
@@ -211,6 +215,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     function shortRow(s,mname,ko){
     var r=el('div','row'), l1=el('div','line1');
     l1.appendChild(el('span','name',s.name||s.market)); l1.appendChild(el('span','pct',pct(s.chance)));
+    if(s.risk){var rk=el('span','rk rk-'+String(s.risk).toLowerCase(),s.risk+' risk');rk.title=(s.risk_why||[]).join('; ');l1.appendChild(rk);}
     var bar=el('div','bar'), i=el('i'); i.style.width=Math.min(100,Math.round(s.chance*100))+'%'; bar.appendChild(i);
     var l2=el('div','line2'); l2.appendChild(el('span','min','Take only if odds are at least '+Number(s.min_odds).toFixed(2)));
     var inp=el('input'); inp.type='number'; inp.step='0.01'; inp.min='1'; inp.inputMode='decimal'; inp.placeholder='Your odds';
@@ -228,7 +233,9 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       if(s.ref_odds>=s.min_odds){v.className='v ok';v.textContent='Worth it';}else{v.className='v no';v.textContent='Skip: too low';}
       tag=el('span','min','reference price, confirm on Sportybet');}
     l2.appendChild(inp); l2.appendChild(v); if(tag)l2.appendChild(tag);
-    r.appendChild(l1); r.appendChild(bar); r.appendChild(l2); return r;
+    r.appendChild(l1); r.appendChild(bar); r.appendChild(l2);
+    if(s.risk_why&&s.risk_why.length)r.appendChild(el('div','rkwhy','Why '+String(s.risk).toLowerCase()+' risk is not the lowest: '+s.risk_why.join('; ')+'.'));
+    return r;
   }
    function formBlock(m){
     var w=document.createElement('div');if(!m.form)return w;var pr=(m.match||'').split(' v '),sides=[['home',pr[0]],['away',pr[1]]];
@@ -277,7 +284,9 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     buildShort();slipBuild();
   }
   fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
-    .catch(function(e){sub.textContent='';slipBuild();out.appendChild(el('div','card err','Could not load today\'s data ('+e.message+'). Try again in a minute.'));});
+    .catch(function(e){sub.textContent='';slipBuild();out.appendChild(el('div','card err','Could not load today\'s data ('+e.message+'). Trying again automatically...'));
+      try{var rn=+(sessionStorage.getItem('jpr')||0);if(rn<3){sessionStorage.setItem('jpr',String(rn+1));setTimeout(function(){location.reload();},15000);}}catch(x){}});
+  try{setTimeout(function(){sessionStorage.removeItem('jpr');},60000);}catch(x){}
 })();
 </script>
 </body>
