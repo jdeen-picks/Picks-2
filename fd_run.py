@@ -295,6 +295,32 @@ def form_check(r, form):
     v = "thin" if min(len(hg), len(ag)) < 5 else ("backs" if rate >= c - 0.05 else ("mixed" if rate >= c - 0.20 else "against"))
     return dict(h=a, hn=len(hg), a=b, an=len(ag), v=v)
 
+def game_story(hn, an, xg, form):
+    """One or two plain sentences about the game, built only from the numbers on the page."""
+    if not xg or not form: return None
+    lh, la = xg; tot = lh + la
+    hg, ag = _games(form.get("home")), _games(form.get("away"))
+    if len(hg) < 5 or len(ag) < 5: return None
+    if lh - la >= 0.7: s1 = f"{hn} are clear favourites at home"
+    elif la - lh >= 0.5: s1 = f"{an} are favourites even away from home"
+    elif abs(lh - la) < 0.25: s1 = "A very even game"
+    elif lh > la: s1 = f"{hn} are slight favourites"
+    else: s1 = f"{an} are slight favourites"
+    if tot >= 3.0: s1 += ", and goals look likely."
+    elif tot <= 2.2: s1 += ", in what should be a tight, low-scoring game."
+    else: s1 += ", with an average amount of goals expected."
+    facts = []                                  # (how notable, sentence)
+    for name, g in ((hn, hg), (an, ag)):
+        last = g[-5:]; w = sum(1 for gf, ga in last if gf > ga); l = sum(1 for gf, ga in last if gf < ga)
+        if w >= 4: facts.append((w, f"{name} have won {w} of their last 5."))
+        elif l >= 4: facts.append((l, f"{name} have lost {l} of their last 5."))
+        conc = sum(ga for gf, ga in g) / len(g); cs = sum(1 for gf, ga in g if ga == 0); sc = sum(1 for gf, ga in g if gf == 0)
+        if conc >= 1.8: facts.append((conc + 1, f"{name} let in {conc:.1f} goals a game."))
+        elif cs >= 5: facts.append((cs - 1, f"{name} kept a clean sheet in {cs} of their last {len(g)}."))
+        if sc >= 4: facts.append((sc, f"{name} failed to score in {sc} of their last {len(g)}."))
+    if facts: s1 += " " + max(facts, key=lambda f: f[0])[1]
+    return s1
+
 def risk_of(r, form_games, key):
     """A plain Low / Medium / High label for one shortlist pick, with the reasons."""
     pts, why = 0, []
@@ -433,6 +459,7 @@ def main():
                  news=dict(checked=checked, source=src if checked else None, home=N.summary(hl_), away=N.summary(al_)) if (checked or man.get("inj")) else dict(checked=False),
                  xg=[round(x, 2) for x in lam] if lam else None, shortlist=[], picks=[])
         if lam:
+            e["story"] = game_story(h["name"], a["name"], e["xg"], e["form"])
             e["shortlist"] = shortlist(lam, S, cfg["list_min_chance"], key)
             ev = O.find_event(oevents.get(code), h["name"], a["name"]); obook = O.event_book(ev) if ev else {}
             e["odds_checked"] = bool(obook)
