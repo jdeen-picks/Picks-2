@@ -110,13 +110,15 @@ h1 em{font-weight:600;color:var(--gold)}
 <script>
 (function(){
   var out=document.getElementById('out'),sub=document.getElementById('sub'),fl=document.getElementById('fl'),cnt=document.getElementById('cnt');
-  var ALL=[],F={form:'all',day:'all',min:0.65,risk:'all',market:'all',league:'all',sort:'chance',priced:false,started:false};
+  var ALL=[],F={mode:'up',form:'all',day:'all',min:0.65,risk:'all',market:'all',league:'all',sort:'chance',priced:false,started:false};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function P(v){return Math.round(v*100)+'%';}
   function fmt(iso){try{return new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'});}catch(e){return iso||'';}}
   try{var sv=JSON.parse(localStorage.getItem('jp_finder')||'null');if(sv)for(var k in sv)if(k in F)F[k]=sv[k];}catch(e){}
   function save(){try{localStorage.setItem('jp_finder',JSON.stringify(F));}catch(e){}}
-  function uniq(f){var o={};ALL.forEach(function(r){o[f(r)]=1;});return Object.keys(o).sort();}
+  var DONE=[];
+  function pool(){return F.mode==='done'?DONE:ALL;}
+  function uniq(f){var o={};pool().forEach(function(r){o[f(r)]=1;});return Object.keys(o).sort();}
   function chips(label,key,opts){
     var row=el('div','row');row.appendChild(el('b',null,label));
     opts.forEach(function(o){var b=el('button',F[key]===o[0]?'on':'',o[1]);b.onclick=function(){F[key]=o[0];save();build();};row.appendChild(b);});
@@ -130,7 +132,9 @@ h1 em{font-weight:600;color:var(--gold)}
   function build(){
     fl.textContent='';
     var now=new Date(),t=now.toISOString().slice(0,10),tm=new Date(now.getTime()+864e5).toISOString().slice(0,10);
-    chips('Day','day',[['all','All'],['today','Today'],['tomorrow','Tomorrow']]);
+    var mr=el('div','row');mr.appendChild(el('b',null,'Games'));[['up','Upcoming'],['done','Finished']].forEach(function(o){var b=el('button',F.mode===o[0]?'on':'',o[1]);b.onclick=function(){F.mode=o[0];F.day='all';F.market='all';F.league='all';save();build();};mr.appendChild(b);});fl.appendChild(mr);
+    if(F.mode==='done')chips('Day','day',[['all','Last 30 days'],['today','Today'],['yest','Yesterday']]);
+    else chips('Day','day',[['all','All'],['today','Today'],['tomorrow','Tomorrow']]);
     chips('Chance','min',[[0.65,'65%+'],[0.75,'75%+'],[0.8,'80%+'],[0.85,'85%+']]);
     chips('Risk','risk',[['all','Any'],['Low','Low only'],['LowMed','Low + Medium']]);
     sel('Market','market',uniq(function(r){return r.name;}),'All markets');
@@ -146,10 +150,12 @@ h1 em{font-weight:600;color:var(--gold)}
   function draw(){
     out.textContent='';
     var now=new Date(),t=now.toISOString().slice(0,10),tm=new Date(now.getTime()+864e5).toISOString().slice(0,10);
-    var L=ALL.filter(function(r){
-      if(!F.started&&new Date(r.kick)<=now)return false;
+    var ys=new Date(now.getTime()-864e5).toISOString().slice(0,10),done=F.mode==='done';
+    var L=pool().filter(function(r){
+      if(!done&&!F.started&&new Date(r.kick)<=now)return false;
       if(F.day==='today'&&r.kick.slice(0,10)!==t)return false;
-      if(F.day==='tomorrow'&&r.kick.slice(0,10)!==tm)return false;
+      if(F.day==='tomorrow'&&!done&&r.kick.slice(0,10)!==tm)return false;
+      if(F.day==='yest'&&r.kick.slice(0,10)!==ys)return false;
       if(r.chance<F.min)return false;
       if(F.risk==='Low'&&r.risk!=='Low')return false;
       if(F.risk==='LowMed'&&r.risk==='High')return false;
@@ -160,6 +166,7 @@ h1 em{font-weight:600;color:var(--gold)}
       return true;});
     L.sort(function(a,b){return F.sort==='kick'?(a.kick<b.kick?-1:1):(F.sort==='odds'?((b.odds||0)-(a.odds||0)):(b.chance-a.chance));});
     cnt.textContent=L.length+' pick'+(L.length===1?'':'s')+' match your filters'+(L.length>60?' (showing the first 60)':'');
+    if(done&&L.length){var w=L.filter(function(r){return r.res===1;}).length;cnt.textContent+=' \u00b7 '+w+' landed, '+(L.length-w)+' missed ('+Math.round(100*w/L.length)+'% landed)';}
     if(!L.length){out.appendChild(el('div','card','Nothing matches. Try a lower chance or a wider day.'));return;}
     L.slice(0,60).forEach(function(r){
       var c=el('div','card'),g=el('div','pk2');
@@ -167,11 +174,13 @@ h1 em{font-weight:600;color:var(--gold)}
       if(r.risk){var rk=el('span','rk rk-'+r.risk.toLowerCase(),r.risk+' risk');rk.title=(r.why||[]).join('; ');nm.appendChild(rk);}
       l.appendChild(nm);l.appendChild(el('div','sm',r.match));l.appendChild(el('div','sm',r.league+' \u00b7 '+fmt(r.kick)));
       var pr=el('div','sm');
-      if(r.odds>0){pr.appendChild(document.createTextNode('Reference price '+Number(r.odds).toFixed(2)+' \u00b7 '));pr.appendChild(el('span',r.odds>=r.min?'ok':'no',r.odds>=r.min?'worth it':'too low'));}
+      if(done){pr.appendChild(document.createTextNode((r.odds>0?'Reference price was about '+Number(r.odds).toFixed(2):'No price recorded')+(r.fc?' \u00b7 ':'')));if(r.fc){var dv={backs:['Form backed it','fcb'],mixed:['Form was mixed','fcm'],against:['Form did not back it','fca'],thin:['Few recent games','fcm']}[r.fc.v];if(dv)pr.appendChild(el('b',dv[1],dv[0]));}}
+      else if(r.odds>0){pr.appendChild(document.createTextNode('Reference price '+Number(r.odds).toFixed(2)+' \u00b7 '));pr.appendChild(el('span',r.odds>=r.min?'ok':'no',r.odds>=r.min?'worth it':'too low'));}
       else pr.appendChild(document.createTextNode('No price yet. Take only if odds are at least '+Number(r.min).toFixed(2)));
       l.appendChild(pr);
-      if(r.fc){var pp=r.match.split(' v '),fc=r.fc,tt={backs:['Form backs it','fcb'],mixed:['Form is mixed','fcm'],against:['Form does not back it','fca'],thin:['Too few recent games','fcm']}[fc.v]||['','fcm'];
+      if(r.fc&&!done){var pp=r.match.split(' v '),fc=r.fc,tt={backs:['Form backs it','fcb'],mixed:['Form is mixed','fcm'],against:['Form does not back it','fca'],thin:['Too few recent games','fcm']}[fc.v]||['','fcm'];
         var fl=el('div','fcl','Recent games it would have landed: '+pp[0]+' '+fc.h+'/'+fc.hn+', '+(pp[1]||'')+' '+fc.a+'/'+fc.an+' \u00b7 ');fl.appendChild(el('b',tt[1],tt[0]));l.appendChild(fl);}
+      if(done){var rc0=el('div');rc0.style.textAlign='right';rc0.appendChild(el('div','pc2',P(r.chance)));rc0.appendChild(el('div',r.res===1?'ok':'no',r.res===1?'\u2713 Landed':'\u2717 Missed'));l.appendChild(el('div','sm','Final score: '+r.score));g.appendChild(l);g.appendChild(rc0);c.appendChild(g);out.appendChild(c);return;}
       var rc=el('div');rc.style.textAlign='right';rc.appendChild(el('div','pc2',P(r.chance)));var ab=el('button','addb'+(has(r.key)?' on':''),has(r.key)?'Added \u2713':'Add to slip');ab.onclick=function(){toggle(r.key);};rc.appendChild(ab);g.appendChild(l);g.appendChild(rc);c.appendChild(g);out.appendChild(c);
     });
   }
@@ -265,7 +274,8 @@ h1 em{font-weight:600;color:var(--gold)}
     sub.textContent='Updated '+new Date(d.generated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+' (Ghana time)';
     (d.matches||[]).forEach(function(m){(m.shortlist||[]).forEach(function(s){
       ALL.push({match:m.match,league:m.league,kick:m.kickoff,name:s.name||s.market,chance:s.chance,min:s.min_odds,odds:s.ref_odds||0,risk:s.risk||null,why:s.risk_why||[],fc:s.form_check||null,key:m.match+'|'+(s.name||s.market)});});});
-    if(!ALL.length){out.appendChild(el('div','card','No picks yet. They appear after the morning update.'));return;}
+    (d.game_history||[]).forEach(function(g){(g.rows||[]).forEach(function(r){if(r.res===0||r.res===1)DONE.push({match:g.match,league:g.league,kick:g.kickoff,name:r.name,chance:r.chance,min:0,odds:r.odds||0,risk:r.risk||null,why:[],fc:r.fc?{v:r.fc}:null,res:r.res,score:(g.home!=null?g.home+'-'+g.away:'?')});});});
+    if(!ALL.length&&!DONE.length){out.appendChild(el('div','card','No picks yet. They appear after the morning update.'));return;}
     build();refresh();
   }
   fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)

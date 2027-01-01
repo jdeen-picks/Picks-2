@@ -69,6 +69,7 @@ h1 em{font-weight:600;color:var(--gold)}
 .o15 .sm{font-size:13px;color:var(--mute);margin:4px 0}.o15 .alt{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
 .fcl{font-size:12.5px;color:var(--mute);margin:4px 0}.fcb{color:#14804a}.fcm{color:#8a6a14}.fca{color:#b3261e}
 .story{font-weight:600;font-size:14.5px;line-height:1.4;margin:8px 0;padding:8px 12px;border-left:3px solid #c9a24a;background:rgba(201,162,74,.10);border-radius:0 10px 10px 0}
+.hcl{font-size:14px;margin:6px 0}
 .rkwhy{font-size:12px;color:var(--mute);margin:2px 0 4px}
 @media (prefers-color-scheme:dark){.fcb{color:#7be3a2}.fcm{color:#e6c46a}.fca{color:#ff8a9a}.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}}
 input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
@@ -115,6 +116,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
 </header>
 <div class="wrap">
   <div id="o15"></div>
+  <div id="hc"></div>
   <div id="slip"></div>
   <div id="out"></div>
   <div id="shortV" class="card" style="display:none"></div>
@@ -291,9 +293,21 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     c.appendChild(el('div','sm','A high chance still loses about 1 time in 5. Odds this short pay little, so stake small.'));
     box.appendChild(c);
   }
+  function hcBuild(d){
+    var box=document.getElementById('hc');if(!box)return;box.textContent='';
+    var M=[['o15','Over 1.5'],['o25','Over 2.5'],['o35','Over 3.5'],['btts','Both teams to score']],a=[];
+    (d.league_stats||[]).forEach(function(x){if(!x.recent||x.recent.n<10)return;M.forEach(function(m){var s=x.season[m[0]],r=x.recent[m[0]],df=Math.round((r-s)*100);if(Math.abs(df)>=5)a.push({l:x.league,m:m[1],s:s,r:r,df:df,n:x.recent.n});});});
+    var hot=a.filter(function(z){return z.df>0;}).sort(function(p,q){return q.df-p.df;}).slice(0,2),cold=a.filter(function(z){return z.df<0;}).sort(function(p,q){return p.df-q.df;}).slice(0,2);
+    if(!hot.length&&!cold.length)return;
+    var c=el('div','card');c.appendChild(el('h2',null,'Hot and cold markets (last 30 days)'));
+    function ln(z,h){var p=el('p','hcl');p.appendChild(el('b',h?'fcb':'fca',(h?'Hot: ':'Cold: ')));p.appendChild(document.createTextNode(z.m+' in the '+z.l+' is hitting '+pct(z.r)+' this month (season '+pct(z.s)+', '+z.n+' games).'));c.appendChild(p);}
+    hot.forEach(function(z){ln(z,true);});cold.forEach(function(z){ln(z,false);});
+    c.appendChild(el('p','note','A month is a short time, so these swing a lot. Use it as a hint, not a rule.'));box.appendChild(c);
+  }
   function render(d){
     sub.textContent='Updated '+fmt(d.generated)+' (Ghana time)';
     try{o15Build(d);}catch(e){}
+    try{hcBuild(d);}catch(e){}
     var ms=d.matches||[];
     if(!ms.length){var em=el('div','card empty');em.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>';em.appendChild(el('div',null,'No upcoming games to price right now. The next update runs at 07:00 Ghana time.'));out.appendChild(em);slipBuild();return;}
     ms.forEach(function(m){
