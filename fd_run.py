@@ -217,7 +217,7 @@ def archive_games(d, keep_days=30):
         if f.get("status") != "FINISHED" or not m.get("id") or m["id"] in gh: continue
         rows = []
         for s, r in zip(m.get("shortlist") or [], f.get("rows") or []):
-            rows.append(dict(name=s["name"], chance=s["chance"], res=r.get("res"), odds=s.get("ref_odds"), risk=s.get("risk")))
+            rows.append(dict(name=s["name"], chance=s["chance"], res=r.get("res"), odds=s.get("ref_odds"), risk=s.get("risk"), fc=(s.get("form_check") or {}).get("v")))
         gh[m["id"]] = dict(id=m["id"], match=m["match"], league=m.get("league"), kickoff=m["kickoff"], home=f.get("home"), away=f.get("away"), rows=rows)
     cut = (datetime.date.today() - datetime.timedelta(days=keep_days)).isoformat()
     return sorted([g for g in gh.values() if g["kickoff"][:10] >= cut], key=lambda g: g["kickoff"], reverse=True)
