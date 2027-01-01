@@ -217,7 +217,7 @@ def archive_games(d, keep_days=30):
         if f.get("status") != "FINISHED" or not m.get("id") or m["id"] in gh: continue
         rows = []
         for s, r in zip(m.get("shortlist") or [], f.get("rows") or []):
-            rows.append(dict(name=s["name"], chance=s["chance"], res=r.get("res"), odds=s.get("ref_odds")))
+            rows.append(dict(name=s["name"], chance=s["chance"], res=r.get("res"), odds=s.get("ref_odds"), risk=s.get("risk")))
         gh[m["id"]] = dict(id=m["id"], match=m["match"], league=m.get("league"), kickoff=m["kickoff"], home=f.get("home"), away=f.get("away"), rows=rows)
     cut = (datetime.date.today() - datetime.timedelta(days=keep_days)).isoformat()
     return sorted([g for g in gh.values() if g["kickoff"][:10] >= cut], key=lambda g: g["kickoff"], reverse=True)
@@ -249,6 +249,52 @@ def leaders_list(cfg, api, fixtures, results):
         out.append(row)
     return out
 
+def _games(form):
+    out = []
+    for res, txt in form or []:
+        try: gf, ga = txt.split(" ", 1)[0].split("-"); out.append((int(gf), int(ga)))
+        except Exception: pass
+    return out
+
+def _tests(market, o):
+    """(test for the home side's games, test for the away side's games): would this pick have landed in that game? None = cannot tell."""
+    k = market.split(" ", 1)[1] if " " in market else market
+    if market.startswith("1H"): return None
+    try:
+        if k.startswith("OU "):
+            x = float(k[3:]); f = (lambda gf, ga: gf + ga > x) if o == "O" else (lambda gf, ga: gf + ga < x); return f, f
+        if k == "BTTS":
+            f = (lambda gf, ga: gf > 0 and ga > 0) if o == "Y" else (lambda gf, ga: not (gf > 0 and ga > 0)); return f, f
+        if k.startswith("TTH "):
+            x = float(k[4:]); s = 1 if o == "O" else -1; return (lambda gf, ga: s * (gf - x) > 0), (lambda gf, ga: s * (ga - x) > 0)
+        if k.startswith("TTA "):
+            x = float(k[4:]); s = 1 if o == "O" else -1; return (lambda gf, ga: s * (ga - x) > 0), (lambda gf, ga: s * (gf - x) > 0)
+        if k == "DC":
+            if o == "1X": return (lambda gf, ga: gf >= ga), (lambda gf, ga: gf <= ga)
+            if o == "X2": return (lambda gf, ga: gf <= ga), (lambda gf, ga: gf >= ga)
+            if o == "12": f = lambda gf, ga: gf != ga; return f, f
+        if k == "1X2":
+            if o == "H": return (lambda gf, ga: gf > ga), (lambda gf, ga: gf < ga)
+            if o == "A": return (lambda gf, ga: gf < ga), (lambda gf, ga: gf > ga)
+            if o == "D": f = lambda gf, ga: gf == ga; return f, f
+        if k.startswith("AH "):
+            t = float(k[3:])
+            if o == "H": return (lambda gf, ga: gf - ga > -t), (lambda gf, ga: gf - ga < t)
+            if o == "A": return (lambda gf, ga: gf - ga < -t), (lambda gf, ga: gf - ga > t)
+    except Exception: return None
+    return None
+
+def form_check(r, form):
+    """How often this pick would have landed in each team's last games, and whether that backs up the model."""
+    t = _tests(r["market"], r["outcome"])
+    if not t or not form: return None
+    hg, ag = _games(form.get("home")), _games(form.get("away"))
+    if not hg or not ag: return None
+    a = sum(1 for gf, ga in hg if t[0](gf, ga)); b = sum(1 for gf, ga in ag if t[1](gf, ga))
+    rate = (a + b) / (len(hg) + len(ag)); c = r["chance"]
+    v = "thin" if min(len(hg), len(ag)) < 5 else ("backs" if rate >= c - 0.05 else ("mixed" if rate >= c - 0.20 else "against"))
+    return dict(h=a, hn=len(hg), a=b, an=len(ag), v=v)
+
 def risk_of(r, form_games, key):
     """A plain Low / Medium / High label for one shortlist pick, with the reasons."""
     pts, why = 0, []
@@ -261,6 +307,8 @@ def risk_of(r, form_games, key):
     ro = r.get("ref_odds")
     if ro and c - 1 / ro / 1.05 > 0.10: pts += 1; why.append("model is well above the bookmaker price")
     if r["market"].startswith("FT AH"): pts += 1; why.append("handicap lines lose to a draw or a one-goal margin")
+    fc = r.get("form_check")
+    if fc and fc["v"] == "against": pts += 1; why.append("recent games do not back it up")
     return ("Low" if pts == 0 else "Medium" if pts <= 2 else "High"), why
 
 def league_stats(by_code, cfg, today):
@@ -391,7 +439,9 @@ def main():
             for r in e["shortlist"]:
                 v = obook.get(r["market"], {}).get(r["outcome"])
                 if v: r["ref_odds"], r["ref_books"] = v
-            for r in e["shortlist"]: r["risk"], r["risk_why"] = risk_of(r, e["form_games"], key)
+            for r in e["shortlist"]:
+                r["form_check"] = form_check(r, e["form"])
+                r["risk"], r["risk_why"] = risk_of(r, e["form_games"], key)
             book = man.get("book") or (O.plain(obook) if obook else None)
             e["odds_source"] = "entered by hand" if man.get("book") else ("reference: median of European bookmakers" if obook else None)
             if book:
