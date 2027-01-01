@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f6;--card:#fff;--ink:#2a0d16;--mute:#7a5a65;--line:#f1dce3;--accent:#d81e4f;--accent2:#ff7aa2;--gold:#f2c57c;--accent-bg:#fde7ee;--bad:#9b1c1c;--bad-bg:#fbe9e7;--hero1:#f0386a;--hero2:#7d1034;--shadow:0 10px 28px rgba(160,20,70,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#14070b;--card:#1f0d13;--ink:#fbeaf0;--mute:#c9a0ae;--line:#3a1823;--accent:#ff5c88;--accent2:#ff9ab8;--gold:#f2c57c;--accent-bg:#3a1623;--bad:#ff8a80;--bad-bg:#3a1a18;--hero1:#c01f4f;--hero2:#3d0a1c;--shadow:0 10px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 70% 35%,var(--hero1),var(--hero2));padding:26px 18px 64px;border-radius:0 0 34px 34px}
+.hero .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.chip.on{background:#fff;color:#b0123f}
+h1{font:800 clamp(34px,10vw,56px)/1.02 'Playfair Display',Georgia,serif;margin:0 0 10px}
+h1 em{font-weight:600;color:var(--gold)}
+.tag{font-size:14px;color:#ffe3ec;margin:0 0 14px;max-width:26ch}
+.sub{color:#ffd3df;font-size:12px;margin:0}
+.wrap{max-width:720px;margin:-34px auto 0;padding:0 16px;position:relative;z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--accent2))}
+.note{font-size:12.5px;color:var(--mute);margin:10px 0 10px 6px}
+.foot{color:var(--mute);font-size:12.5px;margin:18px 0 34px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.sum b{display:block;font:800 26px 'Playfair Display',Georgia,serif;color:var(--accent)}
+.sum span{font-size:12px;color:var(--mute)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dh h3{margin:0;font:600 20px 'Playfair Display',Georgia,serif}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.won{background:#dff5e6;color:#14663a}.pill.lost{background:var(--bad-bg);color:var(--bad)}.pill.pend{background:var(--accent-bg);color:var(--accent)}.pill.skip{background:var(--line);color:var(--mute)}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.rl small{display:block;color:var(--mute);font-size:12.5px}
+.rl .r{text-align:right;white-space:nowrap}
+.mk{font-weight:700}.mk.w{color:#14663a}.mk.l{color:var(--bad)}.mk.p{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pill.won{background:#12301d;color:#7be3a2}.mk.w{color:#7be3a2}}
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:2px 0 6px}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Outfit,system-ui,sans-serif;padding:8px 12px;border-radius:14px;cursor:pointer;text-align:center;min-width:64px}
+.day small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.day.on{background:var(--accent);color:#fff;border-color:var(--accent)}.day.on small{color:#ffe3ec}
+.flt{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.flt button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12px Outfit,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.flt button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.sc{font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent);white-space:nowrap}
+.lg{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.pk.w{background:#dff5e6;color:#14663a;border-color:#bfe8cd}.pk.l{background:var(--bad-bg);color:var(--bad);border-color:#f2c9c4}.pk.n{color:var(--mute)}
+@media (prefers-color-scheme:dark){.pk.w{background:#12301d;color:#7be3a2;border-color:#1f5a35}.pk.l{border-color:#5a2a26}}
+.fl{display:grid;gap:10px;margin:18px 0 14px}
+.fl .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.fl .row b{font-weight:600;min-width:64px}
+.fl button,.fl select{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12px Outfit,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.fl button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.cnt{font-size:13px;color:var(--mute);margin:0 0 10px}
+.pk2{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.pk2 .pc2{font:800 22px 'Playfair Display',Georgia,serif;color:var(--accent);text-align:right}
+.pk2 .mt{font-weight:600;font-size:14.5px}.pk2 .sm{font-size:12.5px;color:var(--mute)}
+.rk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:7px;white-space:nowrap}
+.rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}
+.ok{color:#14804a;font-weight:600}.no{color:#b3261e;font-weight:600}
+@media (prefers-color-scheme:dark){.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}.ok{color:#7be3a2}.no{color:#ff8a9a}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="nav" id="nav" data-on="finder"></div><script src="nav.js"></script>
+    <div class="copy">
+      <h1>Pick <em>finder</em></h1>
+      <p class="tag serif">Every pick from every game in one list. Filter it and sort it your way.</p>
+      <p class="sub" id="sub">Loading...</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="fl" id="fl"></div>
+  <div class="cnt" id="cnt"></div>
+  <div id="out"></div>
+  <p class="foot">Chances come from the model and are not guarantees: a pick rated 85% still loses about 1 time in 7. Reference prices are averages from other bookmakers, so confirm the real price on your bookmaker and check team news and line-ups before you stake. For 18+ only. Never stake money you cannot afford to lose.</p>
+</div>
+<script>
+(function(){
+  var out=document.getElementById('out'),sub=document.getElementById('sub'),fl=document.getElementById('fl'),cnt=document.getElementById('cnt');
+  var ALL=[],F={day:'all',min:0.65,risk:'all',market:'all',league:'all',sort:'chance',priced:false,started:false};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function P(v){return Math.round(v*100)+'%';}
+  function fmt(iso){try{return new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'});}catch(e){return iso||'';}}
+  try{var sv=JSON.parse(localStorage.getItem('jp_finder')||'null');if(sv)for(var k in sv)if(k in F)F[k]=sv[k];}catch(e){}
+  function save(){try{localStorage.setItem('jp_finder',JSON.stringify(F));}catch(e){}}
+  function uniq(f){var o={};ALL.forEach(function(r){o[f(r)]=1;});return Object.keys(o).sort();}
+  function chips(label,key,opts){
+    var row=el('div','row');row.appendChild(el('b',null,label));
+    opts.forEach(function(o){var b=el('button',F[key]===o[0]?'on':'',o[1]);b.onclick=function(){F[key]=o[0];save();build();};row.appendChild(b);});
+    fl.appendChild(row);
+  }
+  function sel(label,key,vals,all){
+    var row=el('div','row');row.appendChild(el('b',null,label));var s=document.createElement('select');
+    [['all',all]].concat(vals.map(function(v){return [v,v];})).forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(F[key]===o[0])op.selected=true;s.appendChild(op);});
+    s.onchange=function(){F[key]=s.value;save();draw();};row.appendChild(s);fl.appendChild(row);
+  }
+  function build(){
+    fl.textContent='';
+    var now=new Date(),t=now.toISOString().slice(0,10),tm=new Date(now.getTime()+864e5).toISOString().slice(0,10);
+    chips('Day','day',[['all','All'],['today','Today'],['tomorrow','Tomorrow']]);
+    chips('Chance','min',[[0.65,'65%+'],[0.75,'75%+'],[0.8,'80%+'],[0.85,'85%+']]);
+    chips('Risk','risk',[['all','Any'],['Low','Low only'],['LowMed','Low + Medium']]);
+    sel('Market','market',uniq(function(r){return r.name;}),'All markets');
+    sel('League','league',uniq(function(r){return r.league;}),'All leagues');
+    chips('Sort by','sort',[['chance','Chance'],['kick','Kick-off'],['odds','Price']]);
+    var row=el('div','row');row.appendChild(el('b',null,'Show'));
+    var b1=el('button',F.priced?'on':'','Only with a price');b1.onclick=function(){F.priced=!F.priced;save();build();};
+    var b2=el('button',F.started?'on':'','Include started games');b2.onclick=function(){F.started=!F.started;save();build();};
+    row.appendChild(b1);row.appendChild(b2);fl.appendChild(row);
+    draw();
+  }
+  function draw(){
+    out.textContent='';
+    var now=new Date(),t=now.toISOString().slice(0,10),tm=new Date(now.getTime()+864e5).toISOString().slice(0,10);
+    var L=ALL.filter(function(r){
+      if(!F.started&&new Date(r.kick)<=now)return false;
+      if(F.day==='today'&&r.kick.slice(0,10)!==t)return false;
+      if(F.day==='tomorrow'&&r.kick.slice(0,10)!==tm)return false;
+      if(r.chance<F.min)return false;
+      if(F.risk==='Low'&&r.risk!=='Low')return false;
+      if(F.risk==='LowMed'&&r.risk==='High')return false;
+      if(F.market!=='all'&&r.name!==F.market)return false;
+      if(F.league!=='all'&&r.league!==F.league)return false;
+      if(F.priced&&!(r.odds>0))return false;
+      return true;});
+    L.sort(function(a,b){return F.sort==='kick'?(a.kick<b.kick?-1:1):(F.sort==='odds'?((b.odds||0)-(a.odds||0)):(b.chance-a.chance));});
+    cnt.textContent=L.length+' pick'+(L.length===1?'':'s')+' match your filters'+(L.length>60?' (showing the first 60)':'');
+    if(!L.length){out.appendChild(el('div','card','Nothing matches. Try a lower chance or a wider day.'));return;}
+    L.slice(0,60).forEach(function(r){
+      var c=el('div','card'),g=el('div','pk2');
+      var l=el('div'),nm=el('div','mt',r.name);
+      if(r.risk){var rk=el('span','rk rk-'+r.risk.toLowerCase(),r.risk+' risk');rk.title=(r.why||[]).join('; ');nm.appendChild(rk);}
+      l.appendChild(nm);l.appendChild(el('div','sm',r.match));l.appendChild(el('div','sm',r.league+' \u00b7 '+fmt(r.kick)));
+      var pr=el('div','sm');
+      if(r.odds>0){pr.appendChild(document.createTextNode('Reference price '+Number(r.odds).toFixed(2)+' \u00b7 '));pr.appendChild(el('span',r.odds>=r.min?'ok':'no',r.odds>=r.min?'worth it':'too low'));}
+      else pr.appendChild(document.createTextNode('No price yet. Take only if odds are at least '+Number(r.min).toFixed(2)));
+      l.appendChild(pr);
+      g.appendChild(l);g.appendChild(el('div','pc2',P(r.chance)));c.appendChild(g);out.appendChild(c);
+    });
+  }
+  function render(d){
+    sub.textContent='Updated '+new Date(d.generated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+' (Ghana time)';
+    (d.matches||[]).forEach(function(m){(m.shortlist||[]).forEach(function(s){
+      ALL.push({match:m.match,league:m.league,kick:m.kickoff,name:s.name||s.market,chance:s.chance,min:s.min_odds,odds:s.ref_odds||0,risk:s.risk||null,why:s.risk_why||[]});});});
+    if(!ALL.length){out.appendChild(el('div','card','No picks yet. They appear after the morning update.'));return;}
+    build();
+  }
+  fetch('data/fd_picks.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
+    .catch(function(e){sub.textContent='';out.appendChild(el('div','card','Could not load ('+e.message+'). Try again in a minute.'));});
+})();
+</script>
+</body>
+</html>
