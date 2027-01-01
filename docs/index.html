@@ -67,8 +67,9 @@ h1 em{font-weight:600;color:var(--gold)}
 .rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}
 .o15{border-left:4px solid #c9a24a}.o15 h2{margin-top:0}.o15 .big{font:800 30px 'Playfair Display',Georgia,serif;color:var(--accent)}
 .o15 .sm{font-size:13px;color:var(--mute);margin:4px 0}.o15 .alt{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.fcl{font-size:12.5px;color:var(--mute);margin:4px 0}.fcb{color:#14804a}.fcm{color:#8a6a14}.fca{color:#b3261e}
 .rkwhy{font-size:12px;color:var(--mute);margin:2px 0 4px}
-@media (prefers-color-scheme:dark){.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}}
+@media (prefers-color-scheme:dark){.fcb{color:#7be3a2}.fcm{color:#e6c46a}.fca{color:#ff8a9a}.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}}
 input{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
 input:focus{outline:2px solid var(--accent);border-color:transparent}
 .v{font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
@@ -215,6 +216,8 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
     if(m.injuries_entered)b.textContent='Injuries entered by hand for this game. Check lineups before betting.';
     return b;
   }
+    function fcLine(fc,match){var p=(match||'').split(' v ');var t={backs:['Form backs it','fcb'],mixed:['Form is mixed','fcm'],against:['Form does not back it','fca'],thin:['Too few recent games','fcm']}[fc.v]||['','fcm'];
+    var d=el('div','fcl');d.appendChild(document.createTextNode('In their recent games this pick would have landed: '+(p[0]||'Home')+' '+fc.h+'/'+fc.hn+', '+(p[1]||'Away')+' '+fc.a+'/'+fc.an+' \u00b7 '));d.appendChild(el('b',t[1],t[0]));return d;}
     function shortRow(s,mname,ko){
     var r=el('div','row'), l1=el('div','line1');
     l1.appendChild(el('span','name',s.name||s.market)); l1.appendChild(el('span','pct',pct(s.chance)));
@@ -236,7 +239,7 @@ h2{font:italic 600 17px 'Playfair Display',serif;margin:14px 0 0 6px;color:var(-
       if(s.ref_odds>=s.min_odds){v.className='v ok';v.textContent='Worth it';}else{v.className='v no';v.textContent='Skip: too low';}
       tag=el('span','min','reference price, confirm on Sportybet');}
     l2.appendChild(inp); l2.appendChild(v); if(tag)l2.appendChild(tag);
-    r.appendChild(l1); r.appendChild(bar); r.appendChild(l2);
+    r.appendChild(l1); r.appendChild(bar); if(s.form_check)r.appendChild(fcLine(s.form_check,mname)); r.appendChild(l2);
     if(s.risk_why&&s.risk_why.length)r.appendChild(el('div','rkwhy','Why '+String(s.risk).toLowerCase()+' risk is not the lowest: '+s.risk_why.join('; ')+'.'));
     return r;
   }

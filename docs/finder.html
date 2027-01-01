@@ -63,8 +63,9 @@ h1 em{font-weight:600;color:var(--gold)}
 .pk2 .mt{font-weight:600;font-size:14.5px}.pk2 .sm{font-size:12.5px;color:var(--mute)}
 .rk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:7px;white-space:nowrap}
 .rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}
+.fcl{font-size:12.5px;color:var(--mute);margin:4px 0}.fcb{color:#14804a}.fcm{color:#8a6a14}.fca{color:#b3261e}
 .ok{color:#14804a;font-weight:600}.no{color:#b3261e;font-weight:600}
-@media (prefers-color-scheme:dark){.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}.ok{color:#7be3a2}.no{color:#ff8a9a}}
+@media (prefers-color-scheme:dark){.fcb{color:#7be3a2}.fcm{color:#e6c46a}.fca{color:#ff8a9a}.rk-low{color:#7be3a2}.rk-medium{color:#e6c46a}.rk-high{color:#ff8a9a}.ok{color:#7be3a2}.no{color:#ff8a9a}}
 </style>
 </head>
 <body>
@@ -87,7 +88,7 @@ h1 em{font-weight:600;color:var(--gold)}
 <script>
 (function(){
   var out=document.getElementById('out'),sub=document.getElementById('sub'),fl=document.getElementById('fl'),cnt=document.getElementById('cnt');
-  var ALL=[],F={day:'all',min:0.65,risk:'all',market:'all',league:'all',sort:'chance',priced:false,started:false};
+  var ALL=[],F={form:'all',day:'all',min:0.65,risk:'all',market:'all',league:'all',sort:'chance',priced:false,started:false};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function P(v){return Math.round(v*100)+'%';}
   function fmt(iso){try{return new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'});}catch(e){return iso||'';}}
@@ -112,6 +113,7 @@ h1 em{font-weight:600;color:var(--gold)}
     chips('Risk','risk',[['all','Any'],['Low','Low only'],['LowMed','Low + Medium']]);
     sel('Market','market',uniq(function(r){return r.name;}),'All markets');
     sel('League','league',uniq(function(r){return r.league;}),'All leagues');
+    chips('Form','form',[['all','Any'],['backs','Form backs it']]);
     chips('Sort by','sort',[['chance','Chance'],['kick','Kick-off'],['odds','Price']]);
     var row=el('div','row');row.appendChild(el('b',null,'Show'));
     var b1=el('button',F.priced?'on':'','Only with a price');b1.onclick=function(){F.priced=!F.priced;save();build();};
@@ -132,6 +134,7 @@ h1 em{font-weight:600;color:var(--gold)}
       if(F.market!=='all'&&r.name!==F.market)return false;
       if(F.league!=='all'&&r.league!==F.league)return false;
       if(F.priced&&!(r.odds>0))return false;
+      if(F.form==='backs'&&!(r.fc&&r.fc.v==='backs'))return false;
       return true;});
     L.sort(function(a,b){return F.sort==='kick'?(a.kick<b.kick?-1:1):(F.sort==='odds'?((b.odds||0)-(a.odds||0)):(b.chance-a.chance));});
     cnt.textContent=L.length+' pick'+(L.length===1?'':'s')+' match your filters'+(L.length>60?' (showing the first 60)':'');
@@ -145,13 +148,15 @@ h1 em{font-weight:600;color:var(--gold)}
       if(r.odds>0){pr.appendChild(document.createTextNode('Reference price '+Number(r.odds).toFixed(2)+' \u00b7 '));pr.appendChild(el('span',r.odds>=r.min?'ok':'no',r.odds>=r.min?'worth it':'too low'));}
       else pr.appendChild(document.createTextNode('No price yet. Take only if odds are at least '+Number(r.min).toFixed(2)));
       l.appendChild(pr);
+      if(r.fc){var pp=r.match.split(' v '),fc=r.fc,tt={backs:['Form backs it','fcb'],mixed:['Form is mixed','fcm'],against:['Form does not back it','fca'],thin:['Too few recent games','fcm']}[fc.v]||['','fcm'];
+        var fl=el('div','fcl','Recent games it would have landed: '+pp[0]+' '+fc.h+'/'+fc.hn+', '+(pp[1]||'')+' '+fc.a+'/'+fc.an+' \u00b7 ');fl.appendChild(el('b',tt[1],tt[0]));l.appendChild(fl);}
       g.appendChild(l);g.appendChild(el('div','pc2',P(r.chance)));c.appendChild(g);out.appendChild(c);
     });
   }
   function render(d){
     sub.textContent='Updated '+new Date(d.generated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Accra'})+' (Ghana time)';
     (d.matches||[]).forEach(function(m){(m.shortlist||[]).forEach(function(s){
-      ALL.push({match:m.match,league:m.league,kick:m.kickoff,name:s.name||s.market,chance:s.chance,min:s.min_odds,odds:s.ref_odds||0,risk:s.risk||null,why:s.risk_why||[]});});});
+      ALL.push({match:m.match,league:m.league,kick:m.kickoff,name:s.name||s.market,chance:s.chance,min:s.min_odds,odds:s.ref_odds||0,risk:s.risk||null,why:s.risk_why||[],fc:s.form_check||null});});});
     if(!ALL.length){out.appendChild(el('div','card','No picks yet. They appear after the morning update.'));return;}
     build();
   }

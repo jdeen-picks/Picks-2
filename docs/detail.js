@@ -21,6 +21,7 @@ function init(out){
   +'.dhd h3{font:800 21px/1.2 "Playfair Display",Georgia,serif;margin:0}'
   +'.dx{border:0;background:var(--accent-bg);color:var(--accent);width:34px;height:34px;border-radius:50%;font:700 18px Outfit,sans-serif;cursor:pointer;flex:none}'
   +'.dsub{color:var(--mute);font-size:13px;margin:4px 0 12px}'
+  +'.fcl{font-size:12.5px;color:var(--mute);margin:4px 0}.fcb{color:#14804a}.fcm{color:#8a6a14}.fca{color:#b3261e}'
   +'.rk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:7px;white-space:nowrap}.rk-low{background:rgba(20,160,90,.16);color:#14804a}.rk-medium{background:rgba(201,162,74,.20);color:#8a6a14}.rk-high{background:rgba(208,69,95,.16);color:#b3261e}'
   +'.dh{font:italic 600 16px "Playfair Display",serif;color:var(--accent);margin:16px 0 6px}'
   +'.dbx{display:flex;justify-content:space-between;gap:10px;background:var(--accent-bg);border-radius:14px;padding:10px 14px}'
@@ -124,7 +125,9 @@ function init(out){
         var row=el('div','dli'),t=el('span',null,s.name||s.market);
         if(s.risk){var rk=el('span','rk rk-'+String(s.risk).toLowerCase(),s.risk+' risk');rk.title=(s.risk_why||[]).join('; ');t.appendChild(rk);}
         var rt=el('b',null,pct(s.chance)+' \u00b7 min '+Number(s.min_odds).toFixed(2));
-        row.appendChild(t);row.appendChild(rt);pan.appendChild(row);});
+        row.appendChild(t);row.appendChild(rt);pan.appendChild(row);
+        if(s.form_check){var pp=(m.match||'').split(' v '),fc=s.form_check,tt={backs:['Form backs it','fcb'],mixed:['Form is mixed','fcm'],against:['Form does not back it','fca'],thin:['Too few recent games','fcm']}[fc.v]||['','fcm'];
+          var fl=el('div','fcl','Last games this would have landed: '+(pp[0]||'Home')+' '+fc.h+'/'+fc.hn+', '+(pp[1]||'Away')+' '+fc.a+'/'+fc.an+' \u00b7 ');fl.appendChild(el('b',tt[1],tt[0]));pan.appendChild(fl);}});
     }else if(m.data_ok){
       pan.appendChild(el('p','dsn','No market reaches the 65% shortlist line for this game.'));
     }
